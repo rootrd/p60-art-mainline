@@ -1,0 +1,86 @@
+DATE=2026-04-28T02:35:49Z UPTIME=24415.21 BOOT=b9e76b46-0a9f-4f82-8698-b1bd463b11e0 TAINT=4740
+UNAME=Linux p60 6.17.0-rc1-gc25f056e0c20-dirty #18 SMP PREEMPT Thu Dec 17 19:20:28 CST 2026 aarch64 GNU/Linux
+PRE_STATE=running RPMSG=8
+PCM2_PRE=closed PCM3_PRE=closed
+OWN_DIAG_NONE
+WARNCOUNT_PRE=22
+024741cbc71780903843144619044b56cd9ae56f0e8fa9bc685ad4717af498ff  /opt/p60snd/p60q6buf.ko
+51072e326b059b1c71816fb7bcd433f0742335bc48107a8076b2b7e160e30b04  /opt/p60snd/tools/v49_round39_buf_capture.py
+ROUTE_PRE
+CTRL 11 INTEGER count 1 'VA_AIF1_CAP Mixer DEC0'
+  CURINT [1]
+CTRL 12 INTEGER count 1 'VA_AIF1_CAP Mixer DEC1'
+--
+CTRL 23 ENUMERATED count 1 'VA DMIC MUX0'
+  ITEM 0 'ZERO'
+  ITEM 1 'ZERO'
+--
+CTRL 27 ENUMERATED count 1 'VA DEC0 MUX'
+  ITEM 0 'VA_DMIC'
+  ITEM 1 'VA_DMIC'
+--
+CTRL 34 INTEGER count 2 'MultiMedia3 Mixer VA_CODEC_DMA_TX_0'
+  CURINT [1, 0]
+CTRL 35 INTEGER count 2 'MultiMedia4 Mixer TX_CODEC_DMA_TX_3'
+--
+CTRL 36 INTEGER count 2 'MultiMedia4 Mixer VA_CODEC_DMA_TX_0'
+  CURINT [0, 0]
+CTRL 37 INTEGER count 2 'PRIMARY_MI2S_RX Audio Mixer MultiMedia2'
+CAPTURE_START
+0.119 G_APM 0xffff80007b2f10d8
+0.125 OPEN_RC 0 
+0.137 SET_PARAMS_RC 0  STATUS state: PREPARED owner_pid : 19824 trigger_time: 0.000000000 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+0.137 PRE_CANARY_STATUS state: PREPARED owner_pid : 19824 trigger_time: 0.000000000 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+0.166 Q6BUF_INSMOD 1 mode 1 rc 1  insmod: ERROR: could not insert module /opt/p60snd/p60q6buf.ko: No such device
+0.174 DMESG [24415.560523] p60q6buf[1]: REFUSE bad_graph g=ffff0000484f7e00
+0.174 CANARY_FILL_REFUSED_OR_FAILED 1
+0.174 DROP_RC 0 
+0.177 CLOSE_RC 0 
+BUF_CAPTURE_RC=3
+POST_STATE=running RPMSG=8 TAINT=4740
+PCM2_POST=closed PCM3_POST=closed
+OWN_DIAG_UNLOADED
+WARNCOUNT_POST=22
+RECENT_ERR
+[11624.404100] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/vdd-micb-supply
+[11786.959783] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+[11817.685493] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+[12468.695303] Internal error: Oops: 0000000096000006 [#1]  SMP
+[13064.014894] Internal error: Oops: 0000000096000007 [#2]  SMP
+[20079.974041] WARNING: CPU: 6 PID: 18956 at lib/idr.c:269 idr_get_next+0x138/0x144
+TAILDMESG
+[22096.438951] p60q6gc: BASIC_RESULT reqop=01001007 status=00000000
+[22096.439009] p60q6gc: SUCCESS_DONE_FREE_ON_EXIT
+[22096.953703] p60q6gc: EXIT_FREE terminal=1 n=1
+[22107.946317] p60q6gc: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480
+[22107.946390] p60q6gc: GDEV ffff00002cf98400
+[22107.946433] p60q6gc: REQ port=10000069 token=6037a1 opcode=01001007 pkt_size=80 cmd_psize=40 param_iid=1 pid=08001119 param_psize=24 npaths=1 src=00006080 dst=00006024 timeout_ms=10000
+[22107.946605] p60q6gc: SEND rc=80
+[22107.947422] p60q6gc: WAIT left=2500 terminal=1 n=1
+[22108.002312] p60q6gc: MSG_COUNT total=1 captured=1 terminal=1
+[22108.002450] p60q6gc: MSG i=0 ver=0 hsz=6 psz=32 ddom=3 sdom=2 sport=1 dport=10000069 tok=6037a1 op=02001005 plen=8
+[22108.002556] p60q6gc: W i=0 j=0 v=01001007
+[22108.002597] p60q6gc: W i=0 j=1 v=00000002
+[22108.002637] p60q6gc: BASIC_RESULT reqop=01001007 status=00000002
+[22108.002698] p60q6gc: SUCCESS_DONE_FREE_ON_EXIT
+[22108.516789] p60q6gc: EXIT_FREE terminal=1 n=1
+[23341.138146] p60q6cf: STATE graph=ffff00007f30c9c0 id=2 arid=2 start=0 prtdstate=3 rstate=2 ch=2 bw=16
+[23341.138227] p60q6cf: TARGET modid=0x7001003 iid=0x6022 interleave=1
+[23341.138275] p60q6cf: TARGET modid=0x7001004 iid=0x6023 interleave=1
+[23341.138340] p60q6cf: SEND modid=0x7001003 iid=0x6022 interleave=1 bw=16 ch=2 gpr_pkt_size=88 outer_payload=48 param_size=30 inner_payload=18
+[23341.138684] p60q6cf: RESULT iid=0x6022 rc=0 raw_reqop=0x1001006 raw_status=0
+[23341.138752] p60q6cf: SEND modid=0x7001004 iid=0x6023 interleave=1 bw=16 ch=2 gpr_pkt_size=88 outer_payload=48 param_size=30 inner_payload=18
+[23341.139037] p60q6cf: RESULT iid=0x6023 rc=0 raw_reqop=0x1001006 raw_status=0
+[23341.139925] p60q6cf: BOTH_ACCEPTED graph=ffff00007f30c9c0 start=0
+[23349.383523] p60q6cf: EXIT graph=ffff00007f30c9c0
+[23730.453210] p60q6gr: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480 offset lock=88 state=120 graph_idr=144 inline_size=264
+[23730.453346] p60q6gr: GRAPH id=3 state=0 start_count=1 info=ffff000028c43c00 graph=ffff000028446e00
+[23730.453444] p60q6gr: GRAPH id=110 state=0 start_count=1 info=ffff000027ad88c0 graph=ffff000028447a00
+[23730.453542] p60q6gr: TOTAL 2 apmstate=1
+[23732.502425] p60q6gr: EXIT
+[24415.560523] p60q6buf[1]: REFUSE bad_graph g=ffff0000484f7e00
+DONE
+ROUND39_SSH_RC=0
+
+STDERR
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

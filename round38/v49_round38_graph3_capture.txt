@@ -1,0 +1,110 @@
+DATE=2026-04-28T02:23:11Z UPTIME=23657.25 BOOT=b9e76b46-0a9f-4f82-8698-b1bd463b11e0 TAINT=4740
+PRE_STATE=running RPMSG=8
+PCM2_PRE=closed PCM3_PRE=closed
+OWN_DIAG_NONE
+BEFORE_ROUTE
+CTRL 11 INTEGER count 1 'VA_AIF1_CAP Mixer DEC0'
+  CURINT [1]
+CTRL 12 INTEGER count 1 'VA_AIF1_CAP Mixer DEC1'
+  CURINT [0]
+CTRL 13 INTEGER count 1 'VA_AIF1_CAP Mixer DEC2'
+  CURINT [0]
+CTRL 14 INTEGER count 1 'VA_AIF1_CAP Mixer DEC3'
+  CURINT [0]
+CTRL 15 INTEGER count 1 'VA_AIF2_CAP Mixer DEC0'
+  CURINT [0]
+CTRL 16 INTEGER count 1 'VA_AIF2_CAP Mixer DEC1'
+  CURINT [0]
+CTRL 17 INTEGER count 1 'VA_AIF2_CAP Mixer DEC2'
+  CURINT [0]
+CTRL 18 INTEGER count 1 'VA_AIF2_CAP Mixer DEC3'
+--
+CTRL 23 ENUMERATED count 1 'VA DMIC MUX0'
+  ITEM 0 'ZERO'
+  ITEM 1 'ZERO'
+  ITEM 2 'ZERO'
+  ITEM 3 'ZERO'
+  ITEM 4 'ZERO'
+  ITEM 5 'ZERO'
+  ITEM 6 'ZERO'
+  ITEM 7 'ZERO'
+  ITEM 8 'ZERO'
+  CUR [1]
+CTRL 24 ENUMERATED count 1 'VA DMIC MUX1'
+  ITEM 0 'ZERO'
+  ITEM 1 'ZERO'
+  ITEM 2 'ZERO'
+--
+CTRL 36 INTEGER count 2 'MultiMedia4 Mixer VA_CODEC_DMA_TX_0'
+  CURINT [0, 0]
+CTRL 37 INTEGER count 2 'PRIMARY_MI2S_RX Audio Mixer MultiMedia2'
+  CURINT [0, 0]
+CTRL 38 INTEGER count 2 'PRIMARY_MI2S_RX Audio Mixer MultiMedia1'
+  CURINT [0, 0]
+CTRL 39 INTEGER count 2 'WSA_CODEC_DMA_RX_0 Audio Mixer MultiMedia2'
+  CURINT [0, 0]
+CTRL 40 INTEGER count 2 'WSA_CODEC_DMA_RX_0 Audio Mixer MultiMedia1'
+  CURINT [0, 0]
+CTRL 41 INTEGER count 2 'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia2'
+  CURINT [0, 0]
+CTRL 42 INTEGER count 2 'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1'
+  CURINT [0, 0]
+ALSA_PROBE_DONE
+SET_MM4_VA
+CTL_OPEN 0
+CONTROL 'MultiMedia4 Mixer VA_CODEC_DMA_TX_0' type 1 count 2
+BEFORE [0, 0]
+WRITE_RC 0
+AFTER [1, 1]
+SET_DONE
+SET_RC=0
+AFTER_ROUTE
+CTRL 34 INTEGER count 2 'MultiMedia3 Mixer VA_CODEC_DMA_TX_0'
+  CURINT [1, 0]
+CTRL 35 INTEGER count 2 'MultiMedia4 Mixer TX_CODEC_DMA_TX_3'
+--
+CTRL 36 INTEGER count 2 'MultiMedia4 Mixer VA_CODEC_DMA_TX_0'
+  CURINT [1, 0]
+CTRL 37 INTEGER count 2 'PRIMARY_MI2S_RX Audio Mixer MultiMedia2'
+0.005 OPEN_RC 0 
+0.017 SET_PARAMS_RC 0  STATUS state: PREPARED owner_pid : 19553 trigger_time: 0.000000000 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+0.017 PRE_STATUS state: PREPARED owner_pid : 19553 trigger_time: 0.000000000 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+0.017 START_RC 0 
+0.068 STARTED_STATUS state: RUNNING owner_pid : 19553 trigger_time: 23657.429975714 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+1.071 WAIT 0 0  STATUS state: RUNNING owner_pid : 19553 trigger_time: 23657.429975714 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+1.071 AVAIL 0 0 
+2.074 WAIT 1 0  STATUS state: RUNNING owner_pid : 19553 trigger_time: 23657.429975714 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+2.074 AVAIL 1 0 
+3.075 WAIT 2 0  STATUS state: RUNNING owner_pid : 19553 trigger_time: 23657.429975714 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+3.075 AVAIL 2 0 
+4.078 WAIT 3 0  STATUS state: RUNNING owner_pid : 19553 trigger_time: 23657.429975714 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+4.078 AVAIL 3 0 
+5.081 WAIT 4 0  STATUS state: RUNNING owner_pid : 19553 trigger_time: 23657.429975714 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+5.081 AVAIL 4 0 
+6.082 WAIT 5 0  STATUS state: RUNNING owner_pid : 19553 trigger_time: 23657.429975714 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+6.082 AVAIL 5 0 
+7.084 WAIT 6 0  STATUS state: RUNNING owner_pid : 19553 trigger_time: 23657.429975714 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+7.085 AVAIL 6 0 
+8.086 WAIT 7 0  STATUS state: RUNNING owner_pid : 19553 trigger_time: 23657.429975714 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+8.086 AVAIL 7 0 
+8.086 FINAL_STATUS state: RUNNING owner_pid : 19553 trigger_time: 23657.429975714 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+8.086 TOTAL_FRAMES 0 CHANNELS 2 PEAKS [0, 0] NONZERO [0, 0] SUMSQ [0, 0]
+8.086 DROP_RC 0 
+8.095 CLOSE_RC 0 
+8.096 ROUND38_GRAPH3_TEST_DONE started=True
+GRAPH3_CAPTURE_RC=0
+POST_STATE=running RPMSG=8 TAINT=4740
+PCM2_POST=closed PCM3_POST=closed
+OWN_DIAG_UNLOADED
+CLOCK
+    fsgen                            0       0        0        19200000    0          0     50000      N      33f0000.codec                   fsgen                    
+ LPASS_CLK_ID_VA_CORE_2X_MCLK        0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_TX_CORE_MCLK           1       1        0        19200000    0          0     50000      Y   33f0000.codec                   mclk                     
+ LPASS_CLK_ID_VA_CORE_MCLK           0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+RECENT_ERR
+[11817.685493] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+[12468.695303] Internal error: Oops: 0000000096000006 [#1]  SMP
+[13064.014894] Internal error: Oops: 0000000096000007 [#2]  SMP
+[20079.974041] WARNING: CPU: 6 PID: 18956 at lib/idr.c:269 idr_get_next+0x138/0x144
+DONE
+SSH_RC=0

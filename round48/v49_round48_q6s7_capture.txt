@@ -1,0 +1,44 @@
+DATE=2026-04-28T03:05:16Z UPTIME=26182.68 BOOT=b9e76b46-0a9f-4f82-8698-b1bd463b11e0 TAINT=4740
+PRE_STATE=running RPMSG=8 RT=suspended
+PCM2_PRE=closed PCM3_PRE=closed
+NO_Q6_DIAG_MODULES_LOADED
+857c9af7091406acafb1d6aff5ad222a215fd668ef91441ed025c4d76871b5a1  /opt/p60snd/p60q6s7.ko
+0.131 G_APM 0xffff80007b2f10d8
+0.158 OPEN_RC 0 
+0.170 SET_PARAMS_RC 0 
+0.170 AFTER_PREPARE_STATUS state: PREPARED | owner_pid   : 20754 | trigger_time: 0.000000000 | tstamp      : 0.000000000 | delay       : 0 | avail       : 0 | avail_max   : 0 | ----- | hw_ptr      : 0 | appl_ptr    : 0
+0.183 Q6S7_INSMOD_RC 0  
+0.183 START_RC 0 
+0.184 AFTER_START_STATUS state: RUNNING | owner_pid   : 20754 | trigger_time: 26182.967305740 | tstamp      : 0.000000000 | delay       : 0 | avail       : 0 | avail_max   : 0 | ----- | hw_ptr      : 0 | appl_ptr    : 0
+1.392 WAIT_AVAIL 0 wait 0  avail 0 
+2.395 WAIT_AVAIL 1 wait 0  avail 0 
+3.397 WAIT_AVAIL 2 wait 0  avail 0 
+4.399 WAIT_AVAIL 3 wait 0  avail 0 
+5.402 WAIT_AVAIL 4 wait 0  avail 0 
+6.403 WAIT_AVAIL 5 wait 0  avail 0 
+7.405 WAIT_AVAIL 6 wait 0  avail 0 
+8.408 WAIT_AVAIL 7 wait 0  avail 0 
+9.411 WAIT_AVAIL 8 wait 0  avail 0 
+10.413 WAIT_AVAIL 9 wait 0  avail 0 
+11.416 WAIT_AVAIL 10 wait 0  avail 0 
+12.419 WAIT_AVAIL 11 wait 0  avail 0 
+12.419 TOTAL_FRAMES 0 CHANNELS 2 PEAKS [0, 0] NONZERO [0, 0]
+12.419 END_STATUS state: RUNNING | owner_pid   : 20754 | trigger_time: 26182.967305740 | tstamp      : 0.000000000 | delay       : 0 | avail       : 0 | avail_max   : 0 | ----- | hw_ptr      : 0 | appl_ptr    : 0
+12.430 Q6S7_RMMOD_RC 0 
+12.440 DMESG [26182.975096] p60q6s7: STATE graph=ffff00002b6fccc0 id=2 arid=2 start=0 prtdstate=3 rstate=2 ch=2 bw=16 rate=48000
+12.440 DMESG [26182.975183] p60q6s7: TARGET modid=0x7001001 iid=0x6024
+12.440 DMESG [26182.975221] p60q6s7: SEND iid=0x6024 port=268435589 gpr_pkt_size=64 outer_payload=24 param_id=0x8001007 param_size=8 frames_per_buffer=12000 metadata_flags=0
+12.440 DMESG [26182.975505] p60q6s7: RESULT iid=0x6024 rc=0 raw_reqop=0x1001006 raw_status=0 start=0
+12.440 DMESG [26182.975562] p60q6s7: ACCEPTED graph=ffff00002b6fccc0
+12.440 DMESG [26195.216285] p60q6s7: EXIT graph=ffff00002b6fccc0
+12.440 DROP_RC 0 
+12.444 CLOSE_RC 0 
+12.444 ROUND48_TEST_DONE started=True
+Q6SH_CAPTURE_RC=0
+LATE_RMMOD_RC=1
+POST_STATE=running RPMSG=8 TAINT=4740
+PCM2_POST=closed PCM3_POST=closed
+Q6SH_UNLOADED
+DONE
+Q6SH_SSH_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

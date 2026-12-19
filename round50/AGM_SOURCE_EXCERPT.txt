@@ -1,0 +1,78 @@
+35c3491ff5566de4f60a64ad47e74fb39cd192e0
+2026-07-11 14:28:17 +0300 Merge tag 'LA.VENDOR.1.0.r1-29900-WAIPIO.QSSI16.0' into staging/lineage-23.2_merge-LA.VENDOR.1.0.r1-29900-WAIPIO.QSSI16.0
+int configure_rd_shared_mem_ep(struct module_info *mod,
+                            struct graph_obj *graph_obj)
+{
+    int ret = 0;
+    struct session_obj *sess_obj = graph_obj->sess_obj;
+    struct apm_module_param_data_t *header;
+    struct param_id_rd_sh_mem_cfg_t *rd_sh_mem_cfg;
+    uint8_t *payload = NULL;
+    size_t payload_size = 0;
+
+    AGM_LOGD("Enter");
+    /*
+     *Note: read shared mem ep is configured only in case of non-tunnel
+     *decode sessions where the client has configured the session with
+     *AGM_SESSION_FLAG_INBAND_SRCM flag
+     *In case of non-tunnel encode sessions, we set the num_frames_per_buff cfg
+     *as a part of calibration itself.
+     */
+    if (!(sess_obj->stream_config.sess_flags & AGM_SESSION_FLAG_INBAND_SRCM) &&
+        !(sess_obj->stream_config.sess_mode == AGM_SESSION_COMPRESS))
+        goto done;
+
+    AGM_LOGD("entry mod tag %x miid %x mid %x sess_flags %x",mod->tag, mod->miid, mod->mid,
+              sess_obj->stream_config.sess_flags);
+
+    payload_size = sizeof(struct apm_module_param_data_t) +
+                    sizeof(struct param_id_rd_sh_mem_cfg_t);
+
+    /*ensure that the payloadszie is byte multiple atleast*/
+    ALIGN_PAYLOAD(payload_size, 8);
+
+    payload = calloc(1,(size_t)payload_size);
+    if (!payload) {
+        AGM_LOGE("Not enough memory for payload");
+        ret = -ENOMEM;
+        goto done;
+    }
+
+    header = (struct apm_module_param_data_t*)payload;
+
+    rd_sh_mem_cfg = (struct param_id_rd_sh_mem_cfg_t *)(payload
+                       + sizeof(struct apm_module_param_data_t));
+
+    header->module_instance_id = mod->miid;
+    header->param_id = PARAM_ID_RD_SH_MEM_CFG;
+    header->error_code = 0x0;
+    header->param_size = sizeof(struct param_id_rd_sh_mem_cfg_t);
+
+    /*
+     *In NT mode session in_media config represents config for data being captured
+     *Hence for NT Mode decode it would mean PCM data.
+     */
+    if (sess_obj->stream_config.sess_mode == AGM_SESSION_NON_TUNNEL) {
+        rd_sh_mem_cfg->metadata_control_flags = 0x2; /*ENABLE_MEDIA_FORMAT_MD*/
+    if (is_format_pcm(sess_obj->in_media_config.format))
+       rd_sh_mem_cfg->num_frames_per_buffer = 0x0; /*As many frames as possible*/
+    else
+       /*TODO:This is encode usecase hence ideally client wont enable SRCM event
+        *Even if the client wants it enabled, then we configure 1 frame every for
+        *every read call;
+        */
+       rd_sh_mem_cfg->num_frames_per_buffer = 0x1;
+    }
+
+    if (sess_obj->stream_config.sess_mode == AGM_SESSION_COMPRESS &&
+        sess_obj->stream_config.dir == TX) {
+        rd_sh_mem_cfg->num_frames_per_buffer = 0x1;
+        AGM_LOGD("compress capture uses 1 frame per buffer");
+    }
+
+    ret = gsl_set_custom_config(graph_obj->graph_handle, payload, payload_size);
+    if (ret != 0) {
+        ret = ar_err_get_lnx_err_code(ret);
+        AGM_LOGE("custom_config command for module %d failed with error %d",
+                      mod->tag, ret);
+    }

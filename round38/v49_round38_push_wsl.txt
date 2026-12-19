@@ -1,0 +1,9 @@
+STDOUT
+LOCAL_SHA=d9edfe31201833784e12322405cc3d6443ee04659df1ae09ad3e52c980e9b8f9 v49_round38_graph3_capture.py 575a82fe366e6c8b43d06750c6324fc7bcda315bfa9678e421b0a0021fd57fe4 v49_round38_graph3_capture.sh
+d9edfe31201833784e12322405cc3d6443ee04659df1ae09ad3e52c980e9b8f9  /opt/p60snd/tools/v49_round38_graph3_capture.py
+PUSH_PY_RC=0
+575a82fe366e6c8b43d06750c6324fc7bcda315bfa9678e421b0a0021fd57fe4  /opt/p60snd/tools/v49_round38_graph3_capture.sh
+PUSH_SH_RC=0
+
+STDERR
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

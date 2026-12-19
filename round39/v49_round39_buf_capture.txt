@@ -1,0 +1,124 @@
+DATE=2026-04-28T02:36:28Z UPTIME=24454.70 BOOT=b9e76b46-0a9f-4f82-8698-b1bd463b11e0 TAINT=4740
+UNAME=Linux p60 6.17.0-rc1-gc25f056e0c20-dirty #18 SMP PREEMPT Thu Dec 17 19:20:28 CST 2026 aarch64 GNU/Linux
+PRE_STATE=running RPMSG=8
+PCM2_PRE=closed PCM3_PRE=closed
+OWN_DIAG_NONE
+WARNCOUNT_PRE=22
+5a648019fa97a849a5a55a31750655cb59b8ab4b194a802b072a4ad6eed4b2f8  /opt/p60snd/p60q6buf.ko
+4d8b580ef750812111af18c11d3db31fcf7dd58a1787c3ac781938f7a588bff6  /opt/p60snd/tools/v49_round39_buf_capture.py
+ROUTE_PRE
+CTRL 11 INTEGER count 1 'VA_AIF1_CAP Mixer DEC0'
+  CURINT [1]
+CTRL 12 INTEGER count 1 'VA_AIF1_CAP Mixer DEC1'
+--
+CTRL 23 ENUMERATED count 1 'VA DMIC MUX0'
+  ITEM 0 'ZERO'
+  ITEM 1 'ZERO'
+--
+CTRL 27 ENUMERATED count 1 'VA DEC0 MUX'
+  ITEM 0 'VA_DMIC'
+  ITEM 1 'VA_DMIC'
+--
+CTRL 34 INTEGER count 2 'MultiMedia3 Mixer VA_CODEC_DMA_TX_0'
+  CURINT [1, 0]
+CTRL 35 INTEGER count 2 'MultiMedia4 Mixer TX_CODEC_DMA_TX_3'
+--
+CTRL 36 INTEGER count 2 'MultiMedia4 Mixer VA_CODEC_DMA_TX_0'
+  CURINT [0, 0]
+CTRL 37 INTEGER count 2 'PRIMARY_MI2S_RX Audio Mixer MultiMedia2'
+CAPTURE_START
+0.137 G_APM 0xffff80007b2f10d8
+0.138 CARDADDR 0xffff00002d3a5880
+0.147 OPEN_RC 0 
+0.159 SET_PARAMS_RC 0  STATUS state: PREPARED owner_pid : 19908 trigger_time: 0.000000000 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+0.159 PRE_CANARY_STATUS state: PREPARED owner_pid : 19908 trigger_time: 0.000000000 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+0.167 Q6BUF_INSMOD 1 mode 1 rc 0  
+0.192 DMESG [24415.560523] p60q6buf[1]: REFUSE bad_graph g=ffff0000484f7e00
+0.192 DMESG [24455.084873] p60q6buf[1]: STATE mode=1 g=ffff000030fdcb40 priv=ffff000040b4fc00 ss=ffff00002a7f7800 rt=ffff00002f9d2800 rstate=2 pstate=3 start=0 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+0.192 DMESG [24455.086293] p60q6buf[1]: CANARY_FILL len=96000 not_a5=0
+0.207 Q6BUF_RMMOD 1 rc 0 
+0.209 START_RC 0  STATUS state: RUNNING owner_pid : 19908 trigger_time: 24455.117894576 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+0.209 POST_START_STATUS state: RUNNING owner_pid : 19908 trigger_time: 24455.117894576 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+0.238 Q6BUF_INSMOD 2 mode 0 rc 0  
+0.246 DMESG [24455.135931] p60q6buf[2]: STATE mode=0 g=ffff000030fdcb40 priv=ffff000040b4fc00 ss=ffff00002a7f7800 rt=ffff00002f9d2800 rstate=3 pstate=2 start=1 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+0.246 DMESG [24455.156381] p60q6buf[2]: SCAN rstate=3 start=1 hw_ptr=0 dsp_buf=0 num_periods=2 mem_map_handle=0xb083d918
+0.246 DMESG [24455.156536] p60q6buf[2]: RAW len=96000 zero_bytes=0 a5_bytes=96000 nonzero_s16=48000 first_nz_byte=2 first_non_a5=0 peak_abs=23131 sumsq=25682071728000
+0.246 DMESG [24455.156741] p60q6buf[2]: PERIOD 0 phys=0x00000001ffe80000 size=48000 host_va=ffff800086444000
+0.246 DMESG [24455.156871] p60q6buf[2]: PERIOD 1 phys=0x00000001ffe8bb80 size=48000 host_va=ffff80008644fb80
+0.246 DMESG [24455.156999] p60q6buf[2]: HEAD64 a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+0.288 Q6BUF_RMMOD 2 rc 0 
+0.288 AFTER_SCAN2_STATUS state: RUNNING owner_pid : 19908 trigger_time: 24455.117894576 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+1.289 WAIT 0 0  STATUS state: RUNNING owner_pid : 19908 trigger_time: 24455.117894576 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+1.289 AVAIL 0 0 
+1.300 Q6BUF_INSMOD 3 mode 0 rc 0  
+1.311 DMESG [24456.215093] p60q6buf[3]: STATE mode=0 g=ffff000030fdcb40 priv=ffff000040b4fc00 ss=ffff00002a7f7800 rt=ffff00002f9d2800 rstate=3 pstate=2 start=1 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+1.311 DMESG [24456.219140] p60q6buf[3]: SCAN rstate=3 start=1 hw_ptr=0 dsp_buf=0 num_periods=2 mem_map_handle=0xb083d918
+1.311 DMESG [24456.219238] p60q6buf[3]: RAW len=96000 zero_bytes=0 a5_bytes=96000 nonzero_s16=48000 first_nz_byte=2 first_non_a5=0 peak_abs=23131 sumsq=25682071728000
+1.311 DMESG [24456.219374] p60q6buf[3]: PERIOD 0 phys=0x00000001ffe80000 size=48000 host_va=ffff800086444000
+1.311 DMESG [24456.219459] p60q6buf[3]: PERIOD 1 phys=0x00000001ffe8bb80 size=48000 host_va=ffff80008644fb80
+1.311 DMESG [24456.219544] p60q6buf[3]: HEAD64 a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+1.359 Q6BUF_RMMOD 3 rc 0 
+1.359 AFTER_SCAN_STATUS 3 state: RUNNING owner_pid : 19908 trigger_time: 24455.117894576 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0 AVAIL_NOW 0
+2.361 WAIT 1 0  STATUS state: RUNNING owner_pid : 19908 trigger_time: 24455.117894576 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0
+2.361 AVAIL 1 0 
+2.372 Q6BUF_INSMOD 4 mode 0 rc 0  
+2.382 DMESG [24457.286736] p60q6buf[4]: STATE mode=0 g=ffff000030fdcb40 priv=ffff000040b4fc00 ss=ffff00002a7f7800 rt=ffff00002f9d2800 rstate=3 pstate=2 start=1 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+2.382 DMESG [24457.290599] p60q6buf[4]: SCAN rstate=3 start=1 hw_ptr=0 dsp_buf=0 num_periods=2 mem_map_handle=0xb083d918
+2.382 DMESG [24457.290692] p60q6buf[4]: RAW len=96000 zero_bytes=0 a5_bytes=96000 nonzero_s16=48000 first_nz_byte=2 first_non_a5=0 peak_abs=23131 sumsq=25682071728000
+2.382 DMESG [24457.290823] p60q6buf[4]: PERIOD 0 phys=0x00000001ffe80000 size=48000 host_va=ffff800086444000
+2.382 DMESG [24457.290904] p60q6buf[4]: PERIOD 1 phys=0x00000001ffe8bb80 size=48000 host_va=ffff80008644fb80
+2.382 DMESG [24457.290986] p60q6buf[4]: HEAD64 a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+2.403 Q6BUF_RMMOD 4 rc 0 
+2.403 AFTER_SCAN_STATUS 4 state: RUNNING owner_pid : 19908 trigger_time: 24455.117894576 tstamp : 0.000000000 delay : 0 avail : 0 avail_max : 0 ----- hw_ptr : 0 appl_ptr : 0 AVAIL_NOW 0
+2.403 FINAL_AVAIL 0
+2.403 DROP_RC 0 
+2.407 CLOSE_RC 0 
+2.407 ROUND39_BUF_TEST_DONE
+BUF_CAPTURE_RC=0
+POST_STATE=running RPMSG=8 TAINT=4740
+PCM2_POST=closed PCM3_POST=closed
+OWN_DIAG_UNLOADED
+WARNCOUNT_POST=22
+RECENT_ERR
+[11624.404100] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/vdd-micb-supply
+[11786.959783] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+[11817.685493] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+[12468.695303] Internal error: Oops: 0000000096000006 [#1]  SMP
+[13064.014894] Internal error: Oops: 0000000096000007 [#2]  SMP
+[20079.974041] WARNING: CPU: 6 PID: 18956 at lib/idr.c:269 idr_get_next+0x138/0x144
+TAILDMESG
+[23730.453210] p60q6gr: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480 offset lock=88 state=120 graph_idr=144 inline_size=264
+[23730.453346] p60q6gr: GRAPH id=3 state=0 start_count=1 info=ffff000028c43c00 graph=ffff000028446e00
+[23730.453444] p60q6gr: GRAPH id=110 state=0 start_count=1 info=ffff000027ad88c0 graph=ffff000028447a00
+[23730.453542] p60q6gr: TOTAL 2 apmstate=1
+[23732.502425] p60q6gr: EXIT
+[24415.560523] p60q6buf[1]: REFUSE bad_graph g=ffff0000484f7e00
+[24455.084873] p60q6buf[1]: STATE mode=1 g=ffff000030fdcb40 priv=ffff000040b4fc00 ss=ffff00002a7f7800 rt=ffff00002f9d2800 rstate=2 pstate=3 start=0 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+[24455.086293] p60q6buf[1]: CANARY_FILL len=96000 not_a5=0
+[24455.117200] p60q6buf[1]: EXIT
+[24455.135931] p60q6buf[2]: STATE mode=0 g=ffff000030fdcb40 priv=ffff000040b4fc00 ss=ffff00002a7f7800 rt=ffff00002f9d2800 rstate=3 pstate=2 start=1 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+[24455.156381] p60q6buf[2]: SCAN rstate=3 start=1 hw_ptr=0 dsp_buf=0 num_periods=2 mem_map_handle=0xb083d918
+[24455.156536] p60q6buf[2]: RAW len=96000 zero_bytes=0 a5_bytes=96000 nonzero_s16=48000 first_nz_byte=2 first_non_a5=0 peak_abs=23131 sumsq=25682071728000
+[24455.156741] p60q6buf[2]: PERIOD 0 phys=0x00000001ffe80000 size=48000 host_va=ffff800086444000
+[24455.156871] p60q6buf[2]: PERIOD 1 phys=0x00000001ffe8bb80 size=48000 host_va=ffff80008644fb80
+[24455.156999] p60q6buf[2]: HEAD64 a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+[24455.170688] p60q6buf[2]: EXIT
+[24456.215093] p60q6buf[3]: STATE mode=0 g=ffff000030fdcb40 priv=ffff000040b4fc00 ss=ffff00002a7f7800 rt=ffff00002f9d2800 rstate=3 pstate=2 start=1 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+[24456.219140] p60q6buf[3]: SCAN rstate=3 start=1 hw_ptr=0 dsp_buf=0 num_periods=2 mem_map_handle=0xb083d918
+[24456.219238] p60q6buf[3]: RAW len=96000 zero_bytes=0 a5_bytes=96000 nonzero_s16=48000 first_nz_byte=2 first_non_a5=0 peak_abs=23131 sumsq=25682071728000
+[24456.219374] p60q6buf[3]: PERIOD 0 phys=0x00000001ffe80000 size=48000 host_va=ffff800086444000
+[24456.219459] p60q6buf[3]: PERIOD 1 phys=0x00000001ffe8bb80 size=48000 host_va=ffff80008644fb80
+[24456.219544] p60q6buf[3]: HEAD64 a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+[24456.231943] p60q6buf[3]: EXIT
+[24457.286736] p60q6buf[4]: STATE mode=0 g=ffff000030fdcb40 priv=ffff000040b4fc00 ss=ffff00002a7f7800 rt=ffff00002f9d2800 rstate=3 pstate=2 start=1 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+[24457.290599] p60q6buf[4]: SCAN rstate=3 start=1 hw_ptr=0 dsp_buf=0 num_periods=2 mem_map_handle=0xb083d918
+[24457.290692] p60q6buf[4]: RAW len=96000 zero_bytes=0 a5_bytes=96000 nonzero_s16=48000 first_nz_byte=2 first_non_a5=0 peak_abs=23131 sumsq=25682071728000
+[24457.290823] p60q6buf[4]: PERIOD 0 phys=0x00000001ffe80000 size=48000 host_va=ffff800086444000
+[24457.290904] p60q6buf[4]: PERIOD 1 phys=0x00000001ffe8bb80 size=48000 host_va=ffff80008644fb80
+[24457.290986] p60q6buf[4]: HEAD64 a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+[24457.303595] p60q6buf[4]: EXIT
+DONE
+ROUND39_SSH_RC=0
+
+STDERR
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

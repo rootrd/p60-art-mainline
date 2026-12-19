@@ -1,0 +1,5 @@
+export SSH_ASKPASS=/mnt/o/agent-tmp/p60_workspace/v39/p60_askpass.sh SSH_ASKPASS_REQUIRE=force DISPLAY=:0
+timeout 120 setsid ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/mnt/o/agent-tmp/p60_workspace/v39/v39_known_hosts -o PreferredAuthentications=password -o PubkeyAuthentication=no -o NumberOfPasswordPrompts=1 -o ConnectTimeout=8 -o LogLevel=ERROR root@192.168.42.1 "bash /opt/p60snd/tools/v49_round43_q6s2_capture.sh" 2>&1
+RC=$?
+echo Q6SH_SSH_RC=$RC
+exit $RC

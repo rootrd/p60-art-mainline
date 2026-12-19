@@ -1,0 +1,53 @@
+HASHES
+e8a202ad4a6a19debfa1be6409ac6d23bca142bd6cfafe4c71f1146249ffe663  sound/soc/qcom/qdsp6/q6apm-dai.ko
+56865a33691bca9bd715a8d6c0acb9fcfd801bb2689d77badb640a3b9f6e64fc  sound/soc/qcom/qdsp6/snd-q6apm.ko
+c9f729e7a39af6f5338b55eccba74d31b0f55d93e6a0f5d46a34e6e825c512cf  sound/soc/qcom/qdsp6/q6apm-dai.o
+40d452e0ad325c68dd46fdfbf652bddd5e24506ef42590578b2d21fedd37f77c  sound/soc/qcom/qdsp6/q6apm.o
+MODINFO
+qcom,q6apm-dais
+name=q6apm_dai
+depends=snd-soc-core,snd-pcm,snd-q6apm
+alias=of:N*T*Cqcom,q6apm-dais
+alias=of:N*T*Cqcom,q6apm-daisC*
+vermagic=6.17.0-rc1-gc25f056e0c20-dirty SMP preempt mod_unload aarch64
+q6apm_dai_prepare
+%s: q6apm_open_write failed
+q6apm_dai_open
+q6apm-dai
+q6apm_dai
+__mod_device_table__of__q6apm_dai_device_id
+q6apm_dai_prepare
+q6apm_dai_trigger
+q6apm_dai_compr_pointer
+q6apm_write_async
+q6apm_set_real_module_id
+q6apm_map_memory_regions
+q6apm_dai_platform_driver_init
+sound/soc/qcom/qdsp6/q6apm-dai.c
+TRIGGER_CALLS_IN_FINAL_KO
+000000000000065c <q6apm_dai_trigger>:
+     664: 54000628     	b.hi	0x728 <q6apm_dai_trigger+0xcc>
+     694: 540002a0     	b.eq	0x6e8 <q6apm_dai_trigger+0x8c>
+     6a0: 540002e1     	b.ne	0x6fc <q6apm_dai_trigger+0xa0>
+     6ac: 54000281     	b.ne	0x6fc <q6apm_dai_trigger+0xa0>
+     6b4: 94000000     	bl	0x6b4 <q6apm_dai_trigger+0x58>
+		00000000000006b4:  R_AARCH64_CALL26	q6apm_graph_start
+     6b8: 350002e0     	cbnz	w0, 0x714 <q6apm_dai_trigger+0xb8>
+     6c0: 340001e8     	cbz	w8, 0x6fc <q6apm_dai_trigger+0xa0>
+     6cc: 94000000     	bl	0x6cc <q6apm_dai_trigger+0x70>
+		00000000000006cc:  R_AARCH64_CALL26	q6apm_read
+     6d0: 37f80220     	tbnz	w0, #0x1f, 0x714 <q6apm_dai_trigger+0xb8>
+     6e0: 54ffff43     	b.lo	0x6c8 <q6apm_dai_trigger+0x6c>
+     6e4: 14000007     	b	0x700 <q6apm_dai_trigger+0xa4>
+     6f0: 540000c0     	b.eq	0x708 <q6apm_dai_trigger+0xac>
+     6f8: 14000007     	b	0x714 <q6apm_dai_trigger+0xb8>
+     704: 14000003     	b	0x710 <q6apm_dai_trigger+0xb4>
+READ_IN_FINAL_KO
+00000000000009e0 <q6apm_read>:
+		0000000000000a88:  R_AARCH64_CALL26	audioreach_alloc_pkt
+		0000000000000a9c:  R_AARCH64_CALL26	mutex_lock
+		0000000000000ae4:  R_AARCH64_CALL26	mutex_unlock
+		0000000000000af0:  R_AARCH64_CALL26	gpr_send_port_pkt
+		0000000000000afc:  R_AARCH64_CALL26	kfree
+GRAPH_START_IN_FINAL_KO
+00000000000013a8 <q6apm_graph_start>:

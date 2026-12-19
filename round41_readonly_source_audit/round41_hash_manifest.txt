@@ -1,0 +1,14 @@
+Round 41 final document verification
+Host timestamp: 2026-12-18T08:01:31.8820825+08:00
+
+Round 41 host-only mainline 7.3 qdsp6 delta audit (evidence242). No SSH or phone action; no PCM open/capture/flush/start/reprepare/reopen, module load/unload, build or hardware write.
+Goal active/incomplete; never captured nonzero microphone PCM. Last actual capture remains round51; last read-only phone baseline remains round40.
+
+AGENTS_updated.md lines=149 bytes=51454 sha256=545BD868D98E16B013A7F38906B468C18027F9074D35FADA6E7CA307D0DFAFDD
+AUDIO-HANDOFF_updated.md lines=298 bytes=86897 sha256=A9ADA45D70D43A150EFA5DD7F24AAD576D06E4619405AD7F9D78516000DFCAB7
+status_updated.md lines=273 bytes=92140 sha256=74F55D4950CF9E1AAC643A4ACA7039F1D05C43F037B42144BD4156AA8FBD47A3
+tech-debt_updated.md lines=207 bytes=63895 sha256=65C34D6A9DCAF65E6418E76E808240FDD5B3F979C5CF686C08D4F78CE7A68F9C
+evidence_updated.md lines=802 bytes=372793 sha256=A7B55AB48506D5361A14928037D53BB61ACA894F3418DF317911C02B45BFE6DD
+round41_readonly_source_audit/evidence242_round41_readonly_mainline73_qdsp6_delta_audit.md lines=20 bytes=5157 sha256=327C05664D508A120D28D02E058889E702C98E0DE9067A52E68543609A9A591F
+
+Manifest excludes itself. Round40 baseline and prior history/manifests were not modified.

@@ -1,0 +1,17 @@
+DATE 2026-04-28T01:54:02Z UPTIME 21908.60
+STATE running TAINT 4740
+PCM_PRE /proc/asound/card0/pcm2c/sub0/status closed
+PCM_PRE /proc/asound/card0/pcm3c/sub0/status closed
+OWN_DIAG_PRE []
+GAPM_COUNT 1 GAPM 0xffff80007b2f10d8
+Q6MI_INSMOD_RC 0 
+MI_DMESG [21908.773151] p60q6mi: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480
+MI_DMESG [21908.773227] p60q6mi: TOTAL 0
+MI_DMESG_LINES 2
+Q6MI_RMMOD_RC 0 
+OWN_DIAG_POST []
+STATE_POST running TAINT_POST 4740
+PCM_POST /proc/asound/card0/pcm2c/sub0/status closed
+PCM_POST /proc/asound/card0/pcm3c/sub0/status closed
+Q6MI_RUN_DONE
+Q6MI_SSH_RC=0

@@ -1,0 +1,64 @@
+DATE=2026-04-28T01:18:47Z UPTIME=19793.29 TAINT=4740
+PRE_STATE=running RPMSG=8 RT=suspended
+PCM2_PRE=closed PCM3_PRE=closed
+NO_Q6_DIAG_MODULES_LOADED
+0.128 G_APM 0xffff80007b2f10d8
+0.128 BEFORE_OPEN channels 2
+0.136 OPEN_RC 0 
+0.148 SET_PARAMS_RC 0  channels 2
+0.149 START_RC 0 
+0.167 Q6FL_INSMOD_RC 0 
+0.167 FLUSH_RETURNED_AT 0.167
+0.176 FL_DMESG [19793.549267] p60q6fl: BEFORE graph=ffff00007f30c780 arid=2 start=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=0x2001001 grstat=0
+0.176 FL_DMESG [19793.549699] p60q6fl: FLUSH_RC 0 graph=ffff00007f30c780 start=1 txdsp=0 txhw=2 gropc=0x5001005 grstat=0
+0.176 FL_DMESG [19793.549807] p60q6fl: AFTER rc=0 start=1 rstate=3 pstate=2 txdsp=0 txhw=2
+0.945 PROGRESS t 0.568 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+1.450 PROGRESS t 1.073 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+1.957 PROGRESS t 1.58 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+2.461 PROGRESS t 2.084 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+2.968 PROGRESS t 2.591 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+3.475 PROGRESS t 3.098 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+3.981 PROGRESS t 3.603 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+4.488 PROGRESS t 4.111 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+4.994 PROGRESS t 4.617 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+5.500 PROGRESS t 5.122 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+6.005 PROGRESS t 5.628 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+6.513 PROGRESS t 6.136 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+7.019 PROGRESS t 6.641 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+7.525 PROGRESS t 7.148 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+8.033 PROGRESS t 7.655 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+8.538 PROGRESS t 8.161 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+9.044 PROGRESS t 8.667 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+9.552 PROGRESS t 9.175 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+10.058 PROGRESS t 9.681 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+10.565 PROGRESS t 10.188 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+11.073 PROGRESS t 10.695 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+11.578 PROGRESS t 11.201 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+12.084 PROGRESS t 11.707 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+12.589 PROGRESS t 12.212 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+13.097 PROGRESS t 12.719 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+13.604 PROGRESS t 13.227 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+14.109 PROGRESS t 13.732 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+14.617 PROGRESS t 14.239 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+15.121 PROGRESS t 14.744 total 23999 reads 25 avail_last 0 peaks [0, 0] nonzero [0, 0] rms [0, 0]
+15.425 FINAL_OBSERVED_SEC 15.048 TOTAL_FRAMES 23999 READS 25 PEAKS [0, 0] NONZERO [0, 0] RMS [0, 0]
+15.460 Q6FL_RMMOD_RC 0 
+15.484 FL_DMESG [19793.549267] p60q6fl: BEFORE graph=ffff00007f30c780 arid=2 start=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=0x2001001 grstat=0
+15.484 FL_DMESG [19793.549699] p60q6fl: FLUSH_RC 0 graph=ffff00007f30c780 start=1 txdsp=0 txhw=2 gropc=0x5001005 grstat=0
+15.484 FL_DMESG [19793.549807] p60q6fl: AFTER rc=0 start=1 rstate=3 pstate=2 txdsp=0 txhw=2
+15.484 FL_DMESG [19808.811490] p60q6fl: EXIT txhw=2
+15.484 DROP_RC 0 
+15.487 CLOSE_RC 0 
+15.487 STEREO_CAPTURE_TEST_DONE
+Q6FL_LONG_CAPTURE_RC=0
+POST_STATE=running RPMSG=8 TAINT=4740
+PCM2_POST=closed PCM3_POST=closed
+Q6FL_UNLOADED
+CLOCK
+    fsgen                            0       0        0        19200000    0          0     50000      N      33f0000.codec                   fsgen                    
+ LPASS_CLK_ID_VA_CORE_2X_MCLK        0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_TX_CORE_MCLK           1       1        0        19200000    0          0     50000      Y   33f0000.codec                   mclk                     
+ LPASS_CLK_ID_VA_CORE_MCLK           0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+DONE
+SSH_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

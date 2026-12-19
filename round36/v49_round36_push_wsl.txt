@@ -1,0 +1,5 @@
+52b67da914f3261351a4fec2e568eb0a926d4b1cafab710ddce1c6eb70a2fb05  /opt/p60snd/p60q6tp.ko
+PUSH_Q6TP_RC=0
+30c3ea6f633e57f918aeff7bc199f59cd6e82510feff427128d3094d17384107  /opt/p60snd/tools/v49_capture_2ch_q6tp.py
+PUSH_Q6TP_PY_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

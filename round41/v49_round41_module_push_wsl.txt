@@ -1,0 +1,3 @@
+PUSH_LOCAL_SHA=7eb556f9078cfcd1363605eedd038f5fcc94bee63629b9552c7fb0748b55be78 v49_round41_module_check.sh
+7eb556f9078cfcd1363605eedd038f5fcc94bee63629b9552c7fb0748b55be78  /opt/p60snd/tools/v49_round41_module_check.sh
+PUSH_MODCHECK_SH_RC=0

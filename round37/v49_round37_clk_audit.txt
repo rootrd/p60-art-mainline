@@ -1,0 +1,94 @@
+DATE=2026-04-28T02:21:50Z UPTIME=23575.83 BOOT=b9e76b46-0a9f-4f82-8698-b1bd463b11e0
+STATE=running RPMEM=8
+closed
+---AUDIO_CLOCKS---
+ LPASS_HW_DCODEC                     1       1        0        0           0          0     50000      Y   33f0000.codec                   dcodec                   
+ LPASS_HW_MACRO                      1       1        0        0           0          0     50000      Y   33f0000.codec                   macro                    
+ LPASS_CLK_ID_RX_CORE_MCLK2_2X_MCLK  1       1        0        19200000    0          0     50000      Y   33f0000.codec                   npl                      
+    fsgen                            0       0        0        19200000    0          0     50000      N      33f0000.codec                   fsgen                    
+ LPASS_CLK_ID_WSA2_CORE_TX_2X_MCLK   0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_WSA2_CORE_TX_MCLK      0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_WSA_CORE_TX_2X_MCLK    0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_WSA_CORE_TX_MCLK       0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_RX_CORE_TX_2X_MCLK     0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_RX_CORE_TX_MCLK        0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_WSA2_CORE_2X_MCLK      0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_WSA2_CORE_MCLK         0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_VA_CORE_2X_MCLK        0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_RX_CORE_NPL_MCLK       0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_RX_CORE_MCLK           0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_TX_CORE_NPL_MCLK       0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_TX_CORE_MCLK           1       1        0        19200000    0          0     50000      Y   33f0000.codec                   mclk                     
+                                                                                                           33f0000.codec                   mclk                     
+ LPASS_CLK_ID_VA_CORE_MCLK           0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_WSA_CORE_NPL_MCLK      0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_WSA_CORE_MCLK          0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_QUI_MI2S_OSR           0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_INT6_MI2S_IBIT         0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_INT5_MI2S_IBIT         0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_INT4_MI2S_IBIT         0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_INT3_MI2S_IBIT         0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_INT2_MI2S_IBIT         0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_INT1_MI2S_IBIT         0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_INT0_MI2S_IBIT         0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_SEN_MI2S_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_SEN_MI2S_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_QUI_MI2S_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_QUI_MI2S_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_SPEAKER_I2S_OSR        0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_SPEAKER_I2S_EBIT       0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_SPEAKER_I2S_IBIT       0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_QUAD_MI2S_EBIT         0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_QUAD_MI2S_IBIT         0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_TER_MI2S_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_TER_MI2S_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_SEC_MI2S_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_SEC_MI2S_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_PRI_MI2S_EBIT          0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_PRI_MI2S_IBIT          0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+---PRM_DEBUG---
+/sys/kernel/debug/clk/LPASS_HW_DCODEC
+/sys/kernel/debug/clk/LPASS_HW_MACRO
+/sys/kernel/debug/clk/LPASS_CLK_ID_RX_CORE_MCLK2_2X_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_WSA2_CORE_TX_2X_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_WSA2_CORE_TX_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_WSA_CORE_TX_2X_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_WSA_CORE_TX_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_RX_CORE_TX_2X_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_RX_CORE_TX_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_WSA2_CORE_2X_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_WSA2_CORE_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_VA_CORE_2X_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_RX_CORE_NPL_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_RX_CORE_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_TX_CORE_NPL_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_TX_CORE_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_VA_CORE_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_WSA_CORE_NPL_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_WSA_CORE_MCLK
+/sys/kernel/debug/clk/LPASS_CLK_ID_QUI_MI2S_OSR
+/sys/kernel/debug/clk/LPASS_CLK_ID_INT6_MI2S_IBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_INT5_MI2S_IBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_INT4_MI2S_IBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_INT3_MI2S_IBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_INT2_MI2S_IBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_INT1_MI2S_IBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_INT0_MI2S_IBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_SEN_MI2S_EBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_SEN_MI2S_IBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_QUI_MI2S_EBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_QUI_MI2S_IBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_SPEAKER_I2S_OSR
+/sys/kernel/debug/clk/LPASS_CLK_ID_SPEAKER_I2S_EBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_SPEAKER_I2S_IBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_QUAD_MI2S_EBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_QUAD_MI2S_IBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_TER_MI2S_EBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_TER_MI2S_IBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_SEC_MI2S_EBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_SEC_MI2S_IBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_PRI_MI2S_EBIT
+/sys/kernel/debug/clk/LPASS_CLK_ID_PRI_MI2S_IBIT
+---MODULES---
+OWN_DIAG_NONE
+SSH_RC=0

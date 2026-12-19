@@ -1,0 +1,1 @@
+savedcmd_p60thp_input.ko := ld.lld -r -EL  -maarch64elf -z norelro -z noexecstack --build-id=sha1  -T /root/linux-sm8450-liuqin/scripts/module.lds -o p60thp_input.ko p60thp_input.o p60thp_input.mod.o .module-common.o

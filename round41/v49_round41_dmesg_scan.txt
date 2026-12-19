@@ -1,0 +1,570 @@
+dclean: removing orphan snd_card file entry file=ffff00002a64eb40
+[13377.307852] p60cardclean: removing orphan snd_card file entry file=ffff00004856c9c0
+[13377.307938] p60cardclean: removed 2 orphan card-file entries, list_empty=1
+[13377.308017] p60cardclean: reinitialized empty open_wait for pcm VA Capture
+[13377.308096] p60cardclean: reinitialized empty open_wait for pcm MultiMedia1 Playback
+[13377.308184] p60cardclean: reinitialized empty open_wait for pcm MultiMedia2 Playback
+[13377.308272] p60cardclean: reinitialized empty open_wait for pcm MultiMedia3 Capture
+[13377.308358] p60cardclean: reinitialized empty open_wait for pcm MultiMedia4 Capture
+[13377.316215] p60card110: updated VA Capture cpu sound-dai to phandle 50002002 args 110 changeset id=17
+[13844.384794] p60cardunref: pdev drvdata=ffff000040ba2480
+[13844.384854] p60cardunref: snd_card=ffff00002ee86000 card_dev kref=2; dropping the two unreturned snd_card_unref refs
+[13844.389342] snd-sc8280xp p60-snd: ASoC: Parent card not yet available, widget card binding deferred
+[13844.389458] q6apm-dai 3000000.remoteproc:glink-edge:gpr:service@1:dais: Trying to bind component "3000000.remoteproc:glink-edge:gpr:service@1:dais" to card "SM8450-HDK" but is already bound to card "(null)"
+[13844.389668] snd-sc8280xp p60-snd: ASoC: failed to instantiate card -19
+[13997.445933] p60compdiag: total=0
+[14023.665251] p60compdiag: clist=ffff800082bf14b0
+[14023.665462] p60compdiag: total=0
+[14037.216320] p60compdiag: clist=ffff80007b3550b0
+[14037.216527] p60compdiag: comp=33f0000.codec dev=33f0000.codec ptr=ffff000043252480 card=0000000000000000 cardname=(null) probed=0
+[14037.217013] p60compdiag: comp=gprsvc:service:2:1 dev=gprsvc:service:2:1 ptr=ffff000033cd7e80 card=0000000000000000 cardname=(null) probed=0
+[14037.217533] p60compdiag: comp=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais ptr=ffff000028576480 card=0000000000000000 cardname=(null) probed=0
+[14037.218247] p60compdiag: comp=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais ptr=ffff000028577e80 card=ffff000040ba2480 cardname=(null) probed=0
+[14037.219111] p60compdiag: comp=snd-soc-dummy dev=snd-soc-dummy ptr=ffff0000431fa680 card=0000000000000000 cardname=(null) probed=0
+[14037.219554] p60compdiag: comp=snd-soc-dummy dev=snd-soc-dummy ptr=ffff0000431fb280 card=0000000000000000 cardname=(null) probed=0
+[14037.219990] p60compdiag: total=6
+[14071.046168] q6apm-dai 3000000.remoteproc:glink-edge:gpr:service@1:dais: really_probe: driver_sysfs_add failed
+[14232.451458] p60repop: q6apm parent dev=gprsvc:service:2:1 ptr=ffff00002cf98400 of_node=/soc@0/remoteproc@3000000/glink-edge/gpr/service@1
+[14232.451882] p60repop: depopulate returned; now populate new children under current q6apm device
+[14232.452158] p60repop: of_platform_populate ret=0
+[14378.021533] p60repop2: qdev=gprsvc:service:2:1 ptr=ffff00002cf98400
+[14378.024640] p60repop2: child=/soc@0/remoteproc@3000000/glink-edge/gpr/service@1/dais old_pdev=ffff00002b50c000
+[14378.025407] p60repop2: child=/soc@0/remoteproc@3000000/glink-edge/gpr/service@1/bedais old_pdev=ffff00002b50f800
+[14378.026034] p60repop2: destroyed 2 orphan devices; populate now
+[14378.026463] platform 3000000.remoteproc:glink-edge:gpr:service@1:dais: Adding to iommu group 9
+[14378.028319] P60 DEFER BEGIN: p60-snd
+[14378.030467] p60repop2: populate ret=0
+[14378.033338] snd-sc8280xp p60-snd: ASoC: Parent card not yet available, widget card binding deferred
+[14378.035801] ALSA: Control name 'stream0.vol_ctrl0 MultiMedia1 Playback Volume' truncated to 'stream0.vol_ctrl0 MultiMedia1 Playback Volu'
+[14378.036209] ALSA: Control name 'stream1.vol_ctrl1 MultiMedia2 Playback Volume' truncated to 'stream1.vol_ctrl1 MultiMedia2 Playback Volu'
+[14378.037322] input: SM8450-HDK Headset Jack as /devices/platform/p60-snd/sound/card0/input2
+[14378.038031] P60 DEFER END: p60-snd
+[15832.855731] p60dapmdiag: clist=ffff80007b3550b0 sizeof_reg=136 rdev_off=120
+[15832.856078] p60dapmdiag: C ptr=ffff00002b06e480 name=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais card=ffff00002d3a5880
+[15832.856822] p60dapmdiag: C ptr=ffff00002b06d480 name=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais card=ffff00002d3a5880
+[15832.857549] p60dapmdiag: C ptr=ffff000043252480 name=33f0000.codec dev=33f0000.codec card=ffff00002d3a5880
+[15832.858042] p60dapmdiag: REG w=ffff00002bbd7400 name=vdd-micb dapm=ffff000043252538 dapm_is_va=1 reg=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob rdevdev=regulator.10 uV=3032000 en=1 enable_count=0
+[15832.859139] p60dapmdiag: TARGET widgets=47 reg_widgets=1 micb_widgets=1
+[15832.859447] p60dapmdiag: C ptr=ffff000033cd7e80 name=gprsvc:service:2:1 dev=gprsvc:service:2:1 card=ffff00002d3a5880
+[15832.859875] p60dapmdiag: C ptr=ffff0000431fa680 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[15832.860169] p60dapmdiag: C ptr=ffff0000431fb280 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[15832.860462] p60dapmdiag: DONE comps=6 found=1 reg=1 micb=1 (read-only)
+[16047.885067] PRE w=ffff00002bbd7400 dapm=ffff000043252538 power=0
+[16047.885287] OLD handle=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob uV=3032000 en=1 enable_count=0 deferred=0
+[16047.885929] NEW handle=ffff00002afbb000 dev=33f0000.codec supply=33f0000.codec-vdd18 rdev=ffff000029038000 rname=vreg_s10b_1p8 uV=1800000 en=1 enable_count=0 deferred=0
+[16047.886846] SWAPPED w->regulator: old=ffff00004875c600 -> new=ffff00002afbb000 (vreg_bob -> vreg_s10b_1p8)
+[16108.271305] p60dapmdiag: clist=ffff80007b3550b0 sizeof_reg=136 rdev_off=120
+[16108.271649] p60dapmdiag: C ptr=ffff00002b06e480 name=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais card=ffff00002d3a5880
+[16108.272394] p60dapmdiag: C ptr=ffff00002b06d480 name=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais card=ffff00002d3a5880
+[16108.273123] p60dapmdiag: C ptr=ffff000043252480 name=33f0000.codec dev=33f0000.codec card=ffff00002d3a5880
+[16108.273617] p60dapmdiag: REG w=ffff00002bbd7400 name=vdd-micb dapm=ffff000043252538 dapm_is_va=1 power=0 active=0 reg=ffff00002afbb000 dev=33f0000.codec supply=33f0000.codec-vdd18 rdev=ffff000029038000 rname=vreg_s10b_1p8 rdevdev=regulator.2 uV=1800000 en=1 enable_count=0
+[16108.274794] p60dapmdiag: TARGET widgets=47 reg_widgets=1 micb_widgets=1
+[16108.275102] p60dapmdiag: C ptr=ffff000033cd7e80 name=gprsvc:service:2:1 dev=gprsvc:service:2:1 card=ffff00002d3a5880
+[16108.275454] p60dapmdiag: C ptr=ffff0000431fa680 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[16108.275749] p60dapmdiag: C ptr=ffff0000431fb280 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[16108.276042] p60dapmdiag: DONE comps=6 found=1 reg=1 micb=1 (read-only)
+[16132.819496] p60dapmdiag: clist=ffff80007b3550b0 sizeof_reg=136 rdev_off=120
+[16132.819584] p60dapmdiag: C ptr=ffff00002b06e480 name=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais card=ffff00002d3a5880
+[16132.819756] p60dapmdiag: C ptr=ffff00002b06d480 name=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais card=ffff00002d3a5880
+[16132.819923] p60dapmdiag: C ptr=ffff000043252480 name=33f0000.codec dev=33f0000.codec card=ffff00002d3a5880
+[16132.820036] p60dapmdiag: REG w=ffff00002bbd7400 name=vdd-micb dapm=ffff000043252538 dapm_is_va=1 power=1 active=0 reg=ffff00002afbb000 dev=33f0000.codec supply=33f0000.codec-vdd18 rdev=ffff000029038000 rname=vreg_s10b_1p8 rdevdev=regulator.2 uV=1800000 en=1 enable_count=1
+[16132.821207] p60dapmdiag: TARGET widgets=47 reg_widgets=1 micb_widgets=1
+[16132.821277] p60dapmdiag: C ptr=ffff000033cd7e80 name=gprsvc:service:2:1 dev=gprsvc:service:2:1 card=ffff00002d3a5880
+[16132.821389] p60dapmdiag: C ptr=ffff0000431fa680 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[16132.821491] p60dapmdiag: C ptr=ffff0000431fb280 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[16132.821593] p60dapmdiag: DONE comps=6 found=1 reg=1 micb=1 (read-only)
+[16144.840293] p60dapmdiag: clist=ffff80007b3550b0 sizeof_reg=136 rdev_off=120
+[16144.840525] p60dapmdiag: C ptr=ffff00002b06e480 name=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais card=ffff00002d3a5880
+[16144.841017] p60dapmdiag: C ptr=ffff00002b06d480 name=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais card=ffff00002d3a5880
+[16144.841498] p60dapmdiag: C ptr=ffff000043252480 name=33f0000.codec dev=33f0000.codec card=ffff00002d3a5880
+[16144.841831] p60dapmdiag: REG w=ffff00002bbd7400 name=vdd-micb dapm=ffff000043252538 dapm_is_va=1 power=0 active=0 reg=ffff00002afbb000 dev=33f0000.codec supply=33f0000.codec-vdd18 rdev=ffff000029038000 rname=vreg_s10b_1p8 rdevdev=regulator.2 uV=1800000 en=1 enable_count=0
+[16144.842789] p60dapmdiag: TARGET widgets=47 reg_widgets=1 micb_widgets=1
+[16144.843073] p60dapmdiag: C ptr=ffff000033cd7e80 name=gprsvc:service:2:1 dev=gprsvc:service:2:1 card=ffff00002d3a5880
+[16144.843492] p60dapmdiag: C ptr=ffff0000431fa680 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[16144.843786] p60dapmdiag: C ptr=ffff0000431fb280 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[16144.844079] p60dapmdiag: DONE comps=6 found=1 reg=1 micb=1 (read-only)
+[16145.941778] EXIT w=ffff00002bbd7400 power=0 new_enable_count=0 new_deferred=0
+[16145.941854] RESTORED w->regulator: ffff00002afbb000 -> ffff00004875c600; putting the test vdd18 handle
+[16147.026678] p60dapmdiag: clist=ffff80007b3550b0 sizeof_reg=136 rdev_off=120
+[16147.026988] p60dapmdiag: C ptr=ffff00002b06e480 name=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais card=ffff00002d3a5880
+[16147.027625] p60dapmdiag: C ptr=ffff00002b06d480 name=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais card=ffff00002d3a5880
+[16147.028247] p60dapmdiag: C ptr=ffff000043252480 name=33f0000.codec dev=33f0000.codec card=ffff00002d3a5880
+[16147.028670] p60dapmdiag: REG w=ffff00002bbd7400 name=vdd-micb dapm=ffff000043252538 dapm_is_va=1 power=0 active=0 reg=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob rdevdev=regulator.10 uV=3032000 en=1 enable_count=0
+[16147.029634] p60dapmdiag: TARGET widgets=47 reg_widgets=1 micb_widgets=1
+[16147.030004] p60dapmdiag: C ptr=ffff000033cd7e80 name=gprsvc:service:2:1 dev=gprsvc:service:2:1 card=ffff00002d3a5880
+[16147.030500] p60dapmdiag: C ptr=ffff0000431fa680 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[16147.030875] p60dapmdiag: C ptr=ffff0000431fb280 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[16147.031241] p60dapmdiag: DONE comps=6 found=1 reg=1 micb=1 (read-only)
+[16823.568568] PRE w=ffff00002bbd7400 dapm=ffff000043252538 power=0 active=0
+[16823.568658] OLD handle=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob uV=3032000 en=1 enable_count=0 deferred=0
+[16823.568829] REQUEST vdd-micb window 3296000..3650000 uV (vendor cdc-vdd-mic-bias-voltage); baseline=3032000 uV
+[16823.568975] SET_VOLTAGE rc=0 now=3320000 uV
+[16823.569023] AFTER handle=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob uV=3320000 en=1 enable_count=0 deferred=0
+[16830.930447] p60dapmdiag: clist=ffff80007b3550b0 sizeof_reg=136 rdev_off=120
+[16830.930558] p60dapmdiag: C ptr=ffff00002b06e480 name=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais card=ffff00002d3a5880
+[16830.930782] p60dapmdiag: C ptr=ffff00002b06d480 name=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais card=ffff00002d3a5880
+[16830.931000] p60dapmdiag: C ptr=ffff000043252480 name=33f0000.codec dev=33f0000.codec card=ffff00002d3a5880
+[16830.931150] p60dapmdiag: REG w=ffff00002bbd7400 name=vdd-micb dapm=ffff000043252538 dapm_is_va=1 power=1 active=0 reg=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob rdevdev=regulator.10 uV=3320000 en=1 enable_count=1
+[16830.931489] p60dapmdiag: TARGET widgets=47 reg_widgets=1 micb_widgets=1
+[16830.931581] p60dapmdiag: C ptr=ffff000033cd7e80 name=gprsvc:service:2:1 dev=gprsvc:service:2:1 card=ffff00002d3a5880
+[16830.932917] p60dapmdiag: C ptr=ffff0000431fa680 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[16830.933051] p60dapmdiag: C ptr=ffff0000431fb280 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[16830.933184] p60dapmdiag: DONE comps=6 found=1 reg=1 micb=1 (read-only)
+[16836.887620] EXIT_PRE handle=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob uV=3320000 en=1 enable_count=0 deferred=0
+[16836.888422] RESTORE_VOLTAGE request=3032000 uV rc=0 now=3032000 uV power=0
+[16836.888761] EXIT_POST handle=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob uV=3032000 en=1 enable_count=0 deferred=0
+[17108.015811] p60vaclk: BEGIN armed=0 target q6prm id=0x307 (VA_CORE_MCLK), dt idx=56 attr=COUPLE_NO; MUX addr=0x3420000 PRE=0x00000000
+[17108.016025] p60vaclk: CLK ptr=ffff00002aa5f780 rate=19200000
+[17108.016086] p60vaclk: NOT ARMED, no clock enable; releasing lookup
+[17174.918486] p60vaclk: BEGIN armed=1 target q6prm id=0x307 (VA_CORE_MCLK), dt idx=56 attr=COUPLE_NO; MUX addr=0x3420000 PRE=0x00000000
+[17174.918750] p60vaclk: CLK ptr=ffff00002b2b1f00 rate=19200000
+[17174.918832] p60vaclk: SET_RATE 19200000 rc=0 now=19200000
+[17174.919141] p60vaclk: ENABLE rc=0 rate=19200000 MUX AFTER=0x00000000
+[17174.944303] p60dapmdiag: clist=ffff80007b3550b0 sizeof_reg=136 rdev_off=120
+[17174.944393] p60dapmdiag: C ptr=ffff00002b06e480 name=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais card=ffff00002d3a5880
+[17174.944555] p60dapmdiag: C ptr=ffff00002b06d480 name=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais card=ffff00002d3a5880
+[17174.944713] p60dapmdiag: C ptr=ffff000043252480 name=33f0000.codec dev=33f0000.codec card=ffff00002d3a5880
+[17174.944832] p60dapmdiag: REG w=ffff00002bbd7400 name=vdd-micb dapm=ffff000043252538 dapm_is_va=1 power=1 active=0 reg=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob rdevdev=regulator.10 uV=3032000 en=1 enable_count=1
+[17174.945081] p60dapmdiag: TARGET widgets=47 reg_widgets=1 micb_widgets=1
+[17174.945147] p60dapmdiag: C ptr=ffff000033cd7e80 name=gprsvc:service:2:1 dev=gprsvc:service:2:1 card=ffff00002d3a5880
+[17174.945253] p60dapmdiag: C ptr=ffff0000431fa680 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17174.945350] p60dapmdiag: C ptr=ffff0000431fb280 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17174.945446] p60dapmdiag: DONE comps=6 found=1 reg=1 micb=1 (read-only)
+[17175.491815] p60vaclk: EXIT_PRE held=1 MUX=0x00000000
+[17175.492422] p60vaclk: DISABLED MUX AFTER=0x00000000
+[17175.492646] p60vaclk: EXIT_DONE
+[17259.345620] p60vamux: BEGIN muxval=1 MUX_PRE=0x00000000
+[17259.345905] p60vamux: VA_CORE_MCLK ptr=ffff00002ae35c00 rate=19200000 (q6prm id 0x307 dt idx 56)
+[17259.346177] p60vamux: SET_RATE 19200000 rc=0 now=19200000
+[17259.346687] p60vamux: ENABLE rc=0 rate=19200000 MUX=0x00000000
+[17259.346971] p60vamux: MUX_WRITE 0x00000001 readback=0x00000001
+[17259.365650] p60dapmdiag: clist=ffff80007b3550b0 sizeof_reg=136 rdev_off=120
+[17259.365735] p60dapmdiag: C ptr=ffff00002b06e480 name=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais card=ffff00002d3a5880
+[17259.365907] p60dapmdiag: C ptr=ffff00002b06d480 name=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais card=ffff00002d3a5880
+[17259.366074] p60dapmdiag: C ptr=ffff000043252480 name=33f0000.codec dev=33f0000.codec card=ffff00002d3a5880
+[17259.366201] p60dapmdiag: REG w=ffff00002bbd7400 name=vdd-micb dapm=ffff000043252538 dapm_is_va=1 power=1 active=0 reg=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob rdevdev=regulator.10 uV=3032000 en=1 enable_count=1
+[17259.366483] p60dapmdiag: TARGET widgets=47 reg_widgets=1 micb_widgets=1
+[17259.366554] p60dapmdiag: C ptr=ffff000033cd7e80 name=gprsvc:service:2:1 dev=gprsvc:service:2:1 card=ffff00002d3a5880
+[17259.366673] p60dapmdiag: C ptr=ffff0000431fa680 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17259.366807] p60dapmdiag: C ptr=ffff0000431fb280 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17259.366917] p60dapmdiag: DONE comps=6 found=1 reg=1 micb=1 (read-only)
+[17264.530114] p60vamux: EXIT_PRE held=1 switched=1 MUX=0x00000001
+[17264.530454] p60vamux: MUX_RESTORE 0 readback=0x00000000
+[17264.531062] p60vamux: CLK_TOGGLE_OFF readback_after MUX=0x00000000
+[17264.531373] p60vamux: EXIT_DONE
+[17271.841434] p60dapmdiag: clist=ffff80007b3550b0 sizeof_reg=136 rdev_off=120
+[17271.841515] p60dapmdiag: C ptr=ffff00002b06e480 name=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais card=ffff00002d3a5880
+[17271.842501] p60dapmdiag: C ptr=ffff00002b06d480 name=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais card=ffff00002d3a5880
+[17271.842646] p60dapmdiag: C ptr=ffff000043252480 name=33f0000.codec dev=33f0000.codec card=ffff00002d3a5880
+[17271.842747] p60dapmdiag: REG w=ffff00002bbd7400 name=vdd-micb dapm=ffff000043252538 dapm_is_va=1 power=1 active=0 reg=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob rdevdev=regulator.10 uV=3032000 en=1 enable_count=1
+[17271.842968] p60dapmdiag: TARGET widgets=47 reg_widgets=1 micb_widgets=1
+[17271.843028] p60dapmdiag: C ptr=ffff000033cd7e80 name=gprsvc:service:2:1 dev=gprsvc:service:2:1 card=ffff00002d3a5880
+[17271.843124] p60dapmdiag: C ptr=ffff0000431fa680 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17271.843211] p60dapmdiag: C ptr=ffff0000431fb280 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17271.843297] p60dapmdiag: DONE comps=6 found=1 reg=1 micb=1 (read-only)
+[17312.195070] p60dapmdiag: clist=ffff80007b3550b0 sizeof_reg=136 rdev_off=120
+[17312.195173] p60dapmdiag: C ptr=ffff00002b06e480 name=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais card=ffff00002d3a5880
+[17312.195381] p60dapmdiag: C ptr=ffff00002b06d480 name=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais card=ffff00002d3a5880
+[17312.195583] p60dapmdiag: C ptr=ffff000043252480 name=33f0000.codec dev=33f0000.codec card=ffff00002d3a5880
+[17312.195722] p60dapmdiag: REG w=ffff00002bbd7400 name=vdd-micb dapm=ffff000043252538 dapm_is_va=1 power=1 active=0 reg=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob rdevdev=regulator.10 uV=3032000 en=1 enable_count=1
+[17312.196036] p60dapmdiag: TARGET widgets=47 reg_widgets=1 micb_widgets=1
+[17312.196121] p60dapmdiag: C ptr=ffff000033cd7e80 name=gprsvc:service:2:1 dev=gprsvc:service:2:1 card=ffff00002d3a5880
+[17312.196256] p60dapmdiag: C ptr=ffff0000431fa680 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17312.196380] p60dapmdiag: C ptr=ffff0000431fb280 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17312.196504] p60dapmdiag: DONE comps=6 found=1 reg=1 micb=1 (read-only)
+[17357.996845] p60dapmdiag: clist=ffff80007b3550b0 sizeof_reg=136 rdev_off=120
+[17357.997090] p60dapmdiag: C ptr=ffff00002b06e480 name=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais card=ffff00002d3a5880
+[17357.997607] p60dapmdiag: C ptr=ffff00002b06d480 name=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais card=ffff00002d3a5880
+[17357.998095] p60dapmdiag: C ptr=ffff000043252480 name=33f0000.codec dev=33f0000.codec card=ffff00002d3a5880
+[17357.998543] p60dapmdiag: REG w=ffff00002bbd7400 name=vdd-micb dapm=ffff000043252538 dapm_is_va=1 power=1 active=0 reg=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob rdevdev=regulator.10 uV=3032000 en=1 enable_count=1
+[17357.999580] p60dapmdiag: TARGET widgets=47 reg_widgets=1 micb_widgets=1
+[17357.999782] p60dapmdiag: C ptr=ffff000033cd7e80 name=gprsvc:service:2:1 dev=gprsvc:service:2:1 card=ffff00002d3a5880
+[17358.000105] p60dapmdiag: C ptr=ffff0000431fa680 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17358.000400] p60dapmdiag: C ptr=ffff0000431fb280 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17358.000800] p60dapmdiag: DONE comps=6 found=1 reg=1 micb=1 (read-only)
+[17429.353870] p60txtoggle: TX ptr=ffff000043289d20 rate_before=19200000 dropping one existing reference
+[17429.458336] p60txtoggle: TX after disable release (count now observable via clk_summary)
+[17429.459439] p60txtoggle: REENABLE attempt 0 rc=0 rate=19200000
+[17429.459760] p60txtoggle: TOGGLE_DONE rate=19200000 (reference count restored to one)
+[17429.560546] p60dapmdiag: clist=ffff80007b3550b0 sizeof_reg=136 rdev_off=120
+[17429.560867] p60dapmdiag: C ptr=ffff00002b06e480 name=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais card=ffff00002d3a5880
+[17429.561555] p60dapmdiag: C ptr=ffff00002b06d480 name=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais card=ffff00002d3a5880
+[17429.562243] p60dapmdiag: C ptr=ffff000043252480 name=33f0000.codec dev=33f0000.codec card=ffff00002d3a5880
+[17429.562730] p60dapmdiag: REG w=ffff00002bbd7400 name=vdd-micb dapm=ffff000043252538 dapm_is_va=1 power=1 active=0 reg=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob rdevdev=regulator.10 uV=3032000 en=1 enable_count=1
+[17429.563694] p60dapmdiag: TARGET widgets=47 reg_widgets=1 micb_widgets=1
+[17429.563960] p60dapmdiag: C ptr=ffff000033cd7e80 name=gprsvc:service:2:1 dev=gprsvc:service:2:1 card=ffff00002d3a5880
+[17429.566145] p60dapmdiag: C ptr=ffff0000431fa680 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17429.566534] p60dapmdiag: C ptr=ffff0000431fb280 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17429.566915] p60dapmdiag: DONE comps=6 found=1 reg=1 micb=1 (read-only)
+[17434.720252] p60txtoggle: EXIT_PRE rate=19200000 (no clock op; keeping restored ref)
+[17483.977019] p60pmstate: dev=33f0000.codec init_name=? usage=1 child_usage=0 disable_depth=0 status=0 last_status=-1 error=0 no_callbacks=0 irq_safe=0 idle_notification=0 request_pending=0 deferred_resume=0 runtime_auto=1 ignore_children=0 use_autosuspend=1 timer_autosuspends=1 links=1 request=0 last_busy=17445087949125 autosuspend_delay=100 active_time=5015526046264 suspended_time=1133826201130
+[17506.483267] p60pmcycle: PRE usage=1 status=0 disable=0 auto=1 use_auto=1 last_busy=17445087949125
+[17506.483692] p60pmcycle: PUT_SYNC_AUTOSUSPEND rc=0 after usage=0 status=0 error=0
+[17506.484026] p60pmcycle: device did not suspend; leaving its runtime reference as found
+[17506.648819] p60dapmdiag: clist=ffff80007b3550b0 sizeof_reg=136 rdev_off=120
+[17506.648911] p60dapmdiag: C ptr=ffff00002b06e480 name=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais card=ffff00002d3a5880
+[17506.649095] p60dapmdiag: C ptr=ffff00002b06d480 name=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais card=ffff00002d3a5880
+[17506.649273] p60dapmdiag: C ptr=ffff000043252480 name=33f0000.codec dev=33f0000.codec card=ffff00002d3a5880
+[17506.649393] p60dapmdiag: REG w=ffff00002bbd7400 name=vdd-micb dapm=ffff000043252538 dapm_is_va=1 power=1 active=0 reg=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob rdevdev=regulator.10 uV=3032000 en=1 enable_count=1
+[17506.649668] p60dapmdiag: TARGET widgets=47 reg_widgets=1 micb_widgets=1
+[17506.649743] p60dapmdiag: C ptr=ffff000033cd7e80 name=gprsvc:service:2:1 dev=gprsvc:service:2:1 card=ffff00002d3a5880
+[17506.649862] p60dapmdiag: C ptr=ffff0000431fa680 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17506.649971] p60dapmdiag: C ptr=ffff0000431fb280 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17506.650080] p60dapmdiag: DONE comps=6 found=1 reg=1 micb=1 (read-only)
+[17511.787042] p60pmcycle: EXIT (no runtime action, usage reference kept as recorded)
+[17537.288742] p60dapmdiag: clist=ffff80007b3550b0 sizeof_reg=136 rdev_off=120
+[17537.288835] p60dapmdiag: C ptr=ffff00002b06e480 name=3000000.remoteproc:glink-edge:gpr:service@1:bedais dev=3000000.remoteproc:glink-edge:gpr:service@1:bedais card=ffff00002d3a5880
+[17537.289018] p60dapmdiag: C ptr=ffff00002b06d480 name=3000000.remoteproc:glink-edge:gpr:service@1:dais dev=3000000.remoteproc:glink-edge:gpr:service@1:dais card=ffff00002d3a5880
+[17537.289196] p60dapmdiag: C ptr=ffff000043252480 name=33f0000.codec dev=33f0000.codec card=ffff00002d3a5880
+[17537.289323] p60dapmdiag: REG w=ffff00002bbd7400 name=vdd-micb dapm=ffff000043252538 dapm_is_va=1 power=1 active=0 reg=ffff00004875c600 dev=33f0000.codec supply=33f0000.codec-vdd-micb rdev=ffff000027275000 rname=vreg_bob rdevdev=regulator.10 uV=3032000 en=1 enable_count=1
+[17537.289603] p60dapmdiag: TARGET widgets=47 reg_widgets=1 micb_widgets=1
+[17537.289678] p60dapmdiag: C ptr=ffff000033cd7e80 name=gprsvc:service:2:1 dev=gprsvc:service:2:1 card=ffff00002d3a5880
+[17537.289798] p60dapmdiag: C ptr=ffff0000431fa680 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17537.289907] p60dapmdiag: C ptr=ffff0000431fb280 name=snd-soc-dummy dev=snd-soc-dummy card=0000000000000000
+[17537.290015] p60dapmdiag: DONE comps=6 found=1 reg=1 micb=1 (read-only)
+[18024.482120] p60q6diag: register_kretprobe q6apm_graph_open rc=-95
+[18096.752814] p60q6poll: ARMED gapm=ffff80007b2f10d8 initial_apm=ffff000033cd7480
+[18096.753225] p60q6poll: CHANGE sample=1 ns=18096742950127 apm=ffff000033cd7480 apmstate=0 ar=0000000000000000 arid=0 arstate=-1 start=-1 refs=0 graphpkt=0000000000000000
+[18097.351504] p60q6poll: HEARTBEAT sample=500 apm=ffff000033cd7480 ar=0000000000000000 start=-1 arstate=-1 refs=0
+[18097.952918] p60q6poll: HEARTBEAT sample=1000 apm=ffff000033cd7480 ar=0000000000000000 start=-1 arstate=-1 refs=0
+[18098.553252] p60q6poll: HEARTBEAT sample=1500 apm=ffff000033cd7480 ar=0000000000000000 start=-1 arstate=-1 refs=0
+[18099.153417] p60q6poll: HEARTBEAT sample=2000 apm=ffff000033cd7480 ar=0000000000000000 start=-1 arstate=-1 refs=0
+[18099.753542] p60q6poll: HEARTBEAT sample=2500 apm=ffff000033cd7480 ar=0000000000000000 start=-1 arstate=-1 refs=0
+[18100.354917] p60q6poll: HEARTBEAT sample=3000 apm=ffff000033cd7480 ar=0000000000000000 start=-1 arstate=-1 refs=0
+[18100.963551] p60q6poll: HEARTBEAT sample=3500 apm=ffff000033cd7480 ar=0000000000000000 start=-1 arstate=-1 refs=0
+[18101.578947] p60q6poll: HEARTBEAT sample=4000 apm=ffff000033cd7480 ar=0000000000000000 start=-1 arstate=-1 refs=0
+[18101.932337] p60q6poll: THREAD_DONE samples=4286 present_samples=0 bad_samples=4286 transitions=1 min_start=2147483647 max_start=-1
+[18101.932481] p60q6poll: EXIT samples=4286 present_samples=0 bad_samples=4286 transitions=1 min_start=2147483647 max_start=-1
+[18114.403884] p60q6poll: ARMED gapm=ffff80007b2f10d8 initial_apm=ffff000033cd7480
+[18114.404246] p60q6poll: INITIAL apm=ffff000033cd7480 apmstate=1 lock_locked=0
+[18114.404670] p60q6poll: CHANGE sample=1 ns=18114394394235 apm=ffff000033cd7480 apmstate=1 ar=0000000000000000 arid=0 arstate=-1 start=-1 refs=0 graphpkt=0000000000000000
+[18114.570723] p60q6poll: CHANGE sample=141 ns=18114560447412 apm=ffff000033cd7480 apmstate=1 ar=ffff00002b81b740 arid=110 arstate=0 start=0 refs=1 graphpkt=ffff00002a797000
+[18114.574186] p60q6poll: CHANGE sample=142 ns=18114563911474 apm=ffff000033cd7480 apmstate=1 ar=ffff00002b81b740 arid=110 arstate=0 start=1 refs=1 graphpkt=ffff00002a797000
+[18115.005304] p60q6poll: HEARTBEAT sample=500 apm=ffff000033cd7480 ar=ffff00002b81b740 start=1 arstate=0 refs=1
+[18115.606934] p60q6poll: HEARTBEAT sample=1000 apm=ffff000033cd7480 ar=ffff00002b81b740 start=1 arstate=0 refs=1
+[18116.208437] p60q6poll: HEARTBEAT sample=1500 apm=ffff000033cd7480 ar=ffff00002b81b740 start=1 arstate=0 refs=1
+[18116.809415] p60q6poll: HEARTBEAT sample=2000 apm=ffff000033cd7480 ar=ffff00002b81b740 start=1 arstate=0 refs=1
+[18117.411620] p60q6poll: HEARTBEAT sample=2500 apm=ffff000033cd7480 ar=ffff00002b81b740 start=1 arstate=0 refs=1
+[18118.013927] p60q6poll: HEARTBEAT sample=3000 apm=ffff000033cd7480 ar=ffff00002b81b740 start=1 arstate=0 refs=1
+[18118.615114] p60q6poll: HEARTBEAT sample=3500 apm=ffff000033cd7480 ar=ffff00002b81b740 start=1 arstate=0 refs=1
+[18119.215842] p60q6poll: HEARTBEAT sample=4000 apm=ffff000033cd7480 ar=ffff00002b81b740 start=1 arstate=0 refs=1
+[18119.603034] p60q6poll: CHANGE sample=4321 ns=18119592758972 apm=ffff000033cd7480 apmstate=1 ar=ffff00002b81b740 arid=110 arstate=0 start=0 refs=0 graphpkt=ffff00002a797000
+[18119.604729] p60q6poll: CHANGE sample=4322 ns=18119594454233 apm=ffff000033cd7480 apmstate=1 ar=0000000000000000 arid=0 arstate=-1 start=-1 refs=0 graphpkt=0000000000000000
+[18119.638997] p60q6poll: THREAD_DONE samples=4349 present_samples=4181 bad_samples=0 transitions=5 min_start=0 max_start=1
+[18119.639363] p60q6poll: EXIT samples=4349 present_samples=4181 bad_samples=0 transitions=5 min_start=0 max_start=1
+[18247.655428] p60q6rtd: ARMED gapm=ffff80007b2f10d8 card=ffff00002d3a5880 card_name=SM8450-HDK num_rtd=5
+[18247.655910] p60q6rtd: MATCH rtd=ffff000028701880 pcm=ffff00002a7f7e00 device=2 pcm_name= ss=ffff00002a7f7800 rt=ffff00004dcdb000
+[18247.656996] p60q6rtd: CHANGE sample=1 ns=18247646720017 rtd=ffff000028701880 rt=ffff00004dcdb000 rstate=3 prtd=ffff000028446000 pstate=2 g=ffff00007f30c9c0 gid=2 ar=ffff00002b464f80 arstate=0 start=1 refs=1 txnum=2 txdsp=0 txmm=0xb083d8f8 txhw=0 buf=ffff0000304c9840 rm?=0
+[18248.270378] p60q6rtd: HEARTBEAT sample=500 rt=ffff00004dcdb000 rstate=3 prtd=ffff000028446000 pstate=2 g=ffff00007f30c9c0 start=1 refs=1 txdsp=0 txhw=0
+[18248.882792] p60q6rtd: HEARTBEAT sample=1000 rt=ffff00004dcdb000 rstate=3 prtd=ffff000028446000 pstate=2 g=ffff00007f30c9c0 start=1 refs=1 txdsp=0 txhw=0
+[18249.483126] p60q6rtd: HEARTBEAT sample=1500 rt=ffff00004dcdb000 rstate=3 prtd=ffff000028446000 pstate=2 g=ffff00007f30c9c0 start=1 refs=1 txdsp=0 txhw=0
+[18250.084337] p60q6rtd: HEARTBEAT sample=2000 rt=ffff00004dcdb000 rstate=3 prtd=ffff000028446000 pstate=2 g=ffff00007f30c9c0 start=1 refs=1 txdsp=0 txhw=0
+[18250.685255] p60q6rtd: HEARTBEAT sample=2500 rt=ffff00004dcdb000 rstate=3 prtd=ffff000028446000 pstate=2 g=ffff00007f30c9c0 start=1 refs=1 txdsp=0 txhw=0
+[18251.286289] p60q6rtd: HEARTBEAT sample=3000 rt=ffff00004dcdb000 rstate=3 prtd=ffff000028446000 pstate=2 g=ffff00007f30c9c0 start=1 refs=1 txdsp=0 txhw=0
+[18251.901645] p60q6rtd: HEARTBEAT sample=3500 rt=ffff00004dcdb000 rstate=3 prtd=ffff000028446000 pstate=2 g=ffff00007f30c9c0 start=1 refs=1 txdsp=0 txhw=0
+[18252.516617] p60q6rtd: HEARTBEAT sample=4000 rt=ffff00004dcdb000 rstate=3 prtd=ffff000028446000 pstate=2 g=ffff00007f30c9c0 start=1 refs=1 txdsp=0 txhw=0
+[18252.875207] p60q6rtd: THREAD_DONE samples=4290 changes=1 saw_rtd=1 saw_graph=1 max_start=1 max_txdsp=-1 max_txhw=0
+[18252.876396] p60q6rtd: EXIT samples=4290 saw_rtd=1 saw_graph=1 max_start=1 max_txdsp=-1 max_txhw=0
+[18368.131485] p60q6rtd: ARMED gapm=ffff80007b2f10d8 card=ffff00002d3a5880 card_name=SM8450-HDK num_rtd=5
+[18368.134268] p60q6rtd: MATCH rtd=ffff000028701880 pcm=ffff00002a7f7e00 device=2 pcm_name= ss=ffff00002a7f7800 rt=ffff00002f9d2400
+[18368.135274] p60q6rtd: CHANGE2 sample=1 ns=18368124997680 rt=ffff00002f9d2400 rstate=3 rate=48000 ch=2 per=2 psize=12000 bsize=24000 prtd=ffff000040b4fa00 pstate=2 psub=1 pcm_size=96000 pcm_count=48000 pper=2 g=ffff00002b6fc780 gpid=2 gpriv=1 cb=ffff80007b332a60 ar=ffff000048458d80 arid=2 start=1 refs=1 txnum=2 txdsp=0 txmm=0xb083d948 txhw=0 buf=ffff0000304c9a00 apmstate=1 idrcnt=2 idrmatch=1 it110=1
+[18368.763451] p60q6rtd: HEARTBEAT sample=500 rt=ffff00002f9d2400 rstate=3 prtd=ffff000040b4fa00 pstate=2 g=ffff00002b6fc780 start=1 refs=1 txdsp=0 txhw=0 rper=2 pper=2 per=12000 psize=96000 count=48000
+[18369.394749] p60q6rtd: HEARTBEAT sample=1000 rt=ffff00002f9d2400 rstate=3 prtd=ffff000040b4fa00 pstate=2 g=ffff00002b6fc780 start=1 refs=1 txdsp=0 txhw=0 rper=2 pper=2 per=12000 psize=96000 count=48000
+[18370.021344] p60q6rtd: HEARTBEAT sample=1500 rt=ffff00002f9d2400 rstate=3 prtd=ffff000040b4fa00 pstate=2 g=ffff00002b6fc780 start=1 refs=1 txdsp=0 txhw=0 rper=2 pper=2 per=12000 psize=96000 count=48000
+[18370.650672] p60q6rtd: HEARTBEAT sample=2000 rt=ffff00002f9d2400 rstate=3 prtd=ffff000040b4fa00 pstate=2 g=ffff00002b6fc780 start=1 refs=1 txdsp=0 txhw=0 rper=2 pper=2 per=12000 psize=96000 count=48000
+[18371.279749] p60q6rtd: HEARTBEAT sample=2500 rt=ffff00002f9d2400 rstate=3 prtd=ffff000040b4fa00 pstate=2 g=ffff00002b6fc780 start=1 refs=1 txdsp=0 txhw=0 rper=2 pper=2 per=12000 psize=96000 count=48000
+[18371.907631] p60q6rtd: HEARTBEAT sample=3000 rt=ffff00002f9d2400 rstate=3 prtd=ffff000040b4fa00 pstate=2 g=ffff00002b6fc780 start=1 refs=1 txdsp=0 txhw=0 rper=2 pper=2 per=12000 psize=96000 count=48000
+[18372.527552] p60q6rtd: HEARTBEAT sample=3500 rt=ffff00002f9d2400 rstate=3 prtd=ffff000040b4fa00 pstate=2 g=ffff00002b6fc780 start=1 refs=1 txdsp=0 txhw=0 rper=2 pper=2 per=12000 psize=96000 count=48000
+[18373.141921] p60q6rtd: HEARTBEAT sample=4000 rt=ffff00002f9d2400 rstate=3 prtd=ffff000040b4fa00 pstate=2 g=ffff00002b6fc780 start=1 refs=1 txdsp=0 txhw=0 rper=2 pper=2 per=12000 psize=96000 count=48000
+[18373.350374] p60q6rtd: THREAD_DONE samples=4170 changes=1 saw_rtd=1 saw_graph=1 max_start=1 max_txdsp=0 max_txhw=0
+[18373.351557] p60q6rtd: EXIT samples=4170 saw_rtd=1 saw_graph=1 max_start=1 max_txdsp=0 max_txhw=0
+[19668.179792] p60q6tp: ARMED gapm=ffff80007b2f10d8 card=ffff00002d3a5880
+[19668.179863] p60q6tp: MATCH rtd=ffff000028701880 pcmdev=2 ss=ffff00002a7f7800 rt=ffff00004dcdc000
+[19668.180382] p60q6tp: CHANGE sample=1 ns=19668170100934 g=0 arid=2 start=1 refs=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=2001001 grstat=0 apmstate=1 apmopc=1001002 apmstat=0
+[19668.181241] p60q6tp: TP sample=1 port=0 poid=0 pr=0 ept=0 ch=0 glink=0 lcid=0 rcid=0 flags=0 features=0 svc=0 rxq=0 rxwp=0 prrx=0 prwp=0 ritot=0 riused=0 litot=0 pending=0 done=0 name=
+[19668.182048] p60q6tp: FIFO sample=1 rx_len=0 rx_head=0 rx_tail=0 rx_avail=0 tx_len=0 tx_head=0 tx_tail=0 tx_free=0
+[19669.407999] p60q6tp: HEARTBEAT sample=1000 txhw=0 txdsp=0 riused=0/0 rxq=0 rxwp=0 rxavail=0 txfree=0 gropc=2001001 apmopc=1001002
+[19670.638021] p60q6tp: HEARTBEAT sample=2000 txhw=0 txdsp=0 riused=0/0 rxq=0 rxwp=0 rxavail=0 txfree=0 gropc=2001001 apmopc=1001002
+[19671.867881] p60q6tp: HEARTBEAT sample=3000 txhw=0 txdsp=0 riused=0/0 rxq=0 rxwp=0 rxavail=0 txfree=0 gropc=2001001 apmopc=1001002
+[19673.089636] p60q6tp: HEARTBEAT sample=4000 txhw=0 txdsp=0 riused=0/0 rxq=0 rxwp=0 rxavail=0 txfree=0 gropc=2001001 apmopc=1001002
+[19673.399959] p60q6tp: THREAD_DONE samples=4258 changes=1 saw_rtd=1 saw_graph=1 saw_transport=0 max_start=1 max_txdsp=0 max_txhw=0
+[19673.400090] p60q6tp: EXIT samples=4258 saw_transport=0 max_start=1 max_txdsp=0 max_txhw=0
+[19686.619291] p60q6tp: ARMED gapm=ffff80007b2f10d8 card=ffff00002d3a5880
+[19686.619366] p60q6tp: MATCH rtd=ffff000028701880 pcmdev=2 ss=ffff00002a7f7800 rt=ffff0000274f2000
+[19686.619884] p60q6tp: CHANGE sample=1 ns=19686609602802 g=ffff000030fdc0c0 arid=2 start=1 refs=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=2001001 grstat=0 apmstate=1 apmopc=1001002 apmstat=0
+[19686.620671] p60q6tp: TP sample=1 port=ffff00002cf98730 poid=1 pr=ffff00007da66380 ept=ffff00004df95200 ch=ffff00004df95200 glink=ffff000033cd5680 lcid=2 rcid=3 flags=0 features=1 svc=4 rxq=0 rxwp=0 prrx=0 prwp=0 ritot=116 riused=0 litot=20 pending=0 done=0 name=adsp_apps
+[19686.621526] p60q6tp: FIFO sample=1 rx_len=16384 rx_head=12864 rx_tail=12864 rx_avail=0 tx_len=16384 tx_head=15112 tx_tail=15112 tx_free=16384
+[19687.856163] p60q6tp: HEARTBEAT sample=1000 txhw=0 txdsp=0 riused=0/116 rxq=0 rxwp=0 rxavail=0 txfree=16384 gropc=2001001 apmopc=1001002
+[19689.095232] p60q6tp: HEARTBEAT sample=2000 txhw=0 txdsp=0 riused=0/116 rxq=0 rxwp=0 rxavail=0 txfree=16384 gropc=2001001 apmopc=1001002
+[19690.331235] p60q6tp: HEARTBEAT sample=3000 txhw=0 txdsp=0 riused=0/116 rxq=0 rxwp=0 rxavail=0 txfree=16384 gropc=2001001 apmopc=1001002
+[19691.565771] p60q6tp: HEARTBEAT sample=4000 txhw=0 txdsp=0 riused=0/116 rxq=0 rxwp=0 rxavail=0 txfree=16384 gropc=2001001 apmopc=1001002
+[19691.840448] p60q6tp: THREAD_DONE samples=4218 changes=1 saw_rtd=1 saw_graph=1 saw_transport=1 max_start=1 max_txdsp=0 max_txhw=0
+[19691.841834] p60q6tp: EXIT samples=4218 saw_transport=1 max_start=1 max_txdsp=0 max_txhw=0
+[19748.883033] p60q6fl: BEFORE graph=ffff00007f30c300 arid=2 start=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=0x2001001 grstat=0
+[19748.883475] p60q6fl: FLUSH_RC 0 graph=ffff00007f30c300 start=1 txdsp=0 txhw=2 gropc=0x5001005 grstat=0
+[19748.883661] p60q6fl: REFILL i=0 rc=56 txdsp=1 txhw=2
+[19748.883776] p60q6fl: REFILL i=1 rc=56 txdsp=0 txhw=2
+[19748.883865] p60q6fl: AFTER rc=0 start=1 rstate=3 pstate=2 txdsp=0 txhw=2
+[19749.112169] p60q6fl: EXIT txhw=2
+[19793.549267] p60q6fl: BEFORE graph=ffff00007f30c780 arid=2 start=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=0x2001001 grstat=0
+[19793.549699] p60q6fl: FLUSH_RC 0 graph=ffff00007f30c780 start=1 txdsp=0 txhw=2 gropc=0x5001005 grstat=0
+[19793.549807] p60q6fl: AFTER rc=0 start=1 rstate=3 pstate=2 txdsp=0 txhw=2
+[19808.811490] p60q6fl: EXIT txhw=2
+[19916.001609] p60q6sr: BEFORE graph=ffff000030fdc6c0 arid=2 start=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=0x2001001 grstat=0
+[19916.002474] p60q6sr: FLUSH_RC 0 graph=ffff000030fdc6c0 start=1 txdsp=0 txhw=2 gropc=0x5001005 grstat=0
+[19916.058312] p60q6sr: SETTLED start=1 txdsp=0 txhw=2 apmopc=0x1001005 apmstat=0
+[19916.059825] p60q6sr: STOP_RC 0 start=0 txdsp=0 txhw=2 apmopc=0x1001003 apmstat=0 gropc=0x5001005 grstat=0
+[19916.061453] p60q6sr: START_RC 0 start=1 txdsp=0 txhw=2 apmopc=0x1001002 apmstat=0 gropc=0x5001005 grstat=0
+[19916.061764] p60q6sr: AFTER rc=0 start=1 rstate=4 pstate=1 txdsp=0 txhw=2
+[19916.274667] p60q6sr: EXIT txhw=2
+[19953.432589] p60q6fl: BEFORE graph=ffff000030fdc180 arid=2 start=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=0x2001001 grstat=0
+[19953.433037] p60q6fl: FLUSH_RC 0 graph=ffff000030fdc180 start=1 txdsp=0 txhw=2 gropc=0x5001005 grstat=0
+[19953.433107] p60q6fl: AFTER rc=0 start=1 rstate=3 pstate=2 txdsp=0 txhw=2
+[19968.814051] p60q6fl: EXIT txhw=2
+[20079.973989] ------------[ cut here ]------------
+[20079.974041] WARNING: CPU: 6 PID: 18956 at lib/idr.c:269 idr_get_next+0x138/0x144
+[20079.974117] Modules linked in: p60q6gr(O+) p60repop2(O) p60repop(O) p60cardunref(O) p60card110(O) p60cardclean(O) p60dpcmreset(O) p60redoctor(O) p60unlock(O) p60cardovl(O) snd_soc_sc8280xp snd_soc_qcom_sdw snd_soc_qcom_common soundwire_bus p60addphandle(O) p60vaovl4(O) p60vaovl3(O) p60varebind(O) p60vaovl2(O) pinctrl_sm8450_lpass_lpi pinctrl_lpass_lpi p60vaovl(O) snd_soc_lpass_va_macro snd_soc_lpass_macro_common qcom_pd_mapper p60pdrprobe(O) p60pdradd(O) qrtr_smd p60pdrmv(O) q6prm_clocks q6prm q6apm_lpass_dais q6apm_dai snd_q6apm snd_soc_core snd_pcm_dmaengine snd_compress snd_pcm snd_timer snd soundcore snd_q6dsp_common q6core apr pdr_interface qcom_pdr_msg p60adspovl(O) qcom_q6v5_pas qcom_q6v5 qcom_common qcom_sysmon qcom_glink_smem qcom_pil_info mdt_loader p60btaddr(O) p60btalias(O) p60btovl(O) hci_uart btbcm btqca bluetooth ecdh_generic ecc ath11k_pci ath11k michael_mic qrtr_mhi qrtr mhi qmi_helpers mac80211 cfg80211 libarc4 p60wcnreg(O) rfkill p60wcnovl(O) phy_qcom_qmp_pcie pci_pwrctrl_pwrseq pci_pwrctrl_core
+[20079.974191]  pwrseq_qcom_wcn pwrseq_core p60adcfix(O) p60adcovl2(O) qcom_spmi_adc5 qcom_vadc_common p60adcovl(O) p60thpovl(O) spi_geni_qcom(O) p60l2crsovl(O) [last unloaded: p60q6fl(O)]
+[20079.975150] CPU: 6 UID: 0 PID: 18956 Comm: insmod Tainted: G S    D W  O        6.17.0-rc1-gc25f056e0c20-dirty #18 PREEMPT 
+[20079.975253] Tainted: [S]=CPU_OUT_OF_SPEC, [D]=DIE, [W]=WARN, [O]=OOT_MODULE
+[20079.975315] Hardware name: Huawei Huawei P60/Huawei P60, BIOS 4.0 11/20/2026
+[20079.975378] pstate: 83400005 (Nzcv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
+[20079.975441] pc : idr_get_next+0x138/0x144
+[20079.975479] lr : idr_get_next+0x84/0x144
+[20079.975516] sp : ffff8000854f3830
+[20079.975546] x29: ffff8000854f3860 x28: ffff800085ae7000 x27: 00000000000001d0
+[20079.975612] x26: ffff800081cd84fd x25: ffff800085ae7299 x24: ffff800081d22bee
+[20079.975678] x23: ffff80007b2f1170 x22: 0000000081225bb0 x21: 0000000081225bb0
+[20079.975743] x20: ffff80007b2f1168 x19: ffff8000854f38a4 x18: 00000000000002cf
+[20079.975809] x17: 0000000000000004 x16: 000000000000003e x15: ffff000027c9dae0
+[20079.975875] x14: 0000000000000507 x13: 000000000000003e x12: 00000000000003e0
+[20079.975940] x11: 0000000000000000 x10: 0000000000000000 x9 : 0000000000000001
+[20079.976006] x8 : 0000000000000000 x7 : ffffffffffff7fff x6 : fefefcfebfc2537f
+[20079.976072] x5 : 0000000000000000 x4 : ffff00007f95f460 x3 : 0000000000ac6c06
+[20079.976137] x2 : 0000000000000000 x1 : ffff8000854f3838 x0 : ffff80007b2f1170
+[20079.976203] Call trace:
+[20079.976994]  idr_get_next+0x138/0x144 (P)
+[20079.977033]  init_module+0x80/0xfb8 [p60q6gr]
+[20079.977074]  do_one_initcall+0xdc/0x250
+[20079.977112]  do_init_module+0x58/0x2d8
+[20079.977148]  load_module+0x1658/0x17f4
+[20079.977184]  __arm64_sys_finit_module+0x22c/0x318
+[20079.977228]  invoke_syscall+0x40/0xf8
+[20079.977262]  el0_svc_common+0xa8/0xd8
+[20079.977297]  do_el0_svc+0x1c/0x28
+[20079.977328]  el0_svc+0x38/0x8c
+[20079.977357]  el0t_64_sync_handler+0x84/0x12c
+[20079.977396]  el0t_64_sync+0x198/0x19c
+[20079.977430] ---[ end trace 0000000000000000 ]---
+[20079.977490] p60q6gr: TOTAL 0 apmstate=711839488
+[20085.199083] p60q6gr: EXIT
+[20190.462123] p60q6gr: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480 offset lock=88 state=120 graph_idr=144 inline_size=264
+[20190.462229] p60q6gr: GRAPH id=2 state=0 start_count=1 info=ffff000028c43f80 graph=ffff0000431f9400
+[20190.462321] p60q6gr: GRAPH id=110 state=0 start_count=1 info=ffff000027ad88c0 graph=ffff0000431fac00
+[20190.462426] p60q6gr: TOTAL 2 apmstate=1
+[20195.686149] p60q6gr: EXIT
+[21908.773151] p60q6mi: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480
+[21908.773227] p60q6mi: TOTAL 0
+[21908.985588] p60q6mi: EXIT
+[21940.109281] p60q6mi: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480
+[21940.109343] p60q6mi: TOTAL 0
+[21940.109366] p60q6mi: INFOLIST id=0 ptr=ffff000028c43c40
+[21940.109405] p60q6mi: INFO info=ffff000028c43c40 id=0 nsub=1 dpcm=00000000:0->00000000:0
+[21940.109464] p60q6mi: SG g=0 i=0 ptr=ffff000028c43f00 id=00004001 dir=2 perf=00000002 scen=00000001 ncont=1 info=ffff000028c43c40
+[21940.109550] p60q6mi: CONT sg=00004001 i=0 ptr=ffff00002aea6180 id=00004001 cap=00000002 pos=1 stack=8192 proc=2 nmod=6
+[21940.109629] p60q6mi: MOD sg=00004001 cont=00004001 i=0 ptr=ffff00002dd7d000 mid=0700101b iid=00006004 in=0 out=0 nconn=1
+[21940.109710] p60q6mi: CONN srcmid=0700101b src_iid=00006004 op=1 dst_iid=00006005 ip=2
+[21940.109767] p60q6mi: MOD sg=00004001 cont=00004001 i=1 ptr=ffff00002dd7ce00 mid=07001000 iid=00006001 in=0 out=0 nconn=1
+[21940.109847] p60q6mi: CONN srcmid=07001000 src_iid=00006001 op=1 dst_iid=00006002 ip=2
+[21940.109905] p60q6mi: MOD sg=00004001 cont=00004001 i=2 ptr=ffff00002dd7dc00 mid=07001005 iid=00006002 in=0 out=0 nconn=1
+[21940.109984] p60q6mi: CONN srcmid=07001005 src_iid=00006002 op=1 dst_iid=00006003 ip=2
+[21940.110041] p60q6mi: MOD sg=00004001 cont=00004001 i=3 ptr=ffff00002dd7c300 mid=07001003 iid=00006003 in=0 out=0 nconn=1
+[21940.110121] p60q6mi: CONN srcmid=07001003 src_iid=00006003 op=1 dst_iid=00006004 ip=2
+[21940.110178] p60q6mi: MOD sg=00004001 cont=00004001 i=4 ptr=ffff00002dd7de00 mid=07001015 iid=00006005 in=0 out=0 nconn=1
+[21940.110258] p60q6mi: CONN srcmid=07001015 src_iid=00006005 op=1 dst_iid=00006006 ip=2
+[21940.110331] p60q6mi: MOD sg=00004001 cont=00004001 i=5 ptr=ffff00002dd7d300 mid=0700101a iid=00006006 in=0 out=0 nconn=0
+[21940.110463] p60q6mi: INFOLIST id=1 ptr=ffff000028c43e00
+[21940.110523] p60q6mi: INFO info=ffff000028c43e00 id=1 nsub=1 dpcm=00000000:0->00000000:0
+[21940.110629] p60q6mi: SG g=1 i=0 ptr=ffff000028c43ec0 id=00004002 dir=2 perf=00000002 scen=00000001 ncont=1 info=ffff000028c43e00
+[21940.110761] p60q6mi: CONT sg=00004002 i=0 ptr=ffff00002aea6e40 id=00004002 cap=00000002 pos=1 stack=8192 proc=2 nmod=6
+[21940.110882] p60q6mi: MOD sg=00004002 cont=00004002 i=0 ptr=ffff00002dd7d900 mid=07001000 iid=00006010 in=0 out=0 nconn=1
+[21940.111005] p60q6mi: CONN srcmid=07001000 src_iid=00006010 op=1 dst_iid=00006011 ip=2
+[21940.111094] p60q6mi: MOD sg=00004002 cont=00004002 i=1 ptr=ffff00002dd7c400 mid=07001005 iid=00006011 in=0 out=0 nconn=1
+[21940.111217] p60q6mi: CONN srcmid=07001005 src_iid=00006011 op=1 dst_iid=00006012 ip=2
+[21940.111305] p60q6mi: MOD sg=00004002 cont=00004002 i=2 ptr=ffff00002dd7cf00 mid=07001003 iid=00006012 in=0 out=0 nconn=1
+[21940.111428] p60q6mi: CONN srcmid=07001003 src_iid=00006012 op=1 dst_iid=00006013 ip=2
+[21940.111517] p60q6mi: MOD sg=00004002 cont=00004002 i=3 ptr=ffff00002dd7db00 mid=0700101b iid=00006013 in=0 out=0 nconn=1
+[21940.111640] p60q6mi: CONN srcmid=0700101b src_iid=00006013 op=1 dst_iid=00006014 ip=2
+[21940.111728] p60q6mi: MOD sg=00004002 cont=00004002 i=4 ptr=ffff00002dd7d700 mid=07001015 iid=00006014 in=0 out=0 nconn=1
+[21940.111852] p60q6mi: CONN srcmid=07001015 src_iid=00006014 op=1 dst_iid=00006015 ip=2
+[21940.112913] p60q6mi: MOD sg=00004002 cont=00004002 i=5 ptr=ffff00002dd7d100 mid=0700101a iid=00006015 in=0 out=0 nconn=0
+[21940.113037] p60q6mi: INFOLIST id=2 ptr=ffff000028c43f80
+[21940.113096] p60q6mi: INFO info=ffff000028c43f80 id=2 nsub=1 dpcm=00006081:1->00006020:2
+[21940.113187] p60q6mi: SG g=2 i=0 ptr=ffff000028c43a40 id=00004003 dir=1 perf=00000002 scen=00000002 ncont=1 info=ffff000028c43f80
+[21940.113317] p60q6mi: CONT sg=00004003 i=0 ptr=ffff00002aea6a80 id=00004003 cap=00000002 pos=4 stack=8192 proc=2 nmod=5
+[21940.113439] p60q6mi: MOD sg=00004003 cont=00004003 i=0 ptr=ffff00007da67b00 mid=0700101a iid=00006020 in=0 out=0 nconn=1
+[21940.113564] p60q6mi: CONN srcmid=0700101a src_iid=00006020 op=1 dst_iid=00006021 ip=2
+[21940.113652] p60q6mi: MOD sg=00004003 cont=00004003 i=1 ptr=ffff00007da67a00 mid=07001015 iid=00006021 in=0 out=0 nconn=1
+[21940.113776] p60q6mi: CONN srcmid=07001015 src_iid=00006021 op=1 dst_iid=00006022 ip=2
+[21940.113864] p60q6mi: MOD sg=00004003 cont=00004003 i=2 ptr=ffff00007da67300 mid=07001003 iid=00006022 in=0 out=0 nconn=1
+[21940.113987] p60q6mi: CONN srcmid=07001003 src_iid=00006022 op=1 dst_iid=00006023 ip=2
+[21940.114075] p60q6mi: MOD sg=00004003 cont=00004003 i=3 ptr=ffff00007da67e00 mid=07001004 iid=00006023 in=0 out=0 nconn=1
+[21940.114198] p60q6mi: CONN srcmid=07001004 src_iid=00006023 op=1 dst_iid=00006024 ip=2
+[21940.114287] p60q6mi: MOD sg=00004003 cont=00004003 i=4 ptr=ffff00007da67d00 mid=07001001 iid=00006024 in=0 out=0 nconn=0
+[21940.114423] p60q6mi: INFOLIST id=3 ptr=ffff000028c43c00
+[21940.114478] p60q6mi: INFO info=ffff000028c43c00 id=3 nsub=1 dpcm=00000000:0->00000000:0
+[21940.114564] p60q6mi: SG g=3 i=0 ptr=ffff000028c43dc0 id=00004004 dir=1 perf=00000002 scen=00000002 ncont=1 info=ffff000028c43c00
+[21940.114687] p60q6mi: CONT sg=00004004 i=0 ptr=ffff00002aea6c60 id=00004004 cap=00000002 pos=4 stack=8192 proc=2 nmod=5
+[21940.114802] p60q6mi: MOD sg=00004004 cont=00004004 i=0 ptr=ffff00007da67c00 mid=0700101a iid=00006030 in=0 out=0 nconn=1
+[21940.114919] p60q6mi: CONN srcmid=0700101a src_iid=00006030 op=1 dst_iid=00006031 ip=2
+[21940.115003] p60q6mi: MOD sg=00004004 cont=00004004 i=1 ptr=ffff00002ef21c00 mid=07001015 iid=00006031 in=0 out=0 nconn=1
+[21940.115118] p60q6mi: CONN srcmid=07001015 src_iid=00006031 op=1 dst_iid=00006032 ip=2
+[21940.115203] p60q6mi: MOD sg=00004004 cont=00004004 i=2 ptr=ffff00002ef21800 mid=07001003 iid=00006032 in=0 out=0 nconn=1
+[21940.115319] p60q6mi: CONN srcmid=07001003 src_iid=00006032 op=1 dst_iid=00006033 ip=2
+[21940.115402] p60q6mi: MOD sg=00004004 cont=00004004 i=3 ptr=ffff00002ef20600 mid=07001004 iid=00006033 in=0 out=0 nconn=1
+[21940.115517] p60q6mi: CONN srcmid=07001004 src_iid=00006033 op=1 dst_iid=00006034 ip=2
+[21940.115601] p60q6mi: MOD sg=00004004 cont=00004004 i=4 ptr=ffff00002ef20b00 mid=07001001 iid=00006034 in=0 out=0 nconn=0
+[21940.115717] p60q6mi: INFOLIST id=16 ptr=ffff000027ad80c0
+[21940.115774] p60q6mi: INFO info=ffff000027ad80c0 id=16 nsub=1 dpcm=00000000:0->00000000:0
+[21940.115860] p60q6mi: SG g=16 i=0 ptr=ffff00002a6c0c00 id=00004006 dir=1 perf=00000002 scen=00000001 ncont=1 info=ffff000027ad80c0
+[21940.115984] p60q6mi: CONT sg=00004006 i=0 ptr=ffff00002aea6300 id=00004006 cap=00000003 pos=1 stack=8192 proc=2 nmod=2
+[21940.116098] p60q6mi: MOD sg=00004006 cont=00004006 i=0 ptr=ffff00002ef20300 mid=0700101a iid=00006060 in=0 out=0 nconn=1
+[21940.116214] p60q6mi: CONN srcmid=0700101a src_iid=00006060 op=1 dst_iid=00006061 ip=2
+[21940.116298] p60q6mi: MOD sg=00004006 cont=00004006 i=1 ptr=ffff00002ef21d00 mid=0700100a iid=00006061 in=0 out=0 nconn=0
+[21940.116414] p60q6mi: INFOLIST id=105 ptr=ffff000028c43c80
+[21940.116471] p60q6mi: INFO info=ffff000028c43c80 id=105 nsub=1 dpcm=00000000:0->00000000:0
+[21940.116558] p60q6mi: SG g=105 i=0 ptr=ffff000028c43a80 id=00004005 dir=1 perf=00000002 scen=00000001 ncont=1 info=ffff000028c43c80
+[21940.116685] p60q6mi: CONT sg=00004005 i=0 ptr=ffff00002aea6000 id=00004005 cap=00000003 pos=1 stack=8192 proc=2 nmod=3
+[21940.116800] p60q6mi: MOD sg=00004005 cont=00004005 i=0 ptr=ffff00002ef21100 mid=0700101a iid=00006050 in=0 out=0 nconn=1
+[21940.116915] p60q6mi: CONN srcmid=0700101a src_iid=00006050 op=1 dst_iid=00006051 ip=2
+[21940.116999] p60q6mi: MOD sg=00004005 cont=00004005 i=1 ptr=ffff00002ef21900 mid=07001015 iid=00006051 in=0 out=0 nconn=1
+[21940.117114] p60q6mi: CONN srcmid=07001015 src_iid=00006051 op=1 dst_iid=00006052 ip=2
+[21940.117197] p60q6mi: MOD sg=00004005 cont=00004005 i=2 ptr=ffff00002ef21400 mid=07001023 iid=00006052 in=0 out=0 nconn=0
+[21940.117312] p60q6mi: INFOLIST id=110 ptr=ffff000027ad88c0
+[21940.117369] p60q6mi: INFO info=ffff000027ad88c0 id=110 nsub=1 dpcm=00000000:0->00000000:0
+[21940.118384] p60q6mi: SG g=110 i=0 ptr=ffff000027ad8100 id=00004008 dir=1 perf=00000002 scen=00000002 ncont=1 info=ffff000027ad88c0
+[21940.118512] p60q6mi: CONT sg=00004008 i=0 ptr=ffff00002aea6ba0 id=00004008 cap=00000003 pos=4 stack=8192 proc=2 nmod=2
+[21940.118619] p60q6mi: MOD sg=00004008 cont=00004008 i=0 ptr=ffff00002ef21f00 mid=07001024 iid=00006080 in=0 out=0 nconn=1
+[21940.118728] p60q6mi: CONN srcmid=07001024 src_iid=00006080 op=1 dst_iid=00006081 ip=2
+[21940.118807] p60q6mi: MOD sg=00004008 cont=00004008 i=1 ptr=ffff00002ef20100 mid=0700101a iid=00006081 in=0 out=0 nconn=0
+[21940.118916] p60q6mi: INFOLIST id=113 ptr=ffff000027ad8300
+[21940.118969] p60q6mi: INFO info=ffff000027ad8300 id=113 nsub=1 dpcm=00000000:0->00000000:0
+[21940.119053] p60q6mi: SG g=113 i=0 ptr=ffff000027ad8440 id=00004007 dir=1 perf=00000002 scen=00000001 ncont=1 info=ffff000027ad8300
+[21940.119172] p60q6mi: CONT sg=00004007 i=0 ptr=ffff00002aea6360 id=00004007 cap=00000003 pos=1 stack=8192 proc=2 nmod=3
+[21940.119280] p60q6mi: MOD sg=00004007 cont=00004007 i=0 ptr=ffff00002ef21200 mid=0700101a iid=00006070 in=0 out=0 nconn=1
+[21940.119390] p60q6mi: CONN srcmid=0700101a src_iid=00006070 op=1 dst_iid=00006071 ip=2
+[21940.119469] p60q6mi: MOD sg=00004007 cont=00004007 i=1 ptr=ffff00002ef20500 mid=07001015 iid=00006071 in=0 out=0 nconn=1
+[21940.119577] p60q6mi: CONN srcmid=07001015 src_iid=00006071 op=1 dst_iid=00006072 ip=2
+[21940.119656] p60q6mi: MOD sg=00004007 cont=00004007 i=2 ptr=ffff00002ef20900 mid=07001023 iid=00006072 in=0 out=0 nconn=0
+[21940.119764] p60q6mi: INFOLIST id=120 ptr=ffff000027ad8f80
+[21940.119818] p60q6mi: INFO info=ffff000027ad8f80 id=120 nsub=1 dpcm=00000000:0->00000000:0
+[21940.119900] p60q6mi: SG g=120 i=0 ptr=ffff000027ad81c0 id=00004009 dir=1 perf=00000002 scen=00000002 ncont=1 info=ffff000027ad8f80
+[21940.120018] p60q6mi: CONT sg=00004009 i=0 ptr=ffff00002aea68a0 id=00004009 cap=00000003 pos=4 stack=8192 proc=2 nmod=2
+[21940.120127] p60q6mi: MOD sg=00004009 cont=00004009 i=0 ptr=ffff00002ef20800 mid=07001024 iid=00006090 in=0 out=0 nconn=1
+[21940.120236] p60q6mi: CONN srcmid=07001024 src_iid=00006090 op=1 dst_iid=00006091 ip=2
+[21940.120315] p60q6mi: MOD sg=00004009 cont=00004009 i=1 ptr=ffff00002ef21600 mid=0700101a iid=00006091 in=0 out=0 nconn=0
+[21940.120424] p60q6mi: INFO_TOTAL 9
+[21940.334666] p60q6mi: EXIT
+[22096.382126] p60q6gc: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480
+[22096.382221] p60q6gc: GDEV ffff00002cf98400
+[22096.382264] p60q6gc: REQ port=10000068 token=6037a1 opcode=01001007 pkt_size=60 cmd_psize=20 param_iid=1 pid=08001119 param_psize=4 npaths=0 src=00006080 dst=00006024 timeout_ms=10000
+[22096.382453] p60q6gc: SEND rc=60
+[22096.383275] p60q6gc: WAIT left=2500 terminal=1 n=1
+[22096.438682] p60q6gc: MSG_COUNT total=1 captured=1 terminal=1
+[22096.438775] p60q6gc: MSG i=0 ver=0 hsz=6 psz=32 ddom=3 sdom=2 sport=1 dport=10000068 tok=6037a1 op=02001005 plen=8
+[22096.438874] p60q6gc: W i=0 j=0 v=01001007
+[22096.438913] p60q6gc: W i=0 j=1 v=00000000
+[22096.438951] p60q6gc: BASIC_RESULT reqop=01001007 status=00000000
+[22096.439009] p60q6gc: SUCCESS_DONE_FREE_ON_EXIT
+[22096.953703] p60q6gc: EXIT_FREE terminal=1 n=1
+[22107.946317] p60q6gc: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480
+[22107.946390] p60q6gc: GDEV ffff00002cf98400
+[22107.946433] p60q6gc: REQ port=10000069 token=6037a1 opcode=01001007 pkt_size=80 cmd_psize=40 param_iid=1 pid=08001119 param_psize=24 npaths=1 src=00006080 dst=00006024 timeout_ms=10000
+[22107.946605] p60q6gc: SEND rc=80
+[22107.947422] p60q6gc: WAIT left=2500 terminal=1 n=1
+[22108.002312] p60q6gc: MSG_COUNT total=1 captured=1 terminal=1
+[22108.002450] p60q6gc: MSG i=0 ver=0 hsz=6 psz=32 ddom=3 sdom=2 sport=1 dport=10000069 tok=6037a1 op=02001005 plen=8
+[22108.002556] p60q6gc: W i=0 j=0 v=01001007
+[22108.002597] p60q6gc: W i=0 j=1 v=00000002
+[22108.002637] p60q6gc: BASIC_RESULT reqop=01001007 status=00000002
+[22108.002698] p60q6gc: SUCCESS_DONE_FREE_ON_EXIT
+[22108.516789] p60q6gc: EXIT_FREE terminal=1 n=1
+[23341.138146] p60q6cf: STATE graph=ffff00007f30c9c0 id=2 arid=2 start=0 prtdstate=3 rstate=2 ch=2 bw=16
+[23341.138227] p60q6cf: TARGET modid=0x7001003 iid=0x6022 interleave=1
+[23341.138275] p60q6cf: TARGET modid=0x7001004 iid=0x6023 interleave=1
+[23341.138340] p60q6cf: SEND modid=0x7001003 iid=0x6022 interleave=1 bw=16 ch=2 gpr_pkt_size=88 outer_payload=48 param_size=30 inner_payload=18
+[23341.138684] p60q6cf: RESULT iid=0x6022 rc=0 raw_reqop=0x1001006 raw_status=0
+[23341.138752] p60q6cf: SEND modid=0x7001004 iid=0x6023 interleave=1 bw=16 ch=2 gpr_pkt_size=88 outer_payload=48 param_size=30 inner_payload=18
+[23341.139037] p60q6cf: RESULT iid=0x6023 rc=0 raw_reqop=0x1001006 raw_status=0
+[23341.139925] p60q6cf: BOTH_ACCEPTED graph=ffff00007f30c9c0 start=0
+[23349.383523] p60q6cf: EXIT graph=ffff00007f30c9c0
+[23730.453210] p60q6gr: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480 offset lock=88 state=120 graph_idr=144 inline_size=264
+[23730.453346] p60q6gr: GRAPH id=3 state=0 start_count=1 info=ffff000028c43c00 graph=ffff000028446e00
+[23730.453444] p60q6gr: GRAPH id=110 state=0 start_count=1 info=ffff000027ad88c0 graph=ffff000028447a00
+[23730.453542] p60q6gr: TOTAL 2 apmstate=1
+[23732.502425] p60q6gr: EXIT
+[24415.560523] p60q6buf[1]: REFUSE bad_graph g=ffff0000484f7e00
+[24455.084873] p60q6buf[1]: STATE mode=1 g=ffff000030fdcb40 priv=ffff000040b4fc00 ss=ffff00002a7f7800 rt=ffff00002f9d2800 rstate=2 pstate=3 start=0 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+[24455.086293] p60q6buf[1]: CANARY_FILL len=96000 not_a5=0
+[24455.117200] p60q6buf[1]: EXIT
+[24455.135931] p60q6buf[2]: STATE mode=0 g=ffff000030fdcb40 priv=ffff000040b4fc00 ss=ffff00002a7f7800 rt=ffff00002f9d2800 rstate=3 pstate=2 start=1 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+[24455.156381] p60q6buf[2]: SCAN rstate=3 start=1 hw_ptr=0 dsp_buf=0 num_periods=2 mem_map_handle=0xb083d918
+[24455.156536] p60q6buf[2]: RAW len=96000 zero_bytes=0 a5_bytes=96000 nonzero_s16=48000 first_nz_byte=2 first_non_a5=0 peak_abs=23131 sumsq=25682071728000
+[24455.156741] p60q6buf[2]: PERIOD 0 phys=0x00000001ffe80000 size=48000 host_va=ffff800086444000
+[24455.156871] p60q6buf[2]: PERIOD 1 phys=0x00000001ffe8bb80 size=48000 host_va=ffff80008644fb80
+[24455.156999] p60q6buf[2]: HEAD64 a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+[24455.170688] p60q6buf[2]: EXIT
+[24456.215093] p60q6buf[3]: STATE mode=0 g=ffff000030fdcb40 priv=ffff000040b4fc00 ss=ffff00002a7f7800 rt=ffff00002f9d2800 rstate=3 pstate=2 start=1 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+[24456.219140] p60q6buf[3]: SCAN rstate=3 start=1 hw_ptr=0 dsp_buf=0 num_periods=2 mem_map_handle=0xb083d918
+[24456.219238] p60q6buf[3]: RAW len=96000 zero_bytes=0 a5_bytes=96000 nonzero_s16=48000 first_nz_byte=2 first_non_a5=0 peak_abs=23131 sumsq=25682071728000
+[24456.219374] p60q6buf[3]: PERIOD 0 phys=0x00000001ffe80000 size=48000 host_va=ffff800086444000
+[24456.219459] p60q6buf[3]: PERIOD 1 phys=0x00000001ffe8bb80 size=48000 host_va=ffff80008644fb80
+[24456.219544] p60q6buf[3]: HEAD64 a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+[24456.231943] p60q6buf[3]: EXIT
+[24457.286736] p60q6buf[4]: STATE mode=0 g=ffff000030fdcb40 priv=ffff000040b4fc00 ss=ffff00002a7f7800 rt=ffff00002f9d2800 rstate=3 pstate=2 start=1 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+[24457.290599] p60q6buf[4]: SCAN rstate=3 start=1 hw_ptr=0 dsp_buf=0 num_periods=2 mem_map_handle=0xb083d918
+[24457.290692] p60q6buf[4]: RAW len=96000 zero_bytes=0 a5_bytes=96000 nonzero_s16=48000 first_nz_byte=2 first_non_a5=0 peak_abs=23131 sumsq=25682071728000
+[24457.290823] p60q6buf[4]: PERIOD 0 phys=0x00000001ffe80000 size=48000 host_va=ffff800086444000
+[24457.290904] p60q6buf[4]: PERIOD 1 phys=0x00000001ffe8bb80 size=48000 host_va=ffff80008644fb80
+[24457.290986] p60q6buf[4]: HEAD64 a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+[24457.303595] p60q6buf[4]: EXIT
+[24790.459420] p60q6buf[401]: STATE mode=1 g=ffff000027b70b40 priv=ffff000040789e00 ss=ffff00002a7f7800 rt=ffff0000274f5000 rstate=2 pstate=3 start=0 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+[24790.475192] p60q6buf[401]: CANARY_FILL len=96000 not_a5=0
+[24790.477907] p60q6buf[401]: EXIT
+[24790.499164] p60q6rret[402]: PRE rstate=3 pstate=2 start=1 hw_ptr=0 dsp_buf=0 mem_map_handle=0xb083d908 num_periods=2
+[24790.499248] p60q6rret[402]: CALL1_BEGIN api=q6apm_read(g) (stock prepare ignores this return)
+[24790.499323] p60q6rret[402]: CALL1_RETURN rc=56
+[24790.499355] p60q6rret[402]: SNAP hw_ptr=0 dsp_buf=1 delta_hw=0 delta_dsp=1 start=1 mem_map_handle=0xb083d908 num_periods=2
+[24791.015283] p60q6rret[402]: AFTER1_500MS
+[24791.015459] p60q6rret[402]: SNAP hw_ptr=0 dsp_buf=1 delta_hw=0 delta_dsp=1 start=1 mem_map_handle=0xb083d908 num_periods=2
+[24791.015589] p60q6rret[402]: CALL2_BEGIN
+[24791.015648] p60q6rret[402]: CALL2_RETURN rc=56
+[24791.016460] p60q6rret[402]: SNAP hw_ptr=0 dsp_buf=0 delta_hw=0 delta_dsp=0 start=1 mem_map_handle=0xb083d908 num_periods=2
+[24792.040070] p60q6rret[402]: AFTER2_1000MS
+[24792.040231] p60q6rret[402]: SNAP hw_ptr=0 dsp_buf=0 delta_hw=0 delta_dsp=0 start=1 mem_map_handle=0xb083d908 num_periods=2
+[24792.040369] p60q6rret[402]: DONE rstate=3 start=1 hw_ptr=0 dsp_buf=0 rc1=56 rc2=56
+[24792.044449] p60q6rret[402]: EXIT
+[24792.091116] p60q6buf[403]: STATE mode=0 g=ffff000027b70b40 priv=ffff000040789e00 ss=ffff00002a7f7800 rt=ffff0000274f5000 rstate=3 pstate=2 start=1 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+[24792.094791] p60q6buf[403]: SCAN rstate=3 start=1 hw_ptr=0 dsp_buf=0 num_periods=2 mem_map_handle=0xb083d908
+[24792.094876] p60q6buf[403]: RAW len=96000 zero_bytes=0 a5_bytes=96000 nonzero_s16=48000 first_nz_byte=2 first_non_a5=0 peak_abs=23131 sumsq=25682071728000
+[24792.094994] p60q6buf[403]: PERIOD 0 phys=0x00000001ffe80000 size=48000 host_va=ffff800086444000
+[24792.095068] p60q6buf[403]: PERIOD 1 phys=0x00000001ffe8bb80 size=48000 host_va=ffff80008644fb80
+[24792.095143] p60q6buf[403]: HEAD64 a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+[24792.097664] p60q6buf[403]: EXIT
+[24793.134901] p60q6buf[404]: STATE mode=0 g=ffff000027b70b40 priv=ffff000040789e00 ss=ffff00002a7f7800 rt=ffff0000274f5000 rstate=3 pstate=2 start=1 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+[24793.139056] p60q6buf[404]: SCAN rstate=3 start=1 hw_ptr=0 dsp_buf=0 num_periods=2 mem_map_handle=0xb083d908
+[24793.139142] p60q6buf[404]: RAW len=96000 zero_bytes=0 a5_bytes=96000 nonzero_s16=48000 first_nz_byte=2 first_non_a5=0 peak_abs=23131 sumsq=25682071728000
+[24793.139261] p60q6buf[404]: PERIOD 0 phys=0x00000001ffe80000 size=48000 host_va=ffff800086444000
+[24793.139336] p60q6buf[404]: PERIOD 1 phys=0x00000001ffe8bb80 size=48000 host_va=ffff80008644fb80
+[24793.139412] p60q6buf[404]: HEAD64 a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+[24793.142000] p60q6buf[404]: EXIT
+[24794.212067] p60q6buf[405]: STATE mode=0 g=ffff000027b70b40 priv=ffff000040789e00 ss=ffff00002a7f7800 rt=ffff0000274f5000 rstate=3 pstate=2 start=1 pcm_size=96000 pcm_count=48000 periods=2 rt.dma_bytes=96000 rt.buffer=24000 rt.period=12000 rt.periods=2 area=ffff800086444000 dma_addr=0x00000000ffe80000
+[24794.216100] p60q6buf[405]: SCAN rstate=3 start=1 hw_ptr=0 dsp_buf=0 num_periods=2 mem_map_handle=0xb083d908
+[24794.216205] p60q6buf[405]: RAW len=96000 zero_bytes=0 a5_bytes=96000 nonzero_s16=48000 first_nz_byte=2 first_non_a5=0 peak_abs=23131 sumsq=25682071728000
+[24794.216352] p60q6buf[405]: PERIOD 0 phys=0x00000001ffe80000 size=48000 host_va=ffff800086444000
+[24794.216444] p60q6buf[405]: PERIOD 1 phys=0x00000001ffe8bb80 size=48000 host_va=ffff80008644fb80
+[24794.216537] p60q6buf[405]: HEAD64 a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5
+[24794.218961] p60q6buf[405]: EXIT
+DMESG_END
+DONE
+ROUND41_DMESG_SSH_RC=0

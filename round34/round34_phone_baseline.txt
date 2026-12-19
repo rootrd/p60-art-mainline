@@ -1,0 +1,30 @@
+Round 34 phone baseline — distilled read-only SSH observations (not a raw terminal transcript)
+Host date: 2026-12-18 (Asia/Shanghai)
+Phone UTC date: 2026-04-28T03:38:28Z
+uptime_s=28174.21
+boot_id=b9e76b46-0a9f-4f82-8698-b1bd463b11e0
+uname=Linux 6.17.0-rc1-gc25f056e0c20-dirty
+tainted=4740
+remoteproc0_state=running
+PCM2=closed
+PCM3=closed
+own_diagnostic_module=p60q6…: none loaded
+dmesg_tail=round51 p60q6sa RESULT/EXIT still present (graph=ffff00007f30c3c0)
+warning_scan=only known old entries at uptimes 11817,12468,13064,20079
+clk.LPASS_HW_DCODEC.enable_prepare=1/1
+clk.LPASS_HW_MACRO.enable_prepare=1/1
+clk.fsgen.enable_prepare=0/0
+clk.fsgen.rate=19200000
+clk.LPASS_CLK_ID_VA_CORE_MCLK.enable_prepare=0/0
+clk.LPASS_CLK_ID_VA_CORE_MCLK.rate=19200000
+clk.LPASS_CLK_ID_VA_CORE_MCLK.annotation=deviceless no_connection_id
+clk.LPASS_CLK_ID_VA_CORE_2X_MCLK.enable_prepare=0/0
+clk.LPASS_CLK_ID_VA_CORE_2X_MCLK.rate=19200000
+clk.LPASS_CLK_ID_TX_CORE_MCLK.enable_prepare=1/1
+clk.LPASS_CLK_ID_TX_CORE_MCLK.rate=19200000
+clk.LPASS_CLK_ID_TX_CORE_MCLK.consumer=33f0000.codec mclk
+clk.LPASS_CLK_ID_TX_CORE_NPL_MCLK.enable_prepare=0/0
+clk.LPASS_CLK_ID_TX_CORE_NPL_MCLK.rate=19200000
+
+Scope: read-only health/clock queries only. No new PCM capture, stream operation, module load, build, or hardware write.
+These host CCF counts do not establish DSP-internal resource state. Never captured a nonzero microphone sample; goal active/incomplete.

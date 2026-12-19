@@ -1,0 +1,34 @@
+DATE=2026-04-28T02:57:44Z UPTIME=25730.35 BOOT=b9e76b46-0a9f-4f82-8698-b1bd463b11e0 TAINT=4740
+PRE_STATE=running RPMSG=8 RT=suspended
+PCM2_PRE=closed PCM3_PRE=closed
+NO_Q6_DIAG_MODULES_LOADED
+d023a4e38a127cefa89955220906a43266c8ccb53f3d7dd7bdc21c22a125c986  /opt/p60snd/p60q6s3.ko
+0.127 G_APM 0xffff80007b2f10d8
+0.148 OPEN_RC 0 
+0.148 AFTER_OPEN_STATUS state: OPEN | owner_pid   : 20468 | trigger_time: 0.000000000 | tstamp      : 0.000000000 | delay       : 0 | avail       : 0 | avail_max   : 0 | ----- | hw_ptr      : 0 | appl_ptr    : 0
+0.148 HWMALLOC_RC 0 
+0.148 HWM_ANY 0 
+0.148 HWM_ACCESS_RW_INTERLEAVED 0 
+0.148 HWM_FMT_S16_LE 0 
+0.148 HWM_CHANNELS_2 0 
+0.148 HWM_RATE_NEAR 0  rate 48000 dir 0
+0.148 HWM_BUFFER_NEAR 0  frames 24000
+0.148 HWM_PERIOD_NEAR 0  frames 12000 dir 0
+0.160 HW_PARAMS_RC 0 
+0.160 HW_PARAMS_FINAL period_size 0 buffer_size 0 getrc -22 -22
+0.160 AFTER_HW_PARAMS_STATUS state: PREPARED | owner_pid   : 20468 | trigger_time: 0.000000000 | tstamp      : 0.000000000 | delay       : 0 | avail       : 0 | avail_max   : 0 | ----- | hw_ptr      : 0 | appl_ptr    : 0
+0.160 AFTER_HW_PARAMS_HW access: RW_INTERLEAVED | format: S16_LE | subformat: STD | channels: 2 | rate: 48000 (48000/1) | period_size: 12000 | buffer_size: 24000
+0.197 Q6S3_INSMOD_RC 1  insmod: ERROR: could not insert module /opt/p60snd/p60q6s3.ko: Device or resource busy
+0.205 DMESG [25730.623896] p60q6s3: STATE graph=ffff00002e92e9c0 id=2 arid=2 start=0 prtdstate=3 rstate=2 ch=2 bw=16 rate=48000
+0.205 DMESG [25730.624817] p60q6s3: REFUSE_NOT_FRESH_SETUP_AFTER_HW_PARAMS prtd=3 rstate=2 start=0
+0.205 DROP_RC 0 
+0.210 CLOSE_RC 0 
+0.210 ROUND44_TEST_DONE started=False
+Q6SH_CAPTURE_RC=0
+LATE_RMMOD_RC=1
+POST_STATE=running RPMSG=8 TAINT=4740
+PCM2_POST=closed PCM3_POST=closed
+Q6SH_UNLOADED
+DONE
+Q6SH_SSH_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

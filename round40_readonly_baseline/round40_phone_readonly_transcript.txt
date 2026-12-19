@@ -1,0 +1,41 @@
+PHONE_UTC=2026-04-28T04:19:04Z
+UPTIME_S=30610.73
+BOOT_ID=b9e76b46-0a9f-4f82-8698-b1bd463b11e0
+UNAME=6.17.0-rc1-gc25f056e0c20-dirty
+TAINTED=4740
+CARD0_ID=SM8450HDK
+REMOTEPROC0_STATE=running
+RPMSG_DEVICES=8
+CODEC_RUNTIME_STATUS=suspended
+PCM_pcm2c_STATUS=closed|
+PCM_pcm3c_STATUS=closed|
+P60_MODULES=p60adcfix,p60adcovl,p60adcovl2,p60addphandle,p60adspovl,p60btaddr,p60btalias,p60btovl,p60card110,p60cardclean,p60cardovl,p60cardunref,p60dpcmreset,p60l2crsovl,p60pdradd,p60pdrmv,p60pdrprobe,p60redoctor,p60repop,p60repop2,p60thpovl,p60unlock,p60vaovl,p60vaovl2,p60vaovl3,p60vaovl4,p60varebind,p60wcnovl,p60wcnreg
+P60Q6_MODULE_COUNT=0
+Q6APM_MODULES=q6apm_dai,snd_q6apm,
+DMESG_WARNING_PATTERN_MATCHES=22
+DMESG_WARNING_LAST_BEGIN
+[11258.367737] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/status
+[11624.402563] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-names
+[11624.403086] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+[11624.403571] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/qcom,dmic-sample-rate
+[11624.404100] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/vdd-micb-supply
+[11786.959783] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+[11817.685493] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+[12468.695303] Internal error: Oops: 0000000096000006 [#1]  SMP
+[13064.014894] Internal error: Oops: 0000000096000007 [#2]  SMP
+[20079.974041] WARNING: CPU: 6 PID: 18956 at lib/idr.c:269 idr_get_next+0x138/0x144
+DMESG_WARNING_LAST_END
+DMESG_TAIL_BEGIN
+[26380.464345] p60q6s9: SEND iid=0x6024 port=268435593 gpr_pkt_size=64 outer_payload=24 param_id=0x8001007 param_size=8 frames_per_buffer=0 metadata_flags=2
+[26380.464676] p60q6s9: RESULT iid=0x6024 rc=0 raw_reqop=0x1001006 raw_status=0 start=0
+[26380.464759] p60q6s9: ACCEPTED graph=ffff000031b8ef00
+[26380.467044] p60q6s9: EXIT graph=ffff000031b8ef00
+[26449.997923] p60q6sa: STATE graph=ffff00007f30c3c0 id=2 arid=2 start=0 prtdstate=0 rstate=0 ch=0 bw=0 rate=0
+[26449.998247] p60q6sa: TARGET modid=0x7001001 iid=0x6024
+[26450.001069] p60q6sa: SEND iid=0x6024 port=268435595 gpr_pkt_size=64 outer_payload=24 param_id=0x8001007 param_size=8 frames_per_buffer=0 metadata_flags=0
+[26450.001870] p60q6sa: RESULT iid=0x6024 rc=0 raw_reqop=0x1001006 raw_status=0 start=0
+[26450.002204] p60q6sa: ACCEPTED graph=ffff00007f30c3c0
+[26450.012234] p60q6sa: EXIT graph=ffff00007f30c3c0
+DMESG_TAIL_END
+READONLY_BASELINE_DONE
+SSH_RC=0

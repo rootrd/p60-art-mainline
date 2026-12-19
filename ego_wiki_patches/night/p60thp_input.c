@@ -1,0 +1,406 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * p60thp_input - minimal bound input driver for the P60 (SM8450) Synaptics S3911.
+ *
+ * This is a mainline spi_driver on the existing p60,thp-probe node.  It does
+ * NOT implement Huawei's vendor THP core.  It keeps the confirmed regulator
+ * state, resets the TCA6416 P0.2 line, fetches TouchComm's touch report config
+ * (command 0x25 with the 3-byte command form seen in the vendor driver), then
+ * polls the 1594-byte frame while registering a real evdev/multitouch input
+ * device.  The first version only logs non-empty reports while the report
+ * layout is being determined; it does not publish coordinates yet.
+ */
+#include <linux/module.h>
+#include <linux/spi/spi.h>
+#include <linux/regulator/consumer.h>
+#include <linux/i2c.h>
+#include <linux/delay.h>
+#include <linux/input.h>
+#include <linux/input/mt.h>
+#include <linux/mutex.h>
+#include <linux/workqueue.h>
+#include <linux/slab.h>
+#include <linux/string.h>
+#include <linux/kernel.h>
+
+#define P60THP_FRAME_MAX 1594
+#define P60THP_SLOTS 10
+#define P60THP_CFG_MAX 1024
+#define P60THP_DUMP_MAX 32
+#define P60THP_BAD_LOG_MAX 20
+
+static int speed_hz = 10000000;
+module_param(speed_hz, int, 0644);
+MODULE_PARM_DESC(speed_hz, "SPI speed in Hz (default 10000000)");
+
+static int spi_mode = -1;
+module_param(spi_mode, int, 0644);
+MODULE_PARM_DESC(spi_mode, "SPI mode 0-3; -1 leaves the DT default");
+
+static int reset_hi_ms = 60;
+module_param(reset_hi_ms, int, 0644);
+MODULE_PARM_DESC(reset_hi_ms, "Wait after THP reset high; clamped to 20..1000 ms");
+
+static int poll_ms = 20;
+module_param(poll_ms, int, 0644);
+MODULE_PARM_DESC(poll_ms, "Frame polling period; clamped to 5..1000 ms");
+
+static int get_config = 1;
+module_param(get_config, int, 0644);
+MODULE_PARM_DESC(get_config, "Send TouchComm 0x25 to read the touch report config");
+
+struct p60thp_dev {
+	struct spi_device *spi;
+	struct input_dev *input;
+	struct delayed_work work;
+	struct mutex lock; /* serializes every SPI transfer and cfg access */
+	u8 *tx;
+	u8 *rx;
+	u8 cfg[P60THP_CFG_MAX];
+	unsigned int cfg_len;
+	unsigned long polls;
+	unsigned long idle;
+	unsigned long nonempty;
+	unsigned long bad;
+	unsigned int dumps;
+	u32 last_hash;
+	bool stopped;
+};
+
+static int tca_set_reset(struct device *dev, bool high)
+{
+	struct i2c_adapter *adap;
+	struct i2c_client *cli;
+	int out0, cfg0, ret = 0;
+
+	adap = i2c_get_adapter(0);
+	if (!adap)
+		return -ENODEV;
+	cli = i2c_new_dummy_device(adap, 0x20);
+	if (IS_ERR(cli)) {
+		ret = PTR_ERR(cli);
+		goto put_adap;
+	}
+	out0 = i2c_smbus_read_byte_data(cli, 0x02);
+	cfg0 = i2c_smbus_read_byte_data(cli, 0x06);
+	if (out0 < 0 || cfg0 < 0) {
+		ret = -EIO;
+		goto put_cli;
+	}
+	out0 = (out0 & ~BIT(2)) | (high ? BIT(2) : 0);
+	ret = i2c_smbus_write_byte_data(cli, 0x02, out0);
+	if (ret) {
+		dev_err(dev, "p60thp: TCA out0 write err %d\n", ret);
+		goto put_cli;
+	}
+	if (cfg0 & BIT(2)) {
+		ret = i2c_smbus_write_byte_data(cli, 0x06, cfg0 & ~BIT(2));
+		if (ret)
+			dev_err(dev, "p60thp: TCA cfg0 write err %d\n", ret);
+	}
+	ret = 0;
+put_cli:
+	i2c_unregister_device(cli);
+put_adap:
+	i2c_put_adapter(adap);
+	return ret;
+}
+
+static int p60thp_xfer(struct spi_device *spi, const void *txb, void *rxb,
+		       unsigned int len)
+{
+	struct spi_transfer x = { .tx_buf = txb, .rx_buf = rxb, .len = len };
+	struct spi_message m;
+
+	spi_message_init(&m);
+	spi_message_add_tail(&x, &m);
+	return spi_sync(spi, &m);
+}
+
+static u32 p60thp_hash(const u8 *buf, unsigned int len)
+{
+	u32 h = 2166136261U;
+	unsigned int i;
+
+	for (i = 0; i < len; i++) {
+		h ^= buf[i];
+		h *= 16777619U;
+	}
+	return h;
+}
+
+static void p60thp_dump(struct device *dev, const char *tag, const u8 *buf,
+			unsigned int len)
+{
+	unsigned int off;
+
+	for (off = 0; off < len; off += 64) {
+		unsigned int n = len - off;
+
+		if (n > 64)
+			n = 64;
+		dev_info(dev, "p60thp: %s+%u %*phN\n", tag, off, n, buf + off);
+	}
+}
+
+static void p60thp_get_cfg(struct p60thp_dev *p)
+{
+	const u8 cmd[3] = { 0x25, 0x00, 0x00 };
+	u8 junk[3] = { 0 };
+	unsigned int attempt, plen;
+	int ret;
+
+	memset(p->rx, 0, P60THP_FRAME_MAX);
+	memset(p->tx, 0xff, P60THP_FRAME_MAX);
+	ret = p60thp_xfer(p->spi, cmd, junk, sizeof(cmd));
+	dev_info(&p->spi->dev, "p60thp: GET_TOUCH_REPORT_CONFIG cmd25 write ret=%d\n", ret);
+	if (ret)
+		return;
+
+	for (attempt = 0; attempt < 5; attempt++) {
+		msleep(50);
+		memset(p->rx, 0, P60THP_FRAME_MAX);
+		memset(p->tx, 0xff, P60THP_FRAME_MAX);
+		ret = p60thp_xfer(p->spi, p->tx, p->rx, P60THP_FRAME_MAX);
+		plen = p->rx[2] | ((unsigned int)p->rx[3] << 8);
+		dev_info(&p->spi->dev, "p60thp: cfg25 try=%u ret=%d hdr=%02x %02x %02x %02x plen=%u\n",
+			 attempt, ret, p->rx[0], p->rx[1], p->rx[2], p->rx[3], plen);
+		if (ret)
+			continue;
+		if (p->rx[0] != 0xa5) {
+			dev_info(&p->spi->dev, "p60thp: cfg25 non-marker head=%16phN\n", p->rx);
+			continue;
+		}
+		if (p->rx[1] == 0x01 && plen > 0 && plen <= P60THP_FRAME_MAX - 4) {
+			p->cfg_len = plen < P60THP_CFG_MAX ? plen : P60THP_CFG_MAX;
+			memcpy(p->cfg, p->rx + 4, p->cfg_len);
+			dev_info(&p->spi->dev, "p60thp: TOUCH_CONFIG ok len=%u stored=%u hash=%08x\n",
+				 plen, p->cfg_len, p60thp_hash(p->cfg, p->cfg_len));
+			p60thp_dump(&p->spi->dev, "cfg25", p->cfg, p->cfg_len);
+			return;
+		}
+		if (p->rx[1] == 0x00 && plen == 0)
+			continue;
+		if (p->rx[1] != 0x00) {
+			dev_info(&p->spi->dev, "p60thp: cfg25 non-ok reply head=%32phN\n", p->rx);
+			continue;
+		}
+	}
+	dev_info(&p->spi->dev, "p60thp: TOUCH_CONFIG not obtained; cfg_len=0\n");
+}
+
+static void p60thp_report(struct p60thp_dev *p)
+{
+	unsigned int plen = p->rx[2] | ((unsigned int)p->rx[3] << 8);
+	unsigned int usable = plen;
+	u32 h;
+
+	if (usable > P60THP_FRAME_MAX - 4)
+		usable = P60THP_FRAME_MAX - 4;
+	p->nonempty++;
+	h = p60thp_hash(p->rx + 4, usable);
+	if (h != p->last_hash && p->dumps < P60THP_DUMP_MAX) {
+		p->last_hash = h;
+		p->dumps++;
+		dev_info(&p->spi->dev, "p60thp: REPORT #%u code=0x%02x len=%u hash=%08x\n",
+			 p->dumps, p->rx[1], plen, h);
+		p60thp_dump(&p->spi->dev, "report", p->rx, usable + 4 > 516 ? 516 : usable + 4);
+	} else if (h == p->last_hash && p->dumps < P60THP_DUMP_MAX) {
+		dev_info(&p->spi->dev, "p60thp: REPORT same hash=%08x code=0x%02x len=%u\n", h, p->rx[1], plen);
+		p->dumps++;
+	}
+}
+
+static void p60thp_work(struct work_struct *work)
+{
+	struct p60thp_dev *p = container_of(to_delayed_work(work),
+					    struct p60thp_dev, work);
+	unsigned int interval = poll_ms < 5 ? 5 : poll_ms;
+	int ret;
+
+	if (interval > 1000)
+		interval = 1000;
+	mutex_lock(&p->lock);
+	memset(p->tx, 0xff, P60THP_FRAME_MAX);
+	memset(p->rx, 0, P60THP_FRAME_MAX);
+	ret = p60thp_xfer(p->spi, p->tx, p->rx, P60THP_FRAME_MAX);
+	p->polls++;
+	if (ret) {
+		p->bad++;
+		if (p->bad <= P60THP_BAD_LOG_MAX)
+			dev_err(&p->spi->dev, "p60thp: poll xfer ret=%d bad=%lu\n", ret, p->bad);
+		goto out;
+	}
+	if (p->rx[0] != 0xa5) {
+		p->bad++;
+		if (p->bad <= P60THP_BAD_LOG_MAX)
+			dev_info(&p->spi->dev, "p60thp: non-marker poll=%lu head=%16phN\n", p->polls, p->rx);
+		goto out;
+	}
+	if (p->rx[1] == 0x00 && p->rx[2] == 0 && p->rx[3] == 0) {
+		p->idle++;
+	} else {
+		p60thp_report(p);
+	}
+out:
+	if (!(p->polls % 500))
+		dev_info(&p->spi->dev, "p60thp: summary polls=%lu idle=%lu nonempty=%lu bad=%lu cfg_len=%u dumps=%u\n",
+			 p->polls, p->idle, p->nonempty, p->bad, p->cfg_len, p->dumps);
+	mutex_unlock(&p->lock);
+	if (!READ_ONCE(p->stopped))
+		schedule_delayed_work(&p->work, msecs_to_jiffies(interval));
+}
+
+static int p60thp_probe(struct spi_device *spi)
+{
+	struct regulator *vcc, *iovdd;
+	struct p60thp_dev *p;
+	u8 *boot;
+	int ret, i;
+
+	dev_info(&spi->dev, "p60thp-input: probe entry mode=0x%x max_hz=%u bits=%u\n",
+		 spi->mode, spi->max_speed_hz, spi->bits_per_word);
+	p = devm_kzalloc(&spi->dev, sizeof(*p), GFP_KERNEL);
+	if (!p)
+		return -ENOMEM;
+	p->spi = spi;
+	mutex_init(&p->lock);
+	spi_set_drvdata(spi, p);
+
+	vcc = devm_regulator_get(&spi->dev, "vreg_l3c_3p0");
+	if (IS_ERR(vcc)) {
+		dev_err(&spi->dev, "p60thp: vreg_l3c_3p0 get failed %ld\n", PTR_ERR(vcc));
+		return PTR_ERR(vcc);
+	}
+	dev_info(&spi->dev, "p60thp: vcc is_enabled=%d voltage_uV=%d\n",
+		 regulator_is_enabled(vcc), regulator_get_voltage(vcc));
+	if (regulator_is_enabled(vcc) <= 0) {
+		ret = regulator_enable(vcc);
+		if (ret) {
+			dev_err(&spi->dev, "p60thp: vcc enable failed %d\n", ret);
+			return ret;
+		}
+	}
+	iovdd = devm_regulator_get(&spi->dev, "vreg_l2c_1p8");
+	if (IS_ERR(iovdd)) {
+		dev_err(&spi->dev, "p60thp: vreg_l2c_1p8 get failed %ld\n", PTR_ERR(iovdd));
+		return PTR_ERR(iovdd);
+	}
+	dev_info(&spi->dev, "p60thp: iovdd is_enabled=%d voltage_uV=%d\n",
+		 regulator_is_enabled(iovdd), regulator_get_voltage(iovdd));
+	ret = regulator_set_voltage(iovdd, 1800000, 1800000);
+	dev_info(&spi->dev, "p60thp: iovdd set_voltage(1800000) ret=%d\n", ret);
+	if (regulator_is_enabled(iovdd) <= 0) {
+		ret = regulator_enable(iovdd);
+		if (ret) {
+			dev_err(&spi->dev, "p60thp: iovdd enable failed %d\n", ret);
+			return ret;
+		}
+	}
+	msleep(5);
+	ret = tca_set_reset(&spi->dev, false);
+	if (ret)
+		dev_err(&spi->dev, "p60thp: TCA reset low failed %d\n", ret);
+	msleep(10);
+	ret = tca_set_reset(&spi->dev, true);
+	if (ret)
+		dev_err(&spi->dev, "p60thp: TCA reset high failed %d\n", ret);
+	msleep(reset_hi_ms < 20 ? 20 : (reset_hi_ms > 1000 ? 1000 : reset_hi_ms));
+
+	if (speed_hz > 0)
+		spi->max_speed_hz = speed_hz;
+	if (spi_mode >= 0)
+		spi->mode = spi_mode;
+	spi->bits_per_word = 8;
+	ret = spi_setup(spi);
+	dev_info(&spi->dev, "p60thp: after setup ret=%d mode=0x%x max_hz=%u bits=%u\n",
+		 ret, spi->mode, spi->max_speed_hz, spi->bits_per_word);
+	if (ret)
+		return ret;
+
+	p->tx = devm_kmalloc(&spi->dev, P60THP_FRAME_MAX, GFP_KERNEL);
+	p->rx = devm_kmalloc(&spi->dev, P60THP_FRAME_MAX, GFP_KERNEL);
+	boot = devm_kmalloc(&spi->dev, 32, GFP_KERNEL);
+	if (!p->tx || !p->rx || !boot)
+		return -ENOMEM;
+
+	for (i = 0; i < 4; i++) {
+		memset(p->tx, 0xff, 32);
+		memset(boot, 0, 32);
+		ret = p60thp_xfer(spi, p->tx, boot, 32);
+		dev_info(&spi->dev, "p60thp: id try=%d ret=%d RX32=%*phN\n", i, ret, 32, boot);
+		if (!ret && boot[0] == 0xa5)
+			break;
+		msleep(20);
+	}
+	if (ret || boot[0] != 0xa5) {
+		dev_err(&spi->dev, "p60thp: no 0xa5 identification response (ret=%d first=0x%02x)\n",
+			ret, boot[0]);
+		return -EIO;
+	}
+	dev_info(&spi->dev, "p60thp: id code=0x%02x len=%u version=0x%02x mode=0x%02x part=%.16s\n",
+		 boot[1], boot[2] | ((unsigned int)boot[3] << 8), boot[4], boot[5], &boot[6]);
+
+	if (get_config)
+		p60thp_get_cfg(p);
+
+	p->input = input_allocate_device();
+	if (!p->input)
+		return -ENOMEM;
+	p->input->name = "p60thp";
+	p->input->phys = "spi0.0/input0";
+	p->input->id.bustype = BUS_SPI;
+	p->input->dev.parent = &spi->dev;
+	input_set_capability(p->input, EV_KEY, BTN_TOUCH);
+	input_set_abs_params(p->input, ABS_MT_SLOT, 0, P60THP_SLOTS - 1, 0, 0);
+	input_set_abs_params(p->input, ABS_MT_TRACKING_ID, 0, 0xffff, 0, 0);
+	input_set_abs_params(p->input, ABS_MT_POSITION_X, 0, 1220, 0, 0);
+	input_set_abs_params(p->input, ABS_MT_POSITION_Y, 0, 2700, 0, 0);
+	input_set_abs_params(p->input, ABS_MT_PRESSURE, 0, 255, 0, 0);
+	ret = input_mt_init_slots(p->input, P60THP_SLOTS, INPUT_MT_DIRECT);
+	if (ret) {
+		dev_err(&spi->dev, "p60thp: input_mt_init_slots ret=%d\n", ret);
+		input_free_device(p->input);
+		return ret;
+	}
+	ret = input_register_device(p->input);
+	if (ret) {
+		dev_err(&spi->dev, "p60thp: input_register_device ret=%d\n", ret);
+		input_free_device(p->input);
+		return ret;
+	}
+	INIT_DELAYED_WORK(&p->work, p60thp_work);
+	schedule_delayed_work(&p->work, msecs_to_jiffies(20));
+	dev_info(&spi->dev, "p60thp: bound input name=%s cfg_len=%u poll_ms=%d\n",
+		 p->input->name, p->cfg_len, poll_ms);
+	return 0;
+}
+
+static void p60thp_remove(struct spi_device *spi)
+{
+	struct p60thp_dev *p = spi_get_drvdata(spi);
+
+	WRITE_ONCE(p->stopped, true);
+	cancel_delayed_work_sync(&p->work);
+	if (p->input) {
+		input_unregister_device(p->input);
+		p->input = NULL;
+	}
+	dev_info(&spi->dev, "p60thp: removed after polls=%lu idle=%lu nonempty=%lu bad=%lu cfg_len=%u\n",
+		 p->polls, p->idle, p->nonempty, p->bad, p->cfg_len);
+}
+
+static const struct of_device_id p60thp_of_match[] = {
+	{ .compatible = "p60,thp-probe" },
+	{ }
+};
+MODULE_DEVICE_TABLE(of, p60thp_of_match);
+
+static struct spi_driver p60thp_driver = {
+	.driver = { .name = "p60-thp-input", .of_match_table = p60thp_of_match },
+	.probe = p60thp_probe,
+	.remove = p60thp_remove,
+};
+module_spi_driver(p60thp_driver);
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("P60 SM8450 Synaptics S3911 bound polling input driver (v43)");

@@ -1,0 +1,16 @@
+Round 40 final document verification
+Host timestamp: 2026-12-18T07:53:43.5358649+08:00
+
+Round 40 bounded read-only SSH health baseline and GSL lead status cleanup at phone UTC 2026-04-28T04:19:04Z, uptime 30610.73 s, same boot.
+No new PCM open/capture, module load/unload, build or hardware write. Goal active/incomplete; never captured nonzero microphone PCM.
+
+AGENTS_updated.md lines=148 bytes=50582 sha256=B45EEA256D716655790B2A129DA0C70573E0CDDC2DEB0F84CEB706E557709A88
+AUDIO-HANDOFF_updated.md lines=297 bytes=85699 sha256=24ADD4EA89944E8357F5BE2C0B689E8974D9B69A43EC7A83C3E9FEEE13E0B9C5
+evidence_updated.md lines=797 bytes=370171 sha256=00348E4F6B2E6B27287C3E63378F77F7EEB7C1892998246CE11C5304CF1794F6
+status_updated.md lines=272 bytes=91232 sha256=C3DFBD8B409BA08C9558E3EBFA4965C0FE58CD211CCE827E3DFB4912790C4FA9
+tech-debt_updated.md lines=206 bytes=63055 sha256=2BBFA81E8A6CC929E38546CFC0FF78A4EF780BDDE9F2B641D2BC44D8A92B0254
+round40_readonly_baseline/evidence241_round40_readonly_health_baseline_and_gsl_lead_cleanup.md lines=21 bytes=4433 sha256=15CB518AEC8B039571961F5D2AA407E092610CC62BC21E296BC750A4761B3D27
+round40_readonly_baseline/round40_phone_readonly.sh lines=29 bytes=1574 sha256=35EF5C9E5F1D3D1CA47C3B330E2307CEF71FE501B85A2C86FB4F143235955927
+round40_readonly_baseline/round40_phone_readonly_transcript.txt lines=41 bytes=2764 sha256=16F8797F015E91F6A6F8242AA5EF10538519B6C344B21FC7E17180682FB3B79F
+
+Manifest excludes itself. Round39 manifest/history is an unchanged prior snapshot.

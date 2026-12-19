@@ -1,0 +1,58 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	fragment@0 {
+		target-path = "/soc@0/geniqup@8c0000";
+		__overlay__ {
+			status = "okay";
+
+			serial@88c000 {
+				compatible = "qcom,geni-uart";
+				reg = <0 0x0088c000 0 0x4000>;
+				clock-names = "se";
+				clocks = <0x42 126>;
+				pinctrl-names = "default";
+				pinctrl-0 = <&qup_uart18_default>;
+				interrupt-parent = <0x01>;
+				interrupts = <0 585 4>;
+				status = "okay";
+
+				bluetooth {
+					compatible = "qcom,wcn6855-bt";
+					vddrfacmn-supply = <0x129>;
+					vddaon-supply = <0x12a>;
+					vddwlcx-supply = <0x12b>;
+					vddwlmx-supply = <0x12c>;
+					vddbtcmx-supply = <0x133>;
+					vddbtcxmx-supply = <0x133>;
+					vddrfa0p8-supply = <0x12f>;
+					vddrfa1p2-supply = <0x130>;
+					vddrfa1p8-supply = <0x131>;
+					vddrfa1p7-supply = <0x131>;
+				};
+			};
+		};
+	};
+
+	fragment@1 {
+		target-path = "/soc@0/pinctrl@f100000";
+		__overlay__ {
+			qup_uart18_default: qup-uart18-default-state {
+				cts-pins { pins = "gpio68"; function = "qup18"; bias-disable; };
+				rts-pins { pins = "gpio69"; function = "qup18"; drive-strength = <2>; bias-pull-down; };
+				tx-pins { pins = "gpio70"; function = "qup18"; drive-strength = <2>; bias-pull-up; };
+				rx-pins { pins = "gpio71"; function = "qup18"; bias-pull-down; };
+			};
+		};
+	};
+
+	fragment@2 {
+		target-path = "/";
+		__overlay__ {
+			aliases {
+				serial2 = "/soc@0/geniqup@8c0000/serial@88c000";
+			};
+		};
+	};
+};

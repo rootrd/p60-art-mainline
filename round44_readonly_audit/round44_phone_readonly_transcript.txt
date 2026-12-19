@@ -1,0 +1,43 @@
+ROUND44 READONLY TRANSCRIPT (2026-12-18T08:14–08:16 +08:00 host; phone UTC 2026-04-28T04:43:27Z)
+Only read-only SSH shell commands. No PCM open, no module load/unload, no build, no hardware/sysfs write.
+
+SSH_RC=0
+2026-04-28T04:43:27Z
+32073.37
+b9e76b46-0a9f-4f82-8698-b1bd463b11e0
+6.17.0-rc1-gc25f056e0c20-dirty
+4740
+running
+RPMSG_DEVICES=8
+SM8450HDK
+PCM=card0:closed
+PCM=card0:closed
+P60Q6=0
+P60_MODULES=p60repop2,p60repop,p60cardunref,p60card110,p60cardclean,p60dpcmreset,p60redoctor,p60unlock,p60cardovl,p60addphandle,p60vaovl4,p60vaovl3,p60varebind,p60vaovl2,p60vaovl,p60pdrprobe,p60pdradd,p60pdrmv,p60adspovl,p60btaddr,p60btalias,p60btovl,p60wcnreg,p60wcnovl,p60adcfix,p60adcovl2,p60adcovl,p60thpovl,p60l2crsovl,
+Q6APM=q6apm_lpass_dais,q6apm_dai,snd_q6apm,snd_soc_core,snd_pcm,snd_q6dsp_common,apr,
+WARN=22
+[26450.001069] p60q6sa: SEND iid=0x6024 port=268435595 gpr_pkt_size=64 outer_payload=24 param_id=0x8001007 param_size=8 frames_per_buffer=0 metadata_flags=0
+[26450.001870] p60q6sa: RESULT iid=0x6024 rc=0 raw_reqop=0x1001006 raw_status=0 start=0
+[26450.002204] p60q6sa: ACCEPTED graph=ffff00007f30c3c0
+[26450.012234] p60q6sa: EXIT graph=ffff00007f30c3c0
+pinctrl: 3440000.pinctrl and pmic/tlmm controllers listed
+pin 6 (gpio6): 33f0000.codec (GPIO UNCLAIMED) function dmic1_clk group gpio6
+pin 7 (gpio7): 33f0000.codec (GPIO UNCLAIMED) function dmic1_data group gpio7
+pin 8 (gpio8): 33f0000.codec (GPIO UNCLAIMED) function dmic2_clk group gpio8
+pin 9 (gpio9): 33f0000.codec (GPIO UNCLAIMED) function dmic2_data group gpio9
+33f0000.codec runtime_status=suspended; 31e0000/3200000/3220000/3240000 codec runtime_status=unsupported
+ASKPASS_REMOVED True
+
+SECOND READ (after first check, same session):
+pinconf-pins pin 6 (gpio6): (empty)
+pinconf-pins pin 7 (gpio7): (empty)
+pinconf-pins pin 8 (gpio8): (empty)
+pinconf-pins pin 9 (gpio9): (empty)
+pinconf-config file: not present
+DT_NAMES=default,
+DT_PINCTRL0=5000114550001146
+DT_RATE=000927c0
+33f0000.codec DT props: #clock-cells #sound-dai-cells clock-names clock-output-names clocks compatible name phandle pinctrl-0 pinctrl-names qcom,dmic-sample-rate reg status vdd-micb-supply
+SSH_RC=0; ASKPASS_REMOVED True
+
+Note: WSL temp script /tmp/p60_probe.py (left by prior session) was removed in the same WSL call; /tmp/.p60ask removed after each SSH call; /tmp/p60_readonly44.py and /tmp/p60_ro44b.py removed after runs.

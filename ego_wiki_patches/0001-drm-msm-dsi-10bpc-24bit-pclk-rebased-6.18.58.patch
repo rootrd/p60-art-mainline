@@ -1,0 +1,44 @@
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
+index 0ba777b..e7a0981 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
+@@ -130,11 +130,11 @@ static void drm_mode_to_intf_timing_params(
+ 		struct drm_dsc_config *dsc =
+ 		       dpu_encoder_get_dsc_config(phys_enc->parent);
+ 		/*
+-		 * TODO: replace drm_dsc_get_bpp_int with logic to handle
+-		 * fractional part if there is fraction
++		 * The DPU->DSI interface carries 24 bits per pclk regardless of
++		 * the panel's bpc, so the compressed line is bpp*width/24 pclks.
++		 * (bpc*3 only equals 24 for 8bpc; 10bpc panels underflow.)
+ 		 */
+-		timing->width = timing->width * drm_dsc_get_bpp_int(dsc) /
+-				(dsc->bits_per_component * 3);
++		timing->width = timing->width * drm_dsc_get_bpp_int(dsc) / 24;
+ 		timing->xres = timing->width;
+ 	}
+ }
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index 4e93f8d..abc87cd 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -616,8 +616,8 @@ dsi_adjust_pclk_for_compression(const struct drm_display_mode *mode,
+ 	if (is_bonded_dsi)
+ 		hdisplay /= 2;
+ 
+-	new_hdisplay = DIV_ROUND_UP(hdisplay * drm_dsc_get_bpp_int(dsc),
+-				    dsc->bits_per_component * 3);
++	/* 24 bits per pclk on the DPU->DSI bus, independent of bpc */
++	new_hdisplay = DIV_ROUND_UP(hdisplay * drm_dsc_get_bpp_int(dsc), 24);
+ 
+ 	if (is_bonded_dsi)
+ 		new_hdisplay *= 2;
+@@ -1064,7 +1064,7 @@ static void dsi_timing_setup(struct msm_dsi_host *msm_host, bool is_bonded_dsi)
+ 		h_total -= hdisplay;
+ 		if (wide_bus_enabled) {
+ 			if (msm_host->mode_flags & MIPI_DSI_MODE_VIDEO)
+-				bits_per_pclk = dsc->bits_per_component * 3;
++				bits_per_pclk = 24;
+ 			else
+ 				bits_per_pclk = 48;
+ 		} else {

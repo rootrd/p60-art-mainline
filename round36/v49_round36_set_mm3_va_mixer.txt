@@ -1,0 +1,28 @@
+DATE=2026-04-28T01:22:58Z UPTIME=20044.25
+CTL_OPEN 0
+CONTROL 'MultiMedia3 Mixer VA_CODEC_DMA_TX_0' type 1 count 2
+BEFORE [1, 0]
+WRITE_RC 0
+AFTER [1, 1]
+SET_DONE
+SET_RC=0
+CTRL 11 INTEGER count 1 'VA_AIF1_CAP Mixer DEC0'
+  CURINT [1]
+CTRL 12 INTEGER count 1 'VA_AIF1_CAP Mixer DEC1'
+--
+CTRL 23 ENUMERATED count 1 'VA DMIC MUX0'
+  ITEM 0 'ZERO'
+  ITEM 1 'ZERO'
+--
+CTRL 27 ENUMERATED count 1 'VA DEC0 MUX'
+  ITEM 0 'VA_DMIC'
+  ITEM 1 'VA_DMIC'
+--
+CTRL 33 INTEGER count 2 'MultiMedia3 Mixer TX_CODEC_DMA_TX_3'
+  CURINT [0, 0]
+CTRL 34 INTEGER count 2 'MultiMedia3 Mixer VA_CODEC_DMA_TX_0'
+  CURINT [1, 0]
+CTRL 35 INTEGER count 2 'MultiMedia4 Mixer TX_CODEC_DMA_TX_3'
+VERIFY_DONE
+SSH_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

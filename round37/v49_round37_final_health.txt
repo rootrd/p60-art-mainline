@@ -1,0 +1,16 @@
+DATE=2026-04-28T02:18:50Z UPTIME=23396.55 BOOT=b9e76b46-0a9f-4f82-8698-b1bd463b11e0 TAINT=4740
+STATE=running RPMEM_CHANNELS=8 DEFERRED=0
+PCM2=closed PCM3=closed
+OWN_DIAG_NONE
+    fsgen                            0       0        0        19200000    0          0     50000      N      33f0000.codec                   fsgen
+ LPASS_CLK_ID_VA_CORE_2X_MCLK        0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id
+ LPASS_CLK_ID_TX_CORE_MCLK           1       1        0        19200000    0          0     50000      Y   33f0000.codec                   mclk
+ LPASS_CLK_ID_VA_CORE_MCLK           0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id
+[11817.685493] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+[12468.695303] Internal error: Oops: 0000000096000006 [#1]  SMP
+[13064.014894] Internal error: Oops: 0000000096000007 [#2]  SMP
+[20079.974041] WARNING: CPU: 6 PID: 18956 at lib/idr.c:269 idr_get_next+0x138/0x144
+-rw------- 1 root root 309408 Apr 28 02:17 /opt/p60snd/p60q6cf.ko
+-rwx------ 1 root root 4300 Apr 28 02:17 /opt/p60snd/tools/v49_round37_q6cf_capture.py
+-rwx------ 1 root root 1190 Apr 28 02:17 /opt/p60snd/tools/v49_round37_q6cf_capture.sh
+SSH_RC=0

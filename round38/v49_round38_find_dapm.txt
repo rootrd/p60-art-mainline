@@ -1,0 +1,56 @@
+/sys/kernel/debug/asoc/SM8450-HDK/MultiMedia4 Capture/state
+/sys/kernel/debug/asoc/SM8450-HDK/MultiMedia3 Capture/state
+/sys/kernel/debug/asoc/SM8450-HDK/MultiMedia2 Playback/state
+/sys/kernel/debug/asoc/SM8450-HDK/MultiMedia1 Playback/state
+/sys/kernel/debug/asoc/SM8450-HDK/3000000.remoteproc:glink-edge:gpr:service@1:dais/dapm/bias_level
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/MultiMedia4 Capture
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/MultiMedia3 Capture
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/MultiMedia2 Playback
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/MultiMedia1 Playback
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/RX_CODEC_DMA_RX_0 Audio Mixer
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/WSA_CODEC_DMA_RX_0 Audio Mixer
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/PRIMARY_MI2S_RX Audio Mixer
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/MultiMedia4 Mixer
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/MultiMedia3 Mixer
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/device120.logger1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/device120.codec_dma_tx1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/device110.logger1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/device110.codec_dma_tx1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/device113.codec_dma_rx1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/device113.mfc1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/device113.logger1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/device16.i2s_rx1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/device16.logger1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/device105.codec_dma_rx1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/device105.mfc1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/device105.logger1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/stream3.rdsh_ep1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/stream3.pcm_encoder1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/stream3.pcm_converter1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/stream3.mfc1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/stream3.logger1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/stream2.rdsh_ep1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/stream2.pcm_encoder1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/stream2.pcm_converter1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/stream2.mfc1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/stream2.logger1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/stream1.logger1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/stream1.mfc1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/stream1.vol_ctrl1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/stream1.pcm_converter1
+/sys/kernel/debug/asoc
+/sys/kernel/debug/asoc/SM8450-HDK
+/sys/kernel/debug/asoc/SM8450-HDK/MultiMedia4 Capture
+/sys/kernel/debug/asoc/SM8450-HDK/MultiMedia3 Capture
+/sys/kernel/debug/asoc/SM8450-HDK/MultiMedia2 Playback
+/sys/kernel/debug/asoc/SM8450-HDK/MultiMedia1 Playback
+/sys/kernel/debug/asoc/SM8450-HDK/3000000.remoteproc:glink-edge:gpr:service@1:dais
+/sys/kernel/debug/asoc/SM8450-HDK/3000000.remoteproc:glink-edge:gpr:service@1:dais/dapm
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1
+/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm
+/sys/kernel/debug/asoc/SM8450-HDK/33f0000.codec
+/sys/kernel/debug/asoc/SM8450-HDK/33f0000.codec/dapm
+/sys/kernel/debug/asoc/SM8450-HDK/3000000.remoteproc:glink-edge:gpr:service@1:bedais
+/sys/kernel/debug/asoc/SM8450-HDK/3000000.remoteproc:glink-edge:gpr:service@1:bedais/dapm
+/sys/kernel/debug/asoc/SM8450-HDK/dapm
+SSH_RC=0

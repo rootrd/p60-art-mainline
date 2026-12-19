@@ -1,0 +1,10 @@
+PUSH_LOCAL_SHA=024741cbc71780903843144619044b56cd9ae56f0e8fa9bc685ad4717af498ff p60q6buf.ko 51072e326b059b1c71816fb7bcd433f0742335bc48107a8076b2b7e160e30b04 v49_round39_buf_capture.py d193b950594900b3358e9c8730e3d2081a0b22ff95bfffdbb0b8ddde1f9e0900 v49_round39_capture.sh
+024741cbc71780903843144619044b56cd9ae56f0e8fa9bc685ad4717af498ff  /opt/p60snd/p60q6buf.ko
+PUSH_KO_RC=0
+51072e326b059b1c71816fb7bcd433f0742335bc48107a8076b2b7e160e30b04  /opt/p60snd/tools/v49_round39_buf_capture.py
+PUSH_PY_RC=0
+d193b950594900b3358e9c8730e3d2081a0b22ff95bfffdbb0b8ddde1f9e0900  /opt/p60snd/tools/v49_round39_capture.sh
+PUSH_SH_RC=0
+
+STDERR
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

@@ -1,0 +1,10 @@
+MODULE_FILES
+2026-12-17 21:44 360008 ./sound/soc/qcom/qdsp6/q6apm-dai.ko
+2026-12-17 21:44 321992 ./sound/soc/qcom/qdsp6/q6apm-lpass-dais.ko
+OBJECT_FILES
+-rw-r--r-- 1 root root 118928 Dec 17 21:43 sound/soc/qcom/qdsp6/q6apm-dai.mod.o
+-rw-r--r-- 1 root root 263144 Dec 17 21:33 sound/soc/qcom/qdsp6/q6apm-dai.o
+-rw-r--r-- 1 root root 119016 Dec 17 21:43 sound/soc/qcom/qdsp6/q6apm-lpass-dais.mod.o
+-rw-r--r-- 1 root root 225056 Dec 17 21:33 sound/soc/qcom/qdsp6/q6apm-lpass-dais.o
+-rw-r--r-- 1 root root 271216 Dec 17 21:33 sound/soc/qcom/qdsp6/q6apm.o
+VMLINUX_SYMBOLS

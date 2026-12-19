@@ -1,0 +1,41 @@
+DATE=2026-04-28T01:23:33Z UPTIME=20079.64 TAINT=4740
+PRE_STATE=running RPMSG=8 RT=suspended
+PCM2_PRE=closed PCM3_PRE=closed
+NO_Q6_DIAG_MODULES_LOADED
+0.150 G_APM 0xffff80007b2f10d8
+0.150 BEFORE_OPEN channels 2
+0.162 OPEN_RC 0 
+0.174 SET_PARAMS_RC 0  channels 2
+0.175 START_RC 0 
+0.194 Q6GR_INSMOD_RC 0 
+1.402 WAIT 0 0 
+1.402 AVAIL 0 0
+2.405 WAIT 1 0 
+2.405 AVAIL 1 0
+3.407 WAIT 2 0 
+3.408 AVAIL 2 0
+4.410 WAIT 3 0 
+4.410 AVAIL 3 0
+5.412 WAIT 4 0 
+5.412 AVAIL 4 0
+5.412 TOTAL_FRAMES 0 CHANNELS 2 PEAKS [0, 0] NONZERO [0, 0]
+5.448 Q6GR_RMMOD_RC 0 
+5.455 GR_DMESG [20079.974117] Modules linked in: p60q6gr(O+) p60repop2(O) p60repop(O) p60cardunref(O) p60card110(O) p60cardclean(O) p60dpcmreset(O) p60redoctor(O) p60unlock(O) p60cardovl(O) snd_soc_sc8280xp snd_soc_qcom_sdw snd_soc_qcom_common soundwire_bus p60addphandle(O) p60vaovl4(O) p60vaovl3(O) p60varebind(O) p60vaovl2(O) pinctrl_sm8450_lpass_lpi pinctrl_lpass_lpi p60vaovl(O) snd_soc_lpass_va_macro snd_soc_lpass_macro_common qcom_pd_mapper p60pdrprobe(O) p60pdradd(O) qrtr_smd p60pdrmv(O) q6prm_clocks q6prm q6apm_lpass_dais q6apm_dai snd_q6apm snd_soc_core snd_pcm_dmaengine snd_compress snd_pcm snd_timer snd soundcore snd_q6dsp_common q6core apr pdr_interface qcom_pdr_msg p60adspovl(O) qcom_q6v5_pas qcom_q6v5 qcom_common qcom_sysmon qcom_glink_smem qcom_pil_info mdt_loader p60btaddr(O) p60btalias(O) p60btovl(O) hci_uart btbcm btqca bluetooth ecdh_generic ecc ath11k_pci ath11k michael_mic qrtr_mhi qrtr mhi qmi_helpers mac80211 cfg80211 libarc4 p60wcnreg(O) rfkill p60wcnovl(O) phy_qcom_qmp_pcie pci_pwrctrl_pwrseq pci_pwrctrl_core
+5.455 GR_DMESG [20079.977033]  init_module+0x80/0xfb8 [p60q6gr]
+5.455 GR_DMESG [20079.977490] p60q6gr: TOTAL 0 apmstate=711839488
+5.455 GR_DMESG [20085.199083] p60q6gr: EXIT
+5.455 DROP_RC 0 
+5.461 CLOSE_RC 0 
+5.461 STEREO_CAPTURE_TEST_DONE
+Q6GR_CAPTURE_RC=0
+POST_STATE=running RPMSG=8 TAINT=4740
+PCM2_POST=closed PCM3_POST=closed
+Q6GR_UNLOADED
+CLOCK
+    fsgen                            0       0        0        19200000    0          0     50000      N      33f0000.codec                   fsgen                    
+ LPASS_CLK_ID_VA_CORE_2X_MCLK        0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_TX_CORE_MCLK           1       1        0        19200000    0          0     50000      Y   33f0000.codec                   mclk                     
+ LPASS_CLK_ID_VA_CORE_MCLK           0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+DONE
+SSH_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

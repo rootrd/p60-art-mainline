@@ -1,0 +1,3 @@
+PUSH_LOCAL_SHA=e63d04a0005dffd2fe918ae28b8a2f4e5da84af48cc940c3f32c806f1ab8b272 v49_round41_dmesg_scan.sh
+e63d04a0005dffd2fe918ae28b8a2f4e5da84af48cc940c3f32c806f1ab8b272  /opt/p60snd/tools/v49_round41_dmesg_scan.sh
+PUSH_SH_RC=0

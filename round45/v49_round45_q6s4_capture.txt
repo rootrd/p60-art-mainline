@@ -1,0 +1,28 @@
+DATE=2026-04-28T02:58:58Z UPTIME=25804.25 BOOT=b9e76b46-0a9f-4f82-8698-b1bd463b11e0 TAINT=4740
+PRE_STATE=running RPMSG=8 RT=suspended
+PCM2_PRE=closed PCM3_PRE=closed
+NO_Q6_DIAG_MODULES_LOADED
+16f9934375b9585b3159d4d2f35121837c484dda4e06515ea42a65874b2baefa  /opt/p60snd/p60q6s4.ko
+0.131 G_APM 0xffff80007b2f10d8
+0.152 OPEN_RC 0 
+0.153 AFTER_OPEN_STATUS state: OPEN | owner_pid   : 20538 | trigger_time: 0.000000000 | tstamp      : 0.000000000 | delay       : 0 | avail       : 0 | avail_max   : 0 | ----- | hw_ptr      : 0 | appl_ptr    : 0
+0.192 Q6S4_INSMOD_RC 1  insmod: ERROR: could not insert module /opt/p60snd/p60q6s4.ko: Invalid parameters
+0.192 SKIP_SET_PARAMS_AFTER_CONFIG_REJECTION_OR_UNLOAD_FAILURE
+0.227 DMESG [25804.515590] p60q6s4: STATE graph=ffff00002e92ecc0 id=2 arid=2 start=0 prtdstate=0 rstate=0 ch=0 bw=0 rate=0
+0.228 DMESG [25804.515715] p60q6s4: TARGET modid=0x7001001 iid=0x6024
+0.228 DMESG [25804.515774] p60q6s4: SEND iid=0x6024 port=268435583 gpr_pkt_size=88 outer_payload=48 param_size=32 inner_payload=18 (old_inner=36) rate=48000 bw=16 ch=2
+0.228 DMESG [25804.516094] q6apm-dai 3000000.remoteproc:glink-edge:gpr:service@1:dais: Error (3) Processing 0x01001006 cmd
+0.228 DMESG [25804.516222] q6apm-dai 3000000.remoteproc:glink-edge:gpr:service@1:dais: DSP returned error[1001006] 3
+0.228 DMESG [25804.516328] p60q6s4: RESULT iid=0x6024 rc=-22 raw_reqop=0x1001006 raw_status=3 start=0
+0.228 DMESG [25804.516417] p60q6s4: SEND_FAILED rc=-22
+0.229 DROP_RC -5 Input/output error
+0.231 CLOSE_RC 0 
+0.231 ROUND45_TEST_DONE started=False
+Q6SH_CAPTURE_RC=0
+LATE_RMMOD_RC=1
+POST_STATE=running RPMSG=8 TAINT=4740
+PCM2_POST=closed PCM3_POST=closed
+Q6SH_UNLOADED
+DONE
+Q6SH_SSH_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

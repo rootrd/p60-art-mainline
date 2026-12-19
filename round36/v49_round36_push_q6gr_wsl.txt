@@ -1,0 +1,12 @@
+d5708a38044a6ecccbfe5bb075fc576173183c03d84a7f023bf0a05a829c6ce4  /opt/p60snd/p60q6gr.ko
+PUSH_Q6GR_RC=0
+41b1444a13e1800709ce1a4bc1b2f9aa869098e3968b21f9febfd24c6843607f  /opt/p60snd/tools/v49_capture_2ch_q6gr.py
+PUSH_Q6GR_PY_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'
+
+--- v2 fixed ---
+9e1d7648024e1253ecca7b03999bef60917ed05bf938c01ee747c38316cbd2b6  /opt/p60snd/p60q6gr.ko
+PUSH_Q6GR_RC=0
+41b1444a13e1800709ce1a4bc1b2f9aa869098e3968b21f9febfd24c6843607f  /opt/p60snd/tools/v49_capture_2ch_q6gr.py
+PUSH_Q6GR_PY_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

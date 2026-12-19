@@ -1,0 +1,42 @@
+DATE=2026-04-28T01:20:49Z UPTIME=19915.76 TAINT=4740
+PRE_STATE=running RPMSG=8 RT=suspended
+PCM2_PRE=closed PCM3_PRE=closed
+NO_Q6_DIAG_MODULES_LOADED
+0.122 G_APM 0xffff80007b2f10d8
+0.122 BEFORE_OPEN channels 2
+0.130 OPEN_RC 0 
+0.141 SET_PARAMS_RC 0  channels 2
+0.142 START_RC 0 
+0.222 Q6SR_INSMOD_RC 0 
+0.222 FLUSH_RETURNED_AT 0.222
+0.229 SR_DMESG [19916.001609] p60q6sr: BEFORE graph=ffff000030fdc6c0 arid=2 start=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=0x2001001 grstat=0
+0.229 SR_DMESG [19916.002474] p60q6sr: FLUSH_RC 0 graph=ffff000030fdc6c0 start=1 txdsp=0 txhw=2 gropc=0x5001005 grstat=0
+0.229 SR_DMESG [19916.058312] p60q6sr: SETTLED start=1 txdsp=0 txhw=2 apmopc=0x1001005 apmstat=0
+0.229 SR_DMESG [19916.059825] p60q6sr: STOP_RC 0 start=0 txdsp=0 txhw=2 apmopc=0x1001003 apmstat=0 gropc=0x5001005 grstat=0
+0.229 SR_DMESG [19916.061453] p60q6sr: START_RC 0 start=1 txdsp=0 txhw=2 apmopc=0x1001002 apmstat=0 gropc=0x5001005 grstat=0
+0.229 SR_DMESG [19916.061764] p60q6sr: AFTER rc=0 start=1 rstate=4 pstate=1 txdsp=0 txhw=2
+0.431 AVAIL_ERR -32 Broken pipe
+0.431 FINAL_OBSERVED_SEC 0.0 TOTAL_FRAMES 0 READS 0 PEAKS [0, 0] NONZERO [0, 0] RMS [0, 0]
+0.466 Q6SR_RMMOD_RC 0 
+0.474 SR_DMESG [19916.001609] p60q6sr: BEFORE graph=ffff000030fdc6c0 arid=2 start=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=0x2001001 grstat=0
+0.474 SR_DMESG [19916.002474] p60q6sr: FLUSH_RC 0 graph=ffff000030fdc6c0 start=1 txdsp=0 txhw=2 gropc=0x5001005 grstat=0
+0.474 SR_DMESG [19916.058312] p60q6sr: SETTLED start=1 txdsp=0 txhw=2 apmopc=0x1001005 apmstat=0
+0.474 SR_DMESG [19916.059825] p60q6sr: STOP_RC 0 start=0 txdsp=0 txhw=2 apmopc=0x1001003 apmstat=0 gropc=0x5001005 grstat=0
+0.474 SR_DMESG [19916.061453] p60q6sr: START_RC 0 start=1 txdsp=0 txhw=2 apmopc=0x1001002 apmstat=0 gropc=0x5001005 grstat=0
+0.474 SR_DMESG [19916.061764] p60q6sr: AFTER rc=0 start=1 rstate=4 pstate=1 txdsp=0 txhw=2
+0.475 SR_DMESG [19916.274667] p60q6sr: EXIT txhw=2
+0.475 DROP_RC 0 
+0.481 CLOSE_RC 0 
+0.481 STEREO_CAPTURE_TEST_DONE
+Q6SR_LONG_CAPTURE_RC=0
+POST_STATE=running RPMSG=8 TAINT=4740
+PCM2_POST=closed PCM3_POST=closed
+Q6SR_UNLOADED
+CLOCK
+    fsgen                            0       0        0        19200000    0          0     50000      N      33f0000.codec                   fsgen                    
+ LPASS_CLK_ID_VA_CORE_2X_MCLK        0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_TX_CORE_MCLK           1       1        0        19200000    0          0     50000      Y   33f0000.codec                   mclk                     
+ LPASS_CLK_ID_VA_CORE_MCLK           0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+DONE
+SSH_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

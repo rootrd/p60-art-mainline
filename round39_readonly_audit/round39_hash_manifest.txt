@@ -1,0 +1,13 @@
+Round 39 final document verification
+Host timestamp: 2026-12-18T07:48:18.9806723+08:00
+
+Round 39 read-only source audit. No SSH/phone action, new PCM capture, module load, build, or hardware write. Goal active/incomplete; never captured nonzero microphone PCM.
+
+AGENTS_updated.md lines=147 bytes=49659 sha256=8F9239AA691F88BE70668EE12D0DA920EC587EB0C7B7B36F4F0DD7F00D7839D8
+AUDIO-HANDOFF_updated.md lines=296 bytes=84566 sha256=27E3102ED95DD1A2047227E81C2BB442332039487DC47097618D004D3BB77B17
+evidence_updated.md lines=791 bytes=366481 sha256=372B20F977EFE8B7EFCB1CE99E58526AAFDFE593B420D8E9C82A75FEAB46C94A
+status_updated.md lines=271 bytes=90167 sha256=C1A2C69E8B51890F630F1FAE40B97E08A048DBD2D5A0738B15A6C561D6B2D2A9
+tech-debt_updated.md lines=205 bytes=62197 sha256=22994614712DC310F384A20CB711EBCEF806BAEDD444B56E013448C1C7183CAA
+round39_readonly_audit/evidence240_round39_va_macro_mainline_and_mute_audit.md lines=19 bytes=5503 sha256=4AFCB3292D15797C4393B1DC239895DA1109BFD8DF02A98D96695DAA4251E11C
+
+Read-only check of the VA DMIC clock/mute source path versus current mainline: observed 0x0b matches DIV16 and capture prepare has an unmute path, but neither proves audio; no new safe phone variable. manifest excludes itself.

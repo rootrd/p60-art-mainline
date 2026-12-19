@@ -1,0 +1,21 @@
+DATE=2026-04-28T02:47:17Z UPTIME=25103.63
+Q6APM_MODULES
+q6apm_lpass_dais 12288 1 - Live 0xffff80007b392000
+q6apm_dai 28672 2 - Live 0xffff80007b332000
+snd_q6apm 45056 4 q6prm,q6apm_lpass_dais,q6apm_dai, Live 0xffff80007b326000
+snd_soc_core 225280 7 snd_soc_sc8280xp,snd_soc_qcom_sdw,snd_soc_qcom_common,snd_soc_lpass_va_macro,q6apm_lpass_dais,q6apm_dai,snd_q6apm, Live 0xffff80007b337000
+snd_pcm 147456 7 q6apm_lpass_dais,q6apm_dai,snd_soc_core,snd_pcm_dmaengine,snd_compress, Live 0xffff80007b2f7000
+snd_q6dsp_common 45056 2 q6prm_clocks,q6apm_lpass_dais, Live 0xffff80007b28f000
+apr 20480 3 q6prm,snd_q6apm,q6core, Live 0xffff80007b29c000
+ALL_QDSP6_MODULES
+q6apm_lpass_dais 12288 1 - Live 0xffff80007b392000
+q6apm_dai 28672 2 - Live 0xffff80007b332000
+snd_q6apm 45056 4 q6prm,q6apm_lpass_dais,q6apm_dai, Live 0xffff80007b326000
+snd_soc_core 225280 7 snd_soc_sc8280xp,snd_soc_qcom_sdw,snd_soc_qcom_common,snd_soc_lpass_va_macro,q6apm_lpass_dais,q6apm_dai,snd_q6apm, Live 0xffff80007b337000
+snd_pcm 147456 7 q6apm_lpass_dais,q6apm_dai,snd_soc_core,snd_pcm_dmaengine,snd_compress, Live 0xffff80007b2f7000
+snd_q6dsp_common 45056 2 q6prm_clocks,q6apm_lpass_dais, Live 0xffff80007b28f000
+apr 20480 3 q6prm,snd_q6apm,q6core, Live 0xffff80007b29c000
+MODULE_FILES
+MODULE_HASHES
+DONE
+ROUND41_MODCHECK_SSH_RC=0

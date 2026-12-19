@@ -1,0 +1,45 @@
+DATE=2026-04-28T03:09:43Z UPTIME=26449.72 BOOT=b9e76b46-0a9f-4f82-8698-b1bd463b11e0 TAINT=4740
+PRE_STATE=running RPMSG=8 RT=suspended
+PCM2_PRE=closed PCM3_PRE=closed
+NO_Q6_DIAG_MODULES_LOADED
+88ccff2c8cec2c9a339542b7b5ae874f4f9a8c4a0622727ca2fc0bf46ebdf0da  /opt/p60snd/p60q6sa.ko
+0.131 G_APM 0xffff80007b2f10d8
+0.154 OPEN_RC 0 
+0.154 AFTER_OPEN_STATUS state: OPEN | owner_pid   : 20974 | trigger_time: 0.000000000 | tstamp      : 0.000000000 | delay       : 0 | avail       : 0 | avail_max   : 0 | ----- | hw_ptr      : 0 | appl_ptr    : 0
+0.168 Q6SA_INSMOD_RC 0  
+0.197 Q6SA_RMMOD_PRE_RC 0 
+0.211 SET_PARAMS_RC 0 
+0.211 AFTER_PREPARE_STATUS state: PREPARED | owner_pid   : 20974 | trigger_time: 0.000000000 | tstamp      : 0.000000000 | delay       : 0 | avail       : 0 | avail_max   : 0 | ----- | hw_ptr      : 0 | appl_ptr    : 0
+0.212 START_RC 0 
+0.212 AFTER_START_STATUS state: RUNNING | owner_pid   : 20974 | trigger_time: 26450.036293503 | tstamp      : 0.000000000 | delay       : 0 | avail       : 0 | avail_max   : 0 | ----- | hw_ptr      : 0 | appl_ptr    : 0
+1.424 WAIT_AVAIL 0 wait 0  avail 0 
+2.425 WAIT_AVAIL 1 wait 0  avail 0 
+3.427 WAIT_AVAIL 2 wait 0  avail 0 
+4.429 WAIT_AVAIL 3 wait 0  avail 0 
+5.432 WAIT_AVAIL 4 wait 0  avail 0 
+6.434 WAIT_AVAIL 5 wait 0  avail 0 
+7.436 WAIT_AVAIL 6 wait 0  avail 0 
+8.439 WAIT_AVAIL 7 wait 0  avail 0 
+9.440 WAIT_AVAIL 8 wait 0  avail 0 
+10.442 WAIT_AVAIL 9 wait 0  avail 0 
+11.445 WAIT_AVAIL 10 wait 0  avail 0 
+12.447 WAIT_AVAIL 11 wait 0  avail 0 
+12.447 TOTAL_FRAMES 0 CHANNELS 2 PEAKS [0, 0] NONZERO [0, 0]
+12.448 END_STATUS state: RUNNING | owner_pid   : 20974 | trigger_time: 26450.036293503 | tstamp      : 0.000000000 | delay       : 0 | avail       : 0 | avail_max   : 0 | ----- | hw_ptr      : 0 | appl_ptr    : 0
+12.475 DMESG [26449.997923] p60q6sa: STATE graph=ffff00007f30c3c0 id=2 arid=2 start=0 prtdstate=0 rstate=0 ch=0 bw=0 rate=0
+12.475 DMESG [26449.998247] p60q6sa: TARGET modid=0x7001001 iid=0x6024
+12.475 DMESG [26450.001069] p60q6sa: SEND iid=0x6024 port=268435595 gpr_pkt_size=64 outer_payload=24 param_id=0x8001007 param_size=8 frames_per_buffer=0 metadata_flags=0
+12.475 DMESG [26450.001870] p60q6sa: RESULT iid=0x6024 rc=0 raw_reqop=0x1001006 raw_status=0 start=0
+12.475 DMESG [26450.002204] p60q6sa: ACCEPTED graph=ffff00007f30c3c0
+12.475 DMESG [26450.012234] p60q6sa: EXIT graph=ffff00007f30c3c0
+12.475 DROP_RC 0 
+12.480 CLOSE_RC 0 
+12.480 ROUND51_TEST_DONE started=True
+Q6SH_CAPTURE_RC=0
+LATE_RMMOD_RC=1
+POST_STATE=running RPMSG=8 TAINT=4740
+PCM2_POST=closed PCM3_POST=closed
+Q6SH_UNLOADED
+DONE
+Q6SH_SSH_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

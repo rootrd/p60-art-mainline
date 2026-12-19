@@ -1,0 +1,48 @@
+DATE=2026-04-28T01:17:00Z UPTIME=19686.34 TAINT=4740
+PRE_STATE=running RPMSG=8 RT=suspended
+PCM2_PRE=closed PCM3_PRE=closed
+NO_Q6_DIAG_MODULES_LOADED
+0.127 G_APM 0xffff80007b2f10d8
+0.127 BEFORE_OPEN channels 2
+0.136 OPEN_RC 0 
+0.151 SET_PARAMS_RC 0  channels 2
+0.151 START_RC 0 
+0.173 Q6TP_INSMOD_RC 0 
+1.381 WAIT 0 0 
+1.381 AVAIL 0 0
+2.383 WAIT 1 0 
+2.383 AVAIL 1 0
+3.385 WAIT 2 0 
+3.385 AVAIL 2 0
+4.387 WAIT 3 0 
+4.387 AVAIL 3 0
+5.390 WAIT 4 0 
+5.390 AVAIL 4 0
+5.390 TOTAL_FRAMES 0 CHANNELS 2 PEAKS [0, 0] NONZERO [0, 0]
+5.428 Q6TP_RMMOD_RC 0 
+5.435 TP_DMESG [19686.619291] p60q6tp: ARMED gapm=ffff80007b2f10d8 card=ffff00002d3a5880
+5.435 TP_DMESG [19686.619366] p60q6tp: MATCH rtd=ffff000028701880 pcmdev=2 ss=ffff00002a7f7800 rt=ffff0000274f2000
+5.435 TP_DMESG [19686.619884] p60q6tp: CHANGE sample=1 ns=19686609602802 g=ffff000030fdc0c0 arid=2 start=1 refs=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=2001001 grstat=0 apmstate=1 apmopc=1001002 apmstat=0
+5.435 TP_DMESG [19686.620671] p60q6tp: TP sample=1 port=ffff00002cf98730 poid=1 pr=ffff00007da66380 ept=ffff00004df95200 ch=ffff00004df95200 glink=ffff000033cd5680 lcid=2 rcid=3 flags=0 features=1 svc=4 rxq=0 rxwp=0 prrx=0 prwp=0 ritot=116 riused=0 litot=20 pending=0 done=0 name=adsp_apps
+5.435 TP_DMESG [19686.621526] p60q6tp: FIFO sample=1 rx_len=16384 rx_head=12864 rx_tail=12864 rx_avail=0 tx_len=16384 tx_head=15112 tx_tail=15112 tx_free=16384
+5.435 TP_DMESG [19687.856163] p60q6tp: HEARTBEAT sample=1000 txhw=0 txdsp=0 riused=0/116 rxq=0 rxwp=0 rxavail=0 txfree=16384 gropc=2001001 apmopc=1001002
+5.435 TP_DMESG [19689.095232] p60q6tp: HEARTBEAT sample=2000 txhw=0 txdsp=0 riused=0/116 rxq=0 rxwp=0 rxavail=0 txfree=16384 gropc=2001001 apmopc=1001002
+5.435 TP_DMESG [19690.331235] p60q6tp: HEARTBEAT sample=3000 txhw=0 txdsp=0 riused=0/116 rxq=0 rxwp=0 rxavail=0 txfree=16384 gropc=2001001 apmopc=1001002
+5.435 TP_DMESG [19691.565771] p60q6tp: HEARTBEAT sample=4000 txhw=0 txdsp=0 riused=0/116 rxq=0 rxwp=0 rxavail=0 txfree=16384 gropc=2001001 apmopc=1001002
+5.435 TP_DMESG [19691.840448] p60q6tp: THREAD_DONE samples=4218 changes=1 saw_rtd=1 saw_graph=1 saw_transport=1 max_start=1 max_txdsp=0 max_txhw=0
+5.435 TP_DMESG [19691.841834] p60q6tp: EXIT samples=4218 saw_transport=1 max_start=1 max_txdsp=0 max_txhw=0
+5.435 DROP_RC 0 
+5.440 CLOSE_RC 0 
+5.440 STEREO_CAPTURE_TEST_DONE
+Q6TP_CAPTURE_RC=0
+POST_STATE=running RPMSG=8 TAINT=4740
+PCM2_POST=closed PCM3_POST=closed
+Q6TP_UNLOADED
+CLOCK
+    fsgen                            0       0        0        19200000    0          0     50000      N      33f0000.codec                   fsgen                    
+ LPASS_CLK_ID_VA_CORE_2X_MCLK        0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_TX_CORE_MCLK           1       1        0        19200000    0          0     50000      Y   33f0000.codec                   mclk                     
+ LPASS_CLK_ID_VA_CORE_MCLK           0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+DONE
+SSH_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

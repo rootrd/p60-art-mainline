@@ -1,0 +1,28 @@
+DATE 2026-04-28T01:57:21Z UPTIME 22107.78
+STATE_PRE running TAINT_PRE 4740
+PCM_PRE /proc/asound/card0/pcm2c/sub0/status closed
+PCM_PRE /proc/asound/card0/pcm3c/sub0/status closed
+OWN_DIAG_PRE []
+GAPM 0xffff80007b2f10d8 MODULE_ARGS ['npaths=1', 'src_iid=0x6080', 'dst_iid=0x6024']
+Q6GC_INSMOD_RC 0 
+GC_DMESG [22107.946317] p60q6gc: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480
+GC_DMESG [22107.946390] p60q6gc: GDEV ffff00002cf98400
+GC_DMESG [22107.946433] p60q6gc: REQ port=10000069 token=6037a1 opcode=01001007 pkt_size=80 cmd_psize=40 param_iid=1 pid=08001119 param_psize=24 npaths=1 src=00006080 dst=00006024 timeout_ms=10000
+GC_DMESG [22107.946605] p60q6gc: SEND rc=80
+GC_DMESG [22107.947422] p60q6gc: WAIT left=2500 terminal=1 n=1
+GC_DMESG [22108.002312] p60q6gc: MSG_COUNT total=1 captured=1 terminal=1
+GC_DMESG [22108.002450] p60q6gc: MSG i=0 ver=0 hsz=6 psz=32 ddom=3 sdom=2 sport=1 dport=10000069 tok=6037a1 op=02001005 plen=8
+GC_DMESG [22108.002556] p60q6gc: W i=0 j=0 v=01001007
+GC_DMESG [22108.002597] p60q6gc: W i=0 j=1 v=00000002
+GC_DMESG [22108.002637] p60q6gc: BASIC_RESULT reqop=01001007 status=00000002
+GC_DMESG [22108.002698] p60q6gc: SUCCESS_DONE_FREE_ON_EXIT
+GC_DMESG_LINES 11
+GC_LOADED_AFTER_INIT True TIMEOUT_KEEP False
+Q6GC_RMMOD_RC 0 
+GC_DMESG_AFTER_RMMOD [22108.516789] p60q6gc: EXIT_FREE terminal=1 n=1
+OWN_DIAG_POST []
+STATE_POST running TAINT_POST 4740
+PCM_POST /proc/asound/card0/pcm2c/sub0/status closed
+PCM_POST /proc/asound/card0/pcm3c/sub0/status closed
+Q6GC_RUN_DONE
+Q6GC_SSH_RC=0

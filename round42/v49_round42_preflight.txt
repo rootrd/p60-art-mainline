@@ -1,0 +1,9 @@
+DATE=2026-04-28T02:54:36Z UPTIME=25542.25 BOOT=b9e76b46-0a9f-4f82-8698-b1bd463b11e0 TAINT=4740
+STATE=running RPMSG=8
+PCM2=closed PCM3=closed
+OWN_DIAG_NONE
+MODULES=q6apm_dai 28672 -;snd_q6apm 45056 q6prm,q6apm_lpass_dais,q6apm_dai,;
+ 02:54:36 up  7:05,  2 users,  load average: 0.00, 0.01, 0.00
+closed
+PREFLIGHT_SSH_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

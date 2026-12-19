@@ -1,0 +1,21 @@
+ROUND37 q6cf — captured stdout, transcription from the executed remote run (not a fresh run)
+Timestamp 2026-04-28 02:17:54 UTC; uptime 23340.76 s; boot b9e76b46-0a9f-4f82-8698-b1bd463b11e0; kernel #18; taint 4740.
+p60q6cf.ko sha256 59282abe306280f435f7956b602636d9be0a2826d021e14e1fc4a73be986ea63 (warning-free WSL build).
+
+p60q6cf: STATE graph=ffff00007f30c9c0 id=2 arid=2 start=0 prtdstate=3 rstate=2 ch=2 bw=16
+p60q6cf: TARGETS 0x7001003 iid=0x6022 ; 0x7001004 iid=0x6023
+p60q6cf: SEND modid=0x7001003 iid=0x6022 gpr_pkt_size=88 outer_payload=48 param_size=30 inner_payload=18
+p60q6cf: RESULT iid=0x6022 rc=0 raw_reqop=0x1001006 raw_status=0
+p60q6cf: SEND modid=0x7001004 iid=0x6023 gpr_pkt_size=88 outer_payload=48 param_size=30 inner_payload=18
+p60q6cf: RESULT iid=0x6023 rc=0 raw_reqop=0x1001006 raw_status=0
+p60q6cf: BOTH_ACCEPTED graph=ffff00007f30c9c0 start=0
+snd_pcm_start rc=0
+8 snd_pcm_wait rc=0
+8 snd_pcm_avail_update rc=0
+TOTAL_FRAMES 0 CHANNELS 2 PEAKS [0,0] NONZERO [0,0]
+rmmod p60q6cf rc0; snd_pcm_drop rc0; snd_pcm_close rc0
+POST: remoteproc0 running; rpmsg8; card0 present; PCM2/3 closed; own diagnostics none; clocks fsgen0 TX_CORE_MCLK1 VA_CORE_MCLK0 VA_CORE_2X_MCLK0; taint4740; no new warning/Oops observed.
+
+NOTE: raw_reqop 0x1001006 is the returned result opcode (APM_CMD_RSP_SET_CFG); the request was APM_CMD_SET_CFG.
+NOTE: snd_pcm_set_params(2,3,2,48000,0,500000) prepared the fresh graph before the two SET_CFG commands.
+NOTE: p60q6tp.ko was absent on the phone, so the optional monitor insmod failed rc1 and did not run; q6cf itself succeeded and was unloaded.

@@ -1,0 +1,7 @@
+/dts-v1/;
+/plugin/;
+
+&{/soc@0/remoteproc@2400000} {
+	status = "okay";
+	firmware-name = "qcom/sm8450/slpi.mdt";
+};

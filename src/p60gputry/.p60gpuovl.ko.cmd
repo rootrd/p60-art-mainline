@@ -1,0 +1,1 @@
+savedcmd_p60gpuovl.ko := ld.lld -r -EL  -maarch64elf -z norelro -z noexecstack --build-id=sha1  -T /root/linux-sm8450-liuqin/scripts/module.lds -o p60gpuovl.ko p60gpuovl.o p60gpuovl.mod.o .module-common.o

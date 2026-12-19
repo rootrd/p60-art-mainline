@@ -1,0 +1,42 @@
+DATE=2026-04-28T01:25:24Z UPTIME=20190.22 TAINT=4740
+PRE_STATE=running RPMSG=8 RT=suspended
+PCM2_PRE=closed PCM3_PRE=closed
+NO_Q6_DIAG_MODULES_LOADED
+0.109 G_APM 0xffff80007b2f10d8
+0.109 BEFORE_OPEN channels 2
+0.118 OPEN_RC 0 
+0.130 SET_PARAMS_RC 0  channels 2
+0.131 START_RC 0 
+0.144 Q6GR_INSMOD_RC 0 
+1.354 WAIT 0 0 
+1.354 AVAIL 0 0
+2.356 WAIT 1 0 
+2.356 AVAIL 1 0
+3.358 WAIT 2 0 
+3.358 AVAIL 2 0
+4.361 WAIT 3 0 
+4.361 AVAIL 3 0
+5.364 WAIT 4 0 
+5.364 AVAIL 4 0
+5.364 TOTAL_FRAMES 0 CHANNELS 2 PEAKS [0, 0] NONZERO [0, 0]
+5.385 Q6GR_RMMOD_RC 0 
+5.409 GR_DMESG [20190.462123] p60q6gr: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480 offset lock=88 state=120 graph_idr=144 inline_size=264
+5.409 GR_DMESG [20190.462229] p60q6gr: GRAPH id=2 state=0 start_count=1 info=ffff000028c43f80 graph=ffff0000431f9400
+5.409 GR_DMESG [20190.462321] p60q6gr: GRAPH id=110 state=0 start_count=1 info=ffff000027ad88c0 graph=ffff0000431fac00
+5.409 GR_DMESG [20190.462426] p60q6gr: TOTAL 2 apmstate=1
+5.409 GR_DMESG [20195.686149] p60q6gr: EXIT
+5.410 DROP_RC 0 
+5.413 CLOSE_RC 0 
+5.413 STEREO_CAPTURE_TEST_DONE
+Q6GR_CAPTURE_RC=0
+POST_STATE=running RPMSG=8 TAINT=4740
+PCM2_POST=closed PCM3_POST=closed
+Q6GR_UNLOADED
+CLOCK
+    fsgen                            0       0        0        19200000    0          0     50000      N      33f0000.codec                   fsgen                    
+ LPASS_CLK_ID_VA_CORE_2X_MCLK        0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_TX_CORE_MCLK           1       1        0        19200000    0          0     50000      Y   33f0000.codec                   mclk                     
+ LPASS_CLK_ID_VA_CORE_MCLK           0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+DONE
+SSH_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

@@ -1,0 +1,29 @@
+DATE=2026-04-28T03:06:32Z UPTIME=26258.14 BOOT=b9e76b46-0a9f-4f82-8698-b1bd463b11e0 TAINT=4740
+PRE_STATE=running RPMSG=8 RT=suspended
+PCM2_PRE=closed PCM3_PRE=closed
+NO_Q6_DIAG_MODULES_LOADED
+9522f42499d98cd379d98d65b8a04a21c9db0a721ca392af258fa9970d6fa62e  /opt/p60snd/p60q6s8.ko
+0.128 G_APM 0xffff80007b2f10d8
+0.148 OPEN_RC 0 
+0.160 SET_PARAMS_RC 0 
+0.160 AFTER_PREPARE_STATUS state: PREPARED | owner_pid   : 20830 | trigger_time: 0.000000000 | tstamp      : 0.000000000 | delay       : 0 | avail       : 0 | avail_max   : 0 | ----- | hw_ptr      : 0 | appl_ptr    : 0
+0.230 Q6S8_INSMOD_RC 1  insmod: ERROR: could not insert module /opt/p60snd/p60q6s8.ko: Invalid parameters
+0.230 SKIP_START_AFTER_CONFIG_REJECTION
+0.241 DMESG [26258.410558] p60q6s8: STATE graph=ffff00007f30c300 id=2 arid=2 start=0 prtdstate=3 rstate=2 ch=2 bw=16 rate=48000
+0.241 DMESG [26258.410773] p60q6s8: TARGET modid=0x7001001 iid=0x6024
+0.241 DMESG [26258.410868] p60q6s8: SEND iid=0x6024 port=268435591 gpr_pkt_size=64 outer_payload=24 param_id=0x8001007 param_size=8 frames_per_buffer=12000 metadata_flags=0
+0.241 DMESG [26258.411270] p60q6s8: RESULT iid=0x6024 rc=0 raw_reqop=0x1001006 raw_status=0 start=0
+0.241 DMESG [26258.411409] p60q6s8: RD_CFG_ACCEPTED graph=ffff00007f30c300; now sending module enable
+0.241 DMESG [26258.412166] p60q6s8: ENABLE_RESULT iid=0x6024 rc=-22 raw_reqop=0x1001006 raw_status=3 start=0
+0.241 DMESG [26258.412319] p60q6s8: ENABLE_FAILED rc=-22
+0.241 DROP_RC 0 
+0.246 CLOSE_RC 0 
+0.246 ROUND49_TEST_DONE started=False
+Q6SH_CAPTURE_RC=0
+LATE_RMMOD_RC=1
+POST_STATE=running RPMSG=8 TAINT=4740
+PCM2_POST=closed PCM3_POST=closed
+Q6SH_UNLOADED
+DONE
+Q6SH_SSH_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

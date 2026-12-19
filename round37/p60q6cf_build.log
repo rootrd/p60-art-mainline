@@ -1,0 +1,7 @@
+make[1]: Entering directory '/tmp/p60q6cf'
+  CC [M]  p60q6cf.o
+  MODPOST Module.symvers
+  CC [M]  p60q6cf.mod.o
+  CC [M]  .module-common.o
+  LD [M]  p60q6cf.ko
+make[1]: Leaving directory '/tmp/p60q6cf'

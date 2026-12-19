@@ -1,0 +1,41 @@
+STATE_FILES
+===/sys/kernel/debug/asoc/SM8450-HDK/MultiMedia3 Capture/state
+[MultiMedia3 Capture - Capture]
+State: close
+Backends:
+ No active DSP links
+===/sys/kernel/debug/asoc/SM8450-HDK/MultiMedia4 Capture/state
+[MultiMedia4 Capture - Capture]
+State: close
+Backends:
+ No active DSP links
+DAPM_SAMPLE_FILES
+===/sys/kernel/debug/asoc/SM8450-HDK/3000000.remoteproc:glink-edge:gpr:service@1:dais/dapm/bias_level
+Off
+===/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/MultiMedia4 Capture
+MultiMedia4 Capture: Off  in 1 out 0
+ stream MultiMedia4 Capture inactive
+ widget-type dai_out
+ in  "static" "stream3.rdsh_ep1" "gprsvc:service:2:1"
+===/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/MultiMedia3 Capture
+MultiMedia3 Capture: Off  in 1 out 0
+ stream MultiMedia3 Capture inactive
+ widget-type dai_out
+ in  "static" "stream2.rdsh_ep1" "gprsvc:service:2:1"
+===/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/MultiMedia2 Playback
+MultiMedia2 Playback: Off  in 0 out 0
+ stream MultiMedia2 Playback inactive
+ widget-type dai_in
+ out  "static" "stream1.wrsh_ep1" "gprsvc:service:2:1"
+===/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/MultiMedia1 Playback
+MultiMedia1 Playback: Off  in 0 out 0
+ stream MultiMedia1 Playback inactive
+ widget-type dai_in
+ out  "static" "stream0.wrsh_ep1" "gprsvc:service:2:1"
+===/sys/kernel/debug/asoc/SM8450-HDK/gprsvc:service:2:1/dapm/RX_CODEC_DMA_RX_0 Audio Mixer
+RX_CODEC_DMA_RX_0 Audio Mixer: Off  in 0 out 0
+ stream  inactive
+ widget-type mixer
+ out  "static" "device113.logger1" "gprsvc:service:2:1"
+GREP_ON
+SSH_RC=0

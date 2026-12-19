@@ -1,0 +1,64 @@
+DATE=2026-04-28T01:59:36Z
+UPTIME=22242.39
+STATE=running
+TAINT=4740
+RPMSG=8
+DEFERRED=
+PCM2=closed
+
+PCM3=closed
+
+OWN_DIAG_NONE
+CLOCKS
+    fsgen                            0       0        0        19200000    0          0     50000      N      33f0000.codec                   fsgen                    
+ LPASS_CLK_ID_VA_CORE_2X_MCLK        0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+ LPASS_CLK_ID_TX_CORE_MCLK           1       1        0        19200000    0          0     50000      Y   33f0000.codec                   mclk                     
+ LPASS_CLK_ID_VA_CORE_MCLK           0       0        0        19200000    0          0     50000      Y   deviceless                      no_connection_id         
+DMESG_TAIL
+[21940.119577] p60q6mi: CONN srcmid=07001015 src_iid=00006071 op=1 dst_iid=00006072 ip=2
+[21940.119656] p60q6mi: MOD sg=00004007 cont=00004007 i=2 ptr=ffff00002ef20900 mid=07001023 iid=00006072 in=0 out=0 nconn=0
+[21940.119764] p60q6mi: INFOLIST id=120 ptr=ffff000027ad8f80
+[21940.119818] p60q6mi: INFO info=ffff000027ad8f80 id=120 nsub=1 dpcm=00000000:0->00000000:0
+[21940.119900] p60q6mi: SG g=120 i=0 ptr=ffff000027ad81c0 id=00004009 dir=1 perf=00000002 scen=00000002 ncont=1 info=ffff000027ad8f80
+[21940.120018] p60q6mi: CONT sg=00004009 i=0 ptr=ffff00002aea68a0 id=00004009 cap=00000003 pos=4 stack=8192 proc=2 nmod=2
+[21940.120127] p60q6mi: MOD sg=00004009 cont=00004009 i=0 ptr=ffff00002ef20800 mid=07001024 iid=00006090 in=0 out=0 nconn=1
+[21940.120236] p60q6mi: CONN srcmid=07001024 src_iid=00006090 op=1 dst_iid=00006091 ip=2
+[21940.120315] p60q6mi: MOD sg=00004009 cont=00004009 i=1 ptr=ffff00002ef21600 mid=0700101a iid=00006091 in=0 out=0 nconn=0
+[21940.120424] p60q6mi: INFO_TOTAL 9
+[21940.334666] p60q6mi: EXIT
+[22096.382126] p60q6gc: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480
+[22096.382221] p60q6gc: GDEV ffff00002cf98400
+[22096.382264] p60q6gc: REQ port=10000068 token=6037a1 opcode=01001007 pkt_size=60 cmd_psize=20 param_iid=1 pid=08001119 param_psize=4 npaths=0 src=00006080 dst=00006024 timeout_ms=10000
+[22096.382453] p60q6gc: SEND rc=60
+[22096.383275] p60q6gc: WAIT left=2500 terminal=1 n=1
+[22096.438682] p60q6gc: MSG_COUNT total=1 captured=1 terminal=1
+[22096.438775] p60q6gc: MSG i=0 ver=0 hsz=6 psz=32 ddom=3 sdom=2 sport=1 dport=10000068 tok=6037a1 op=02001005 plen=8
+[22096.438874] p60q6gc: W i=0 j=0 v=01001007
+[22096.438913] p60q6gc: W i=0 j=1 v=00000000
+[22096.438951] p60q6gc: BASIC_RESULT reqop=01001007 status=00000000
+[22096.439009] p60q6gc: SUCCESS_DONE_FREE_ON_EXIT
+[22096.953703] p60q6gc: EXIT_FREE terminal=1 n=1
+[22107.946317] p60q6gc: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480
+[22107.946390] p60q6gc: GDEV ffff00002cf98400
+[22107.946433] p60q6gc: REQ port=10000069 token=6037a1 opcode=01001007 pkt_size=80 cmd_psize=40 param_iid=1 pid=08001119 param_psize=24 npaths=1 src=00006080 dst=00006024 timeout_ms=10000
+[22107.946605] p60q6gc: SEND rc=80
+[22107.947422] p60q6gc: WAIT left=2500 terminal=1 n=1
+[22108.002312] p60q6gc: MSG_COUNT total=1 captured=1 terminal=1
+[22108.002450] p60q6gc: MSG i=0 ver=0 hsz=6 psz=32 ddom=3 sdom=2 sport=1 dport=10000069 tok=6037a1 op=02001005 plen=8
+[22108.002556] p60q6gc: W i=0 j=0 v=01001007
+[22108.002597] p60q6gc: W i=0 j=1 v=00000002
+[22108.002637] p60q6gc: BASIC_RESULT reqop=01001007 status=00000002
+[22108.002698] p60q6gc: SUCCESS_DONE_FREE_ON_EXIT
+[22108.516789] p60q6gc: EXIT_FREE terminal=1 n=1
+WARN_TAIL
+[11624.403571] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/qcom,dmic-sample-rate
+[11624.404100] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/vdd-micb-supply
+[11786.959783] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+[11817.685493] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+[12468.695303] Internal error: Oops: 0000000096000006 [#1]  SMP
+[12468.703651] Call trace:
+[13064.014894] Internal error: Oops: 0000000096000007 [#2]  SMP
+[13064.028911] Call trace:
+[20079.974041] WARNING: CPU: 6 PID: 18956 at lib/idr.c:269 idr_get_next+0x138/0x144
+[20079.976203] Call trace:
+FINAL_HEALTH_SSH_RC=0

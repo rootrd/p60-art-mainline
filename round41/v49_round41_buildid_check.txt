@@ -1,0 +1,13 @@
+DATE=2026-04-28T02:47:32Z UPTIME=25118.37
+MODULE_q6apm_dai
+total 0
+NOTE=/sys/module/q6apm_dai/notes/*
+od: '/sys/module/q6apm_dai/notes/*': No such file or directory
+
+MODULE_snd_q6apm
+total 0
+NOTE=/sys/module/snd_q6apm/notes/*
+od: '/sys/module/snd_q6apm/notes/*': No such file or directory
+
+DONE
+ROUND41_BUILDID_SSH_RC=0

@@ -1,0 +1,1 @@
+savedcmd_p60aliasscan.ko := ld.lld -r -EL  -maarch64elf -z norelro -z noexecstack --build-id=sha1  -T /root/linux-sm8450-liuqin/scripts/module.lds -o p60aliasscan.ko p60aliasscan.o p60aliasscan.mod.o .module-common.o

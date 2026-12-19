@@ -1,0 +1,9 @@
+make[1]: Entering directory '/tmp/p60q6sr'
+  CC [M]  p60q6sr.o
+  MODPOST Module.symvers
+  CC [M]  p60q6sr.mod.o
+  CC [M]  .module-common.o
+  LD [M]  p60q6sr.ko
+make[1]: Leaving directory '/tmp/p60q6sr'
+17b78cdfa9284c1aa146f1204fbe8af0d8b9a065344e9e25440e29c85f8992fd  /mnt/c/Users/Administrator/Documents/deepseek-harness/default-workspace/p60-doc-staging/round36/p60q6sr.ko
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

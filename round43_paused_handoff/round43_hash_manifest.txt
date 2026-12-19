@@ -1,0 +1,15 @@
+Round 43 paused new-session handoff — current document hashes
+Host timestamp: 2026-12-18 08:09:41 +08:00
+
+Administrative documentation only. Goal remains paused revision 6; no phone action.
+Changed/added: added a pointer near the top of AGENTS_updated.md; added the self-contained handoff and this manifest.
+Supersedes the AGENTS_updated.md hash row in the historical round41 manifest only; all old manifests/directories remain untouched.
+Manifest excludes itself.
+
+AGENTS_updated.md lines=151 bytes=51704 sha256=5A8AC1431FF82E59CD2821C1D721A38470B9138DB0CB8D3DEFAF8981ABCA87ED
+AUDIO-HANDOFF_updated.md lines=298 bytes=86897 sha256=A9ADA45D70D43A150EFA5DD7F24AAD576D06E4619405AD7F9D78516000DFCAB7
+status_updated.md lines=273 bytes=92140 sha256=74F55D4950CF9E1AAC643A4ACA7039F1D05C43F037B42144BD4156AA8FBD47A3
+tech-debt_updated.md lines=207 bytes=63895 sha256=65C34D6A9DCAF65E6418E76E808240FDD5B3F979C5CF686C08D4F78CE7A68F9C
+evidence_updated.md lines=802 bytes=372793 sha256=A7B55AB48506D5361A14928037D53BB61ACA894F3418DF317911C02B45BFE6DD
+HANDOFF_FOR_NEW_SESSION_round43_paused.md lines=65 bytes=14179 sha256=D24970692C0B33207347852849F57585BAFBC403E74E09E074703B664379F81D
+round41_readonly_source_audit\evidence242_round41_readonly_mainline73_qdsp6_delta_audit.md lines=20 bytes=5157 sha256=327C05664D508A120D28D02E058889E702C98E0DE9067A52E68543609A9A591F

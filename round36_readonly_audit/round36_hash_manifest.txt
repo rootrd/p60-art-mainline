@@ -1,0 +1,13 @@
+Round 36 final document verification
+Host timestamp: 2026-12-18T07:34:14.9141845+08:00
+
+Round 36 read-only source audit. No SSH/phone action, new PCM capture, module load, build, or hardware write. Goal active/incomplete; never captured nonzero microphone PCM.
+
+AGENTS_updated.md lines=145 bytes=47352 sha256=32CB1FC725A44530906BFAADA94FE4D7B623CC596E3989E63A7E9B9A062C0661
+AUDIO-HANDOFF_updated.md lines=294 bytes=81076 sha256=2668EFC592970A726724C494ACD299313984DE4B9FB4F65C46629722E4AB07D7
+evidence_updated.md lines=780 bytes=359337 sha256=47DACD6F45C6E3BC0E1EB96401E117EB6CB3EBA84DA09AD77683597B132768E4
+status_updated.md lines=269 bytes=88039 sha256=0202372F4972E89CC9355E76CED070211BF489AC6335063B4755055317C677B1
+tech-debt_updated.md lines=203 bytes=59979 sha256=74A8A5B4CF6DE7FD3FA08134E73E540EA06D77654D26A5FEA25FE4CA2003C8F1
+round36_readonly_audit/evidence238_round36_topology_logging_source_audit.md lines=53 bytes=8950 sha256=7D27CB8604809FA0762EE2D80C98997A645EB3DDB77D8702A0D51C69AB398AFA
+
+Read-only source applicability check of public HDK topology and DATA_LOGGING mode0. The public engine wrapper forwards PCM independently of mode; no new phone step.

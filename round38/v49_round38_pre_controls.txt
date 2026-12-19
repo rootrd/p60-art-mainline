@@ -1,0 +1,35 @@
+DATE=2026-04-28T02:22:30Z UPTIME=23616.22 BOOT=b9e76b46-0a9f-4f82-8698-b1bd463b11e0 TAINT=4740
+STATE=running
+PCM2=closed
+PCM3=closed
+-rwx------ 1 root root 4101 Apr 27 23:15 /opt/p60snd/tools/v49_alsa_probe.py
+-rwx------ 1 root root 4800 Apr 27 23:15 /opt/p60snd/tools/v49_alsa_set.py
+CTRL 11 INTEGER count 1 'VA_AIF1_CAP Mixer DEC0'
+  CURINT [1]
+CTRL 12 INTEGER count 1 'VA_AIF1_CAP Mixer DEC1'
+  CURINT [0]
+CTRL 13 INTEGER count 1 'VA_AIF1_CAP Mixer DEC2'
+--
+CTRL 23 ENUMERATED count 1 'VA DMIC MUX0'
+  ITEM 0 'ZERO'
+  ITEM 1 'ZERO'
+  ITEM 2 'ZERO'
+  ITEM 3 'ZERO'
+--
+CTRL 27 ENUMERATED count 1 'VA DEC0 MUX'
+  ITEM 0 'VA_DMIC'
+  ITEM 1 'VA_DMIC'
+  CUR [0]
+CTRL 28 ENUMERATED count 1 'VA DEC1 MUX'
+--
+CTRL 34 INTEGER count 2 'MultiMedia3 Mixer VA_CODEC_DMA_TX_0'
+  CURINT [1, 0]
+CTRL 35 INTEGER count 2 'MultiMedia4 Mixer TX_CODEC_DMA_TX_3'
+  CURINT [0, 0]
+CTRL 36 INTEGER count 2 'MultiMedia4 Mixer VA_CODEC_DMA_TX_0'
+  CURINT [0, 0]
+CTRL 37 INTEGER count 2 'PRIMARY_MI2S_RX Audio Mixer MultiMedia2'
+  CURINT [0, 0]
+CTRL 38 INTEGER count 2 'PRIMARY_MI2S_RX Audio Mixer MultiMedia1'
+OWN_DIAG_NONE
+SSH_RC=0

@@ -1,0 +1,13 @@
+Round 37 final document verification
+Host timestamp: 2026-12-18T07:41:14.9031827+08:00
+
+Round 37 read-only source audit. No SSH/phone action, new PCM capture, module load, build, or hardware write. Goal active/incomplete; never captured nonzero microphone PCM.
+
+AGENTS_updated.md lines=146 bytes=48539 sha256=A97F950FE48792BD06E3D4549CA86B965F4A1458133A7C65CA84D306B432772D
+AUDIO-HANDOFF_updated.md lines=295 bytes=82956 sha256=BF5972D25A23FFC830E089FE13D900607D4CBF7E7E2C39B9C62AA94AF2D1CDDF
+evidence_updated.md lines=785 bytes=362045 sha256=4B8D53FC787DA35464496C56EB4198039AC5E9AB6FEF47FC7D98137BFC02CD00
+status_updated.md lines=270 bytes=89047 sha256=DC091E6034C8A2050FDA077B2F64895748D9CEB86B3931708101DE67BC9FFF33
+tech-debt_updated.md lines=204 bytes=61077 sha256=61E38DCC4A18898D3DEDBA4B895E720FBD3D77C871448DF0A5F407C9DC3AE5CA
+round37_readonly_audit/evidence239_round37_protocol_history_and_remaining_fix_audit.md lines=22 bytes=4552 sha256=1E1DEFC9FBB5B4CC0B8D49403C1226C75511C7E649A7CC9CBF80A7535AEC5DC8
+
+Read-only check of RD_SH_MEM_EP_DATA_BUFFER_V2 protocol history and remaining post-v6.17 fixes. V2 existed by Linux v5.17 but this does not prove phone firmware support; no new phone step.

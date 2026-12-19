@@ -1,0 +1,1 @@
+savedcmd_p60powerovl.ko := ld.lld -r -EL  -maarch64elf -z norelro -z noexecstack --build-id=sha1  -T /root/linux-sm8450-liuqin/scripts/module.lds -o p60powerovl.ko p60powerovl.o p60powerovl.mod.o .module-common.o

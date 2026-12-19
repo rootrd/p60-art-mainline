@@ -1,0 +1,56 @@
+DATE=2026-04-28T02:24:24Z UPTIME=23730.00 BOOT=b9e76b46-0a9f-4f82-8698-b1bd463b11e0 TAINT=4740
+PCM_PRE=closed / closed
+OWN_DIAG_NONE
+0.157 G_APM 0xffff80007b2f10d8
+0.179 OPEN_RC 0 
+0.192 SET_PARAMS_RC 0 
+0.192 PRE state: PREPARED 19696 0 avail 0 0 hw_ptr 0 appl_ptr 0
+0.193 START_RC 0 
+0.294 LIVE state: RUNNING 19696 0 avail 0 0 hw_ptr 0 appl_ptr 0
+0.295 LIVE LINKSTATE MultiMedia4 Capture/state '[MultiMedia4 Capture - Capture]\nState: start\nHardware Params: Format = S16_LE, Channels = 2, Rate = 48000\nBackends:\n- VA Capture\n   State: start\n   Hardware Params: Format = S16_LE, Channels = 2, Rate = 48000'
+0.295 LIVE LINKSTATE MultiMedia3 Capture/state '[MultiMedia3 Capture - Capture]\nState: close\nBackends:\n No active DSP links'
+0.304 LIVE ON_COUNT 19
+0.304 LIVE ON gprsvc:service:2:1/dapm/MultiMedia4 Capture :: MultiMedia4 Capture: On  in 1 out 1
+0.304 LIVE ON gprsvc:service:2:1/dapm/MultiMedia4 Mixer :: MultiMedia4 Mixer: On  in 1 out 1
+0.304 LIVE ON gprsvc:service:2:1/dapm/device110.logger1 :: device110.logger1: On  in 1 out 1
+0.304 LIVE ON gprsvc:service:2:1/dapm/device110.codec_dma_tx1 :: device110.codec_dma_tx1: On  in 1 out 1
+0.304 LIVE ON gprsvc:service:2:1/dapm/stream3.rdsh_ep1 :: stream3.rdsh_ep1: On  in 1 out 1
+0.304 LIVE ON gprsvc:service:2:1/dapm/stream3.pcm_encoder1 :: stream3.pcm_encoder1: On  in 1 out 1
+0.304 LIVE ON gprsvc:service:2:1/dapm/stream3.pcm_converter1 :: stream3.pcm_converter1: On  in 1 out 1
+0.304 LIVE ON gprsvc:service:2:1/dapm/stream3.mfc1 :: stream3.mfc1: On  in 1 out 1
+0.304 LIVE ON gprsvc:service:2:1/dapm/stream3.logger1 :: stream3.logger1: On  in 1 out 1
+0.304 LIVE ON 33f0000.codec/dapm/VA_AIF1 Capture :: VA_AIF1 Capture: On  in 1 out 1
+0.304 LIVE ON 33f0000.codec/dapm/VA_MCLK :: VA_MCLK: On  in 0 out 0
+0.304 LIVE ON 33f0000.codec/dapm/VA DEC0 MUX :: VA DEC0 MUX: On  in 1 out 1
+0.304 LIVE ON 33f0000.codec/dapm/VA DMIC0 :: VA DMIC0: On  in 1 out 1
+0.304 LIVE ON 33f0000.codec/dapm/DMIC0 Pin :: DMIC0 Pin: On  in 1 out 1
+0.305 LIVE ON 33f0000.codec/dapm/vdd-micb :: vdd-micb: On  in 0 out 0
+0.305 LIVE ON 33f0000.codec/dapm/VA DMIC MUX0 :: VA DMIC MUX0: On  in 1 out 1
+0.305 LIVE ON 33f0000.codec/dapm/VA_AIF1_CAP Mixer :: VA_AIF1_CAP Mixer: On  in 1 out 1
+0.305 LIVE ON 33f0000.codec/dapm/VA_AIF1 CAP :: VA_AIF1 CAP: On  in 1 out 1
+0.305 LIVE ON 3000000.remoteproc:glink-edge:gpr:service@1:bedais/dapm/VA_CODEC_DMA_TX_0 Capture :: VA_CODEC_DMA_TX_0 Capture: On  in 1 out 1
+0.312 Q6GR_INSMOD_RC 0 
+0.338 Q6GR DMESG [23730.453210] p60q6gr: RAW storage=ffff80007b2f10d8 apm=ffff000033cd7480 offset lock=88 state=120 graph_idr=144 inline_size=264
+0.338 Q6GR DMESG [23730.453346] p60q6gr: GRAPH id=3 state=0 start_count=1 info=ffff000028c43c00 graph=ffff000028446e00
+0.338 Q6GR DMESG [23730.453444] p60q6gr: GRAPH id=110 state=0 start_count=1 info=ffff000027ad88c0 graph=ffff000028447a00
+0.338 Q6GR DMESG [23730.453542] p60q6gr: TOTAL 2 apmstate=1
+1.341 WAIT_AVAIL 0 0 0 state: RUNNING 19696 0 avail 0 0 hw_ptr 0 appl_ptr 0
+2.350 WAIT_AVAIL 1 0 0 state: RUNNING 19696 0 avail 0 0 hw_ptr 0 appl_ptr 0
+2.390 Q6GR_RMMOD_RC 0 
+2.390 DROP_RC 0 
+2.395 CLOSE_RC 0 
+2.497 POSTCLOSE LINKSTATE MultiMedia4 Capture/state '[MultiMedia4 Capture - Capture]\nState: close\nBackends:\n No active DSP links'
+2.497 POSTCLOSE LINKSTATE MultiMedia3 Capture/state '[MultiMedia3 Capture - Capture]\nState: close\nBackends:\n No active DSP links'
+2.512 POSTCLOSE ON_COUNT 0
+2.512 ROUND38_ROUTECHECK_DONE loaded=False
+ROUTECHECK_RC=0
+POST_STATE=running RPMSG=8 TAINT=4740
+OWN_DIAG_UNLOADED
+PCM_POST=closed / closed
+RECENT_ERR
+[11817.685493] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+[12468.695303] Internal error: Oops: 0000000096000006 [#1]  SMP
+[13064.014894] Internal error: Oops: 0000000096000007 [#2]  SMP
+[20079.974041] WARNING: CPU: 6 PID: 18956 at lib/idr.c:269 idr_get_next+0x138/0x144
+DONE
+SSH_RC=0

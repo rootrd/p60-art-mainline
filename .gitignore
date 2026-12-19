@@ -1,0 +1,8 @@
+# OS/disk images and screenshots excluded per request
+*.img
+*.raw
+*.wav
+*.xwd
+*.png
+*.jpg
+*.lz4

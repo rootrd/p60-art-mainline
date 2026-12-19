@@ -1,0 +1,114 @@
+DATE=2026-04-28T01:25:04Z UPTIME=20170.61
+GAPM_SYMS [(18446603338287878144, 'd', 'g_apm_lock'), (18446603338287878360, 'b', 'g_apm')]
+NEAR 0xffff80007b2f1000 d g_apm_lock
+NEAR 0xffff80007b2f10d8 b g_apm
+NEAR 0xffff80007b2f10e0 b q6apm_graph_open.__key
+NEAR 0xffff80007b2f10e1 b q6apm_graph_open.__key.3
+NEAR 0xffff80007b2f1020 d apm_driver
+NEAR 0xffff80007b2f10e2 b apm_probe.__key
+NEAR 0xffff80007b2f10e3 b apm_probe.__key.11
+NEAR 0xffff80007b2f1000 d $d.11
+NEAR 0xffff80007b2f10d8 b $d.12
+NEAR 0xffff80007b2f10e8 d __UNIQUE_ID___addressable_cleanup_module610
+NEAR 0xffff80007b2f10e8 d $d.17
+NEAR 0xffff80007b2f1100 d $d.38
+NEAR 0xffff80007b2f1100 d __this_module
+RECENT_DMESG
+[19691.840448] p60q6tp: THREAD_DONE samples=4218 changes=1 saw_rtd=1 saw_graph=1 saw_transport=1 max_start=1 max_txdsp=0 max_txhw=0
+[19691.841834] p60q6tp: EXIT samples=4218 saw_transport=1 max_start=1 max_txdsp=0 max_txhw=0
+[19748.883033] p60q6fl: BEFORE graph=ffff00007f30c300 arid=2 start=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=0x2001001 grstat=0
+[19748.883475] p60q6fl: FLUSH_RC 0 graph=ffff00007f30c300 start=1 txdsp=0 txhw=2 gropc=0x5001005 grstat=0
+[19748.883661] p60q6fl: REFILL i=0 rc=56 txdsp=1 txhw=2
+[19748.883776] p60q6fl: REFILL i=1 rc=56 txdsp=0 txhw=2
+[19748.883865] p60q6fl: AFTER rc=0 start=1 rstate=3 pstate=2 txdsp=0 txhw=2
+[19749.112169] p60q6fl: EXIT txhw=2
+[19793.549267] p60q6fl: BEFORE graph=ffff00007f30c780 arid=2 start=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=0x2001001 grstat=0
+[19793.549699] p60q6fl: FLUSH_RC 0 graph=ffff00007f30c780 start=1 txdsp=0 txhw=2 gropc=0x5001005 grstat=0
+[19793.549807] p60q6fl: AFTER rc=0 start=1 rstate=3 pstate=2 txdsp=0 txhw=2
+[19808.811490] p60q6fl: EXIT txhw=2
+[19916.001609] p60q6sr: BEFORE graph=ffff000030fdc6c0 arid=2 start=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=0x2001001 grstat=0
+[19916.002474] p60q6sr: FLUSH_RC 0 graph=ffff000030fdc6c0 start=1 txdsp=0 txhw=2 gropc=0x5001005 grstat=0
+[19916.058312] p60q6sr: SETTLED start=1 txdsp=0 txhw=2 apmopc=0x1001005 apmstat=0
+[19916.059825] p60q6sr: STOP_RC 0 start=0 txdsp=0 txhw=2 apmopc=0x1001003 apmstat=0 gropc=0x5001005 grstat=0
+[19916.061453] p60q6sr: START_RC 0 start=1 txdsp=0 txhw=2 apmopc=0x1001002 apmstat=0 gropc=0x5001005 grstat=0
+[19916.061764] p60q6sr: AFTER rc=0 start=1 rstate=4 pstate=1 txdsp=0 txhw=2
+[19916.274667] p60q6sr: EXIT txhw=2
+[19953.432589] p60q6fl: BEFORE graph=ffff000030fdc180 arid=2 start=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=0x2001001 grstat=0
+[19953.433037] p60q6fl: FLUSH_RC 0 graph=ffff000030fdc180 start=1 txdsp=0 txhw=2 gropc=0x5001005 grstat=0
+[19953.433107] p60q6fl: AFTER rc=0 start=1 rstate=3 pstate=2 txdsp=0 txhw=2
+[19968.814051] p60q6fl: EXIT txhw=2
+[20079.973989] ------------[ cut here ]------------
+[20079.974041] WARNING: CPU: 6 PID: 18956 at lib/idr.c:269 idr_get_next+0x138/0x144
+[20079.974117] Modules linked in: p60q6gr(O+) p60repop2(O) p60repop(O) p60cardunref(O) p60card110(O) p60cardclean(O) p60dpcmreset(O) p60redoctor(O) p60unlock(O) p60cardovl(O) snd_soc_sc8280xp snd_soc_qcom_sdw snd_soc_qcom_common soundwire_bus p60addphandle(O) p60vaovl4(O) p60vaovl3(O) p60varebind(O) p60vaovl2(O) pinctrl_sm8450_lpass_lpi pinctrl_lpass_lpi p60vaovl(O) snd_soc_lpass_va_macro snd_soc_lpass_macro_common qcom_pd_mapper p60pdrprobe(O) p60pdradd(O) qrtr_smd p60pdrmv(O) q6prm_clocks q6prm q6apm_lpass_dais q6apm_dai snd_q6apm snd_soc_core snd_pcm_dmaengine snd_compress snd_pcm snd_timer snd soundcore snd_q6dsp_common q6core apr pdr_interface qcom_pdr_msg p60adspovl(O) qcom_q6v5_pas qcom_q6v5 qcom_common qcom_sysmon qcom_glink_smem qcom_pil_info mdt_loader p60btaddr(O) p60btalias(O) p60btovl(O) hci_uart btbcm btqca bluetooth ecdh_generic ecc ath11k_pci ath11k michael_mic qrtr_mhi qrtr mhi qmi_helpers mac80211 cfg80211 libarc4 p60wcnreg(O) rfkill p60wcnovl(O) phy_qcom_qmp_pcie pci_pwrctrl_pwrseq pci_pwrctrl_core
+[20079.974191]  pwrseq_qcom_wcn pwrseq_core p60adcfix(O) p60adcovl2(O) qcom_spmi_adc5 qcom_vadc_common p60adcovl(O) p60thpovl(O) spi_geni_qcom(O) p60l2crsovl(O) [last unloaded: p60q6fl(O)]
+[20079.975150] CPU: 6 UID: 0 PID: 18956 Comm: insmod Tainted: G S    D W  O        6.17.0-rc1-gc25f056e0c20-dirty #18 PREEMPT 
+[20079.975253] Tainted: [S]=CPU_OUT_OF_SPEC, [D]=DIE, [W]=WARN, [O]=OOT_MODULE
+[20079.975315] Hardware name: Huawei Huawei P60/Huawei P60, BIOS 4.0 11/20/2026
+[20079.975378] pstate: 83400005 (Nzcv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
+[20079.975441] pc : idr_get_next+0x138/0x144
+[20079.975479] lr : idr_get_next+0x84/0x144
+[20079.975516] sp : ffff8000854f3830
+[20079.975546] x29: ffff8000854f3860 x28: ffff800085ae7000 x27: 00000000000001d0
+[20079.975612] x26: ffff800081cd84fd x25: ffff800085ae7299 x24: ffff800081d22bee
+[20079.975678] x23: ffff80007b2f1170 x22: 0000000081225bb0 x21: 0000000081225bb0
+[20079.975743] x20: ffff80007b2f1168 x19: ffff8000854f38a4 x18: 00000000000002cf
+[20079.975809] x17: 0000000000000004 x16: 000000000000003e x15: ffff000027c9dae0
+[20079.975875] x14: 0000000000000507 x13: 000000000000003e x12: 00000000000003e0
+[20079.975940] x11: 0000000000000000 x10: 0000000000000000 x9 : 0000000000000001
+[20079.976006] x8 : 0000000000000000 x7 : ffffffffffff7fff x6 : fefefcfebfc2537f
+[20079.976072] x5 : 0000000000000000 x4 : ffff00007f95f460 x3 : 0000000000ac6c06
+[20079.976137] x2 : 0000000000000000 x1 : ffff8000854f3838 x0 : ffff80007b2f1170
+[20079.976203] Call trace:
+[20079.976994]  idr_get_next+0x138/0x144 (P)
+[20079.977033]  init_module+0x80/0xfb8 [p60q6gr]
+[20079.977074]  do_one_initcall+0xdc/0x250
+[20079.977112]  do_init_module+0x58/0x2d8
+[20079.977148]  load_module+0x1658/0x17f4
+[20079.977184]  __arm64_sys_finit_module+0x22c/0x318
+[20079.977228]  invoke_syscall+0x40/0xf8
+[20079.977262]  el0_svc_common+0xa8/0xd8
+[20079.977297]  do_el0_svc+0x1c/0x28
+[20079.977328]  el0_svc+0x38/0x8c
+[20079.977357]  el0t_64_sync_handler+0x84/0x12c
+[20079.977396]  el0t_64_sync+0x198/0x19c
+[20079.977430] ---[ end trace 0000000000000000 ]---
+[20079.977490] p60q6gr: TOTAL 0 apmstate=711839488
+[20085.199083] p60q6gr: EXIT
+DMESG_GREP
+[11817.685493] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+[12468.695303] Internal error: Oops: 0000000096000006 [#1]  SMP
+[13064.014894] Internal error: Oops: 0000000096000007 [#2]  SMP
+[19668.179792] p60q6tp: ARMED gapm=ffff80007b2f10d8 card=ffff00002d3a5880
+[19668.179863] p60q6tp: MATCH rtd=ffff000028701880 pcmdev=2 ss=ffff00002a7f7800 rt=ffff00004dcdc000
+[19668.180382] p60q6tp: CHANGE sample=1 ns=19668170100934 g=0 arid=2 start=1 refs=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=2001001 grstat=0 apmstate=1 apmopc=1001002 apmstat=0
+[19668.181241] p60q6tp: TP sample=1 port=0 poid=0 pr=0 ept=0 ch=0 glink=0 lcid=0 rcid=0 flags=0 features=0 svc=0 rxq=0 rxwp=0 prrx=0 prwp=0 ritot=0 riused=0 litot=0 pending=0 done=0 name=
+[19668.182048] p60q6tp: FIFO sample=1 rx_len=0 rx_head=0 rx_tail=0 rx_avail=0 tx_len=0 tx_head=0 tx_tail=0 tx_free=0
+[19669.407999] p60q6tp: HEARTBEAT sample=1000 txhw=0 txdsp=0 riused=0/0 rxq=0 rxwp=0 rxavail=0 txfree=0 gropc=2001001 apmopc=1001002
+[19670.638021] p60q6tp: HEARTBEAT sample=2000 txhw=0 txdsp=0 riused=0/0 rxq=0 rxwp=0 rxavail=0 txfree=0 gropc=2001001 apmopc=1001002
+[19671.867881] p60q6tp: HEARTBEAT sample=3000 txhw=0 txdsp=0 riused=0/0 rxq=0 rxwp=0 rxavail=0 txfree=0 gropc=2001001 apmopc=1001002
+[19673.089636] p60q6tp: HEARTBEAT sample=4000 txhw=0 txdsp=0 riused=0/0 rxq=0 rxwp=0 rxavail=0 txfree=0 gropc=2001001 apmopc=1001002
+[19673.399959] p60q6tp: THREAD_DONE samples=4258 changes=1 saw_rtd=1 saw_graph=1 saw_transport=0 max_start=1 max_txdsp=0 max_txhw=0
+[19673.400090] p60q6tp: EXIT samples=4258 saw_transport=0 max_start=1 max_txdsp=0 max_txhw=0
+[19686.619291] p60q6tp: ARMED gapm=ffff80007b2f10d8 card=ffff00002d3a5880
+[19686.619366] p60q6tp: MATCH rtd=ffff000028701880 pcmdev=2 ss=ffff00002a7f7800 rt=ffff0000274f2000
+[19686.619884] p60q6tp: CHANGE sample=1 ns=19686609602802 g=ffff000030fdc0c0 arid=2 start=1 refs=1 rstate=3 pstate=2 txdsp=0 txhw=0 gropc=2001001 grstat=0 apmstate=1 apmopc=1001002 apmstat=0
+[19686.620671] p60q6tp: TP sample=1 port=ffff00002cf98730 poid=1 pr=ffff00007da66380 ept=ffff00004df95200 ch=ffff00004df95200 glink=ffff000033cd5680 lcid=2 rcid=3 flags=0 features=1 svc=4 rxq=0 rxwp=0 prrx=0 prwp=0 ritot=116 riused=0 litot=20 pending=0 done=0 name=adsp_apps
+[19686.621526] p60q6tp: FIFO sample=1 rx_len=16384 rx_head=12864 rx_tail=12864 rx_avail=0 tx_len=16384 tx_head=15112 tx_tail=15112 tx_free=16384
+[19687.856163] p60q6tp: HEARTBEAT sample=1000 txhw=0 txdsp=0 riused=0/116 rxq=0 rxwp=0 rxavail=0 txfree=16384 gropc=2001001 apmopc=1001002
+[19689.095232] p60q6tp: HEARTBEAT sample=2000 txhw=0 txdsp=0 riused=0/116 rxq=0 rxwp=0 rxavail=0 txfree=16384 gropc=2001001 apmopc=1001002
+[19690.331235] p60q6tp: HEARTBEAT sample=3000 txhw=0 txdsp=0 riused=0/116 rxq=0 rxwp=0 rxavail=0 txfree=16384 gropc=2001001 apmopc=1001002
+[19691.565771] p60q6tp: HEARTBEAT sample=4000 txhw=0 txdsp=0 riused=0/116 rxq=0 rxwp=0 rxavail=0 txfree=16384 gropc=2001001 apmopc=1001002
+[19691.840448] p60q6tp: THREAD_DONE samples=4218 changes=1 saw_rtd=1 saw_graph=1 saw_transport=1 max_start=1 max_txdsp=0 max_txhw=0
+[19691.841834] p60q6tp: EXIT samples=4218 saw_transport=1 max_start=1 max_txdsp=0 max_txhw=0
+[20079.974041] WARNING: CPU: 6 PID: 18956 at lib/idr.c:269 idr_get_next+0x138/0x144
+[20079.974117] Modules linked in: p60q6gr(O+) p60repop2(O) p60repop(O) p60cardunref(O) p60card110(O) p60cardclean(O) p60dpcmreset(O) p60redoctor(O) p60unlock(O) p60cardovl(O) snd_soc_sc8280xp snd_soc_qcom_sdw snd_soc_qcom_common soundwire_bus p60addphandle(O) p60vaovl4(O) p60vaovl3(O) p60varebind(O) p60vaovl2(O) pinctrl_sm8450_lpass_lpi pinctrl_lpass_lpi p60vaovl(O) snd_soc_lpass_va_macro snd_soc_lpass_macro_common qcom_pd_mapper p60pdrprobe(O) p60pdradd(O) qrtr_smd p60pdrmv(O) q6prm_clocks q6prm q6apm_lpass_dais q6apm_dai snd_q6apm snd_soc_core snd_pcm_dmaengine snd_compress snd_pcm snd_timer snd soundcore snd_q6dsp_common q6core apr pdr_interface qcom_pdr_msg p60adspovl(O) qcom_q6v5_pas qcom_q6v5 qcom_common qcom_sysmon qcom_glink_smem qcom_pil_info mdt_loader p60btaddr(O) p60btalias(O) p60btovl(O) hci_uart btbcm btqca bluetooth ecdh_generic ecc ath11k_pci ath11k michael_mic qrtr_mhi qrtr mhi qmi_helpers mac80211 cfg80211 libarc4 p60wcnreg(O) rfkill p60wcnovl(O) phy_qcom_qmp_pcie pci_pwrctrl_pwrseq pci_pwrctrl_core
+[20079.977033]  init_module+0x80/0xfb8 [p60q6gr]
+[20079.977490] p60q6gr: TOTAL 0 apmstate=711839488
+[20085.199083] p60q6gr: EXIT
+CHECK_RC=0
+MEMINFO
+MemTotal:         671020 kB
+MemFree:          109324 kB
+MemAvailable:      76708 kB
+SSH_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'

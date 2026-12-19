@@ -1,0 +1,31 @@
+DATE=2026-04-28T03:02:48Z UPTIME=26034.45 BOOT=b9e76b46-0a9f-4f82-8698-b1bd463b11e0 TAINT=4740
+PRE_STATE=running RPMSG=8 RT=suspended
+PCM2_PRE=closed PCM3_PRE=closed
+NO_Q6_DIAG_MODULES_LOADED
+83ad2a077cd16536096c30c1c76b675e855a90fcba40d37ba1038a03ff4382db  /opt/p60snd/p60q6s6.ko
+0.153 G_APM 0xffff80007b2f10d8
+0.179 OPEN_RC 0 
+0.180 AFTER_OPEN_STATUS state: OPEN | owner_pid   : 20683 | trigger_time: 0.000000000 | tstamp      : 0.000000000 | delay       : 0 | avail       : 0 | avail_max   : 0 | ----- | hw_ptr      : 0 | appl_ptr    : 0
+0.214 Q6S6_INSMOD_RC 1  insmod: ERROR: could not insert module /opt/p60snd/p60q6s6.ko: Invalid parameters
+0.214 SKIP_SET_PARAMS_AFTER_CONFIG_REJECTION_OR_UNLOAD_FAILURE
+0.222 DMESG [26034.812339] p60q6s6: STATE graph=ffff00002acd1240 id=2 arid=2 start=0 prtdstate=0 rstate=0 ch=0 bw=0 rate=0
+0.223 DMESG [26034.812464] p60q6s6: TARGET modid=0x7001001 iid=0x6024
+0.223 DMESG [26034.812523] p60q6s6: SEND iid=0x6024 port=268435587 gpr_pkt_size=64 outer_payload=24 param_id=0x8001007 param_size=8 frames_per_buffer=12000 metadata_flags=0
+0.223 DMESG [26034.812878] p60q6s6: RESULT iid=0x6024 rc=0 raw_reqop=0x1001006 raw_status=0 start=0
+0.223 DMESG [26034.812966] p60q6s6: RD_CFG_ACCEPTED graph=ffff00002acd1240; now media format
+0.223 DMESG [26034.813046] p60q6s6: SEND_MEDIA iid=0x6024 port=268435587 gpr_pkt_size=88 outer_payload=48 param_id=0x800100c param_size=32 inner_payload=18 (old_inner=36)
+0.223 DMESG [26034.813341] q6apm-dai 3000000.remoteproc:glink-edge:gpr:service@1:dais: Error (3) Processing 0x01001006 cmd
+0.223 DMESG [26034.814478] q6apm-dai 3000000.remoteproc:glink-edge:gpr:service@1:dais: DSP returned error[1001006] 3
+0.223 DMESG [26034.814609] p60q6s6: MEDIA_RESULT iid=0x6024 rc=-22 raw_reqop=0x1001006 raw_status=3 start=0
+0.223 DMESG [26034.814714] p60q6s6: MEDIA_FAILED rc=-22
+0.223 DROP_RC -5 Input/output error
+0.224 CLOSE_RC 0 
+0.224 ROUND47_TEST_DONE started=False
+Q6SH_CAPTURE_RC=0
+LATE_RMMOD_RC=1
+POST_STATE=running RPMSG=8 TAINT=4740
+PCM2_POST=closed PCM3_POST=closed
+Q6SH_UNLOADED
+DONE
+Q6SH_SSH_RC=0
+wsl: Failed to translate 'E:ddxz_porttoolsdotnet_home\.dotnet\tools'
