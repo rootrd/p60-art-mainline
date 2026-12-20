@@ -1,10 +1,24 @@
 # P60 Art (MNA-AL00A / SM8475) — mainline Linux full-driver bring-up
 
-Private working archive: docs, patches, evidence, driver sources and small module binaries from the P60 Art mainline port (2026-12-15 → 2026-12-19).
+Private working archive: docs, patches, evidence, driver sources and small module binaries from the P60 Art mainline port (2026-12-15 → 2026-12-20).
+
+## ⚠️ 2026-12-20 最新状态（先看这个）
+
+**现在手机跑的是 Ubuntu 24.04 + d428 (DRM=m) 内核**，和下面 12-19 的 Debian+DRM=y 状态不同。当前：
+
+- ✅ 显示：simplefb + Xorg fbdev 1220x2700，XFCE 4.18 中文桌面正常（无 /dev/dri）
+- 🟡 触摸：只有屏幕中央 1:1（x 84–1004, y 130–2479）；边缘够不到、原因待查（怀疑 40×19 网格被截断成 600）
+- ✅ WiFi ath11k + SSH root
+- ❌ USB / 音频 / ADC / SLPI / 蓝牙 / SSC / 相机 暂时都没有（切换 Ubuntu 后未恢复）
+- 为了不让 drm 自动加载（加载后 simplefb 画面会冻结），`/lib/modules` 已挪到 `/lib/modules.off`，并拉黑 qmp-combo/typec/aux_bridge
+
+**求帮助的问题**：触控边缘有效区、drm 加载导致 simplefb 冻结、d428 下 USB UDC 需要 drm 的二选一、a6d8 Xorg OOM、Ubuntu 外设恢复。
+→ 详细见 **[STATUS_20261220_ubuntu_touch_help_wanted.md](STATUS_20261220_ubuntu_touch_help_wanted.md)**（复现/证据/猜想都在里面，欢迎 issue / PR）
+
 
 > No OS/disk images are included. Kernel Image / rootfs / firmware images are intentionally not committed; see round docs for their reproduction steps.
 
-## Current status (2026-12-19 morning)
+## Status 2026-12-19 morning (Debian + DRM=y kernel — historical)
 - ✅ Display: 1220x2700 @120Hz (DPU+DSI CPHY+DSC 2 slices), XFCE on top, DPMS 120s auto-sleep
 - ✅ GPU: Adreno 730 initialized (`gpu-initialized: 1`) with the P60 vendor-signed a730_zap.mbn extracted from vendor erofs
 - ✅ Audio: ADSP/q6APM + VA DMIC0 non-zero PCM capture

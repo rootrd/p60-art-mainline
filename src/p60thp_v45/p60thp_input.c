@@ -70,7 +70,7 @@ module_param(use_irq, int, 0644);
 MODULE_PARM_DESC(use_irq, "Try GPIO56 IRQ in addition to polling");
 
 #define P60_GRID_W 40
-#define P60_GRID_ROWS 19
+#define P60_GRID_ROWS 15
 #define P60_GRID_N 600
 
 struct p60thp_dev {
@@ -306,10 +306,10 @@ static void p60thp_touch_decode(struct p60thp_dev *p, unsigned int plen)
 		}
 	}
 	if (!p->touching) { for (j = 0; j < P60_GRID_N; j++) p->grid_base[j] += (v[j] - p->grid_base[j]) >> 5; }
-	if ((p->touching && sumw > 400) || (!p->touching && sumw > 1000)) {
+	if ((p->touching && sumw > 150) || (!p->touching && sumw > 300)) {
 		int cx = sumx / sumw, cy = sumy / sumw;
-		int x = cx * 1220 / P60_GRID_W;
-		int y = cy * 2700 / P60_GRID_ROWS;
+		int x = cx * 1220 / (P60_GRID_W - 1);
+		int y = cy * 2700 / (P60_GRID_ROWS - 1);
 		if (!p->touching) p->touch_seq++;
 		if (!p->touching || cx != p->last_cx || cy != p->last_cy) {
 			dev_info(&p->spi->dev, "p60thp: TOUCH sumw=%d cx=%d cy=%d x=%d y=%d\n", sumw, cx, cy, x, y);
