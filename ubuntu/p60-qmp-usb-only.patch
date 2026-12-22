@@ -1,0 +1,36 @@
+diff --git a/drivers/phy/qualcomm/Kconfig b/drivers/phy/qualcomm/Kconfig
+index 22c009380..3190faf6b
+--- a/drivers/phy/qualcomm/Kconfig
++++ b/drivers/phy/qualcomm/Kconfig
+@@ -68,6 +68,19 @@ config PHY_QCOM_QMP_COMBO
+ 	  Enable this to support the QMP Combo PHY transceiver that is used
+ 	  with USB3 and DisplayPort controllers on Qualcomm chips.
+ 
++config PHY_QCOM_QMP_COMBO_USB_ONLY
++	tristate "Qualcomm QMP Combo PHY USB-only variant"
++	default n
++	depends on !DRM
++	depends on !PHY_QCOM_QMP_COMBO
++	depends on TYPEC || TYPEC=n
++	select GENERIC_PHY
++	select MFD_SYSCON
++	help
++	  Enable the QMP Combo PHY for USB peripheral/host use without
++	  building the DRM/AUX bridge path. This variant intentionally does
++	  not provide DisplayPort or DP Alt Mode support.
++
+ config PHY_QCOM_QMP_PCIE
+ 	tristate "Qualcomm QMP PCIe PHY Driver"
+ 	depends on PCI || COMPILE_TEST
+diff --git a/drivers/phy/qualcomm/Makefile b/drivers/phy/qualcomm/Makefile
+index 32fa55580..1a6e14392
+--- a/drivers/phy/qualcomm/Makefile
++++ b/drivers/phy/qualcomm/Makefile
+@@ -9,6 +9,7 @@ obj-$(CONFIG_PHY_QCOM_M31_EUSB)		+= phy-qcom-m31-eusb2.o
+ obj-$(CONFIG_PHY_QCOM_PCIE2)		+= phy-qcom-pcie2.o
+ 
+ obj-$(CONFIG_PHY_QCOM_QMP_COMBO)	+= phy-qcom-qmp-combo.o phy-qcom-qmp-usbc.o
++obj-$(CONFIG_PHY_QCOM_QMP_COMBO_USB_ONLY)	+= phy-qcom-qmp-combo.o phy-qcom-qmp-usbc.o
+ obj-$(CONFIG_PHY_QCOM_QMP_PCIE)		+= phy-qcom-qmp-pcie.o
+ obj-$(CONFIG_PHY_QCOM_QMP_PCIE_8996)	+= phy-qcom-qmp-pcie-msm8996.o
+ obj-$(CONFIG_PHY_QCOM_QMP_UFS)		+= phy-qcom-qmp-ufs.o

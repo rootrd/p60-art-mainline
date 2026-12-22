@@ -1,0 +1,8 @@
+hexagonrpcd static build notes (2026-12-22)
+==========================================
+Source: https://codeberg.org/Fimeg/hexagonrpc (commit cca5374, includes FastRPC reverse-tunnel write support)
+Patch: hexagonrpcd-fimeg-rpcd_builder.patch (adds temp.json mapping and /odm/etc/sensors/config mapping)
+Compiler: Zig 0.13.0
+Command:
+  zig cc -target aarch64-linux-musl -O2 -static -D_GNU_SOURCE     -I<repo>/include -I<repo>/hexagonrpcd     libhexagonrpc/{context,fastrpc,interfaces,session}.c     hexagonrpcd/{aee_error,apps_mem,apps_std,interfaces,hexagonfs,hexagonfs_mapped,hexagonfs_plat_subtype_name,hexagonfs_virt_dir,iobuffer,listener,localctl,rpcd,rpcd_builder}.c     -o hexagonrpcd
+Deploy: /opt/p60slpi/bin/hexagonrpcd with root /opt/p60sensors

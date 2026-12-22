@@ -1,0 +1,14 @@
+[Unit]
+Description=P60 VA DMIC audio bring-up (ADSP/q6/VA/machine, no DRM)
+After=local-fs.target p60-power-adc.service
+Before=multi-user.target
+Wants=p60-power-adc.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/p60-audio-up.sh
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target
