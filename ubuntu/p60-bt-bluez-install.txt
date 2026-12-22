@@ -1,0 +1,20 @@
+P60 Art BlueZ userspace install (2026-12-22)
+
+Device Ubuntu 24.04 arm64 rootfs had no bluez. apt dependency resolution failed
+due libelf1t64 0.190-1.1ubuntu0.2 vs stale package lists; installed offline debs:
+
+- bluez_5.72-0ubuntu5_arm64.deb
+- libasound2t64_1.2.11-1build2_arm64.deb
+- libasound2-data_1.2.11-1build2_all.deb
+- libdw1t64_0.190-1.1ubuntu0.2_arm64.deb
+
+Downloaded from http://mirrors.aliyun.com/ubuntu-ports/ into:
+  O:\agent-tmp\p60-bt-persist\debs\
+Installed with:
+  dpkg -i libasound2-data_*.deb libasound2t64_*.deb libdw1t64_*.deb bluez_*.deb
+
+Runtime verification:
+- systemctl enable --now bluetooth -> enabled, active
+- bluetoothctl show -> Controller 02:60:00:00:00:01 (public), Powered: yes
+- bluetoothctl --timeout 12 scan on found real nearby devices
+- no unknown device paired/connected

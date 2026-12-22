@@ -1,5 +1,5 @@
 #!/bin/sh
-# P60 Art VA DMIC audio bring-up (ADSP + q6/APR + VA macro + machine card).
+# P60 Art audio bring-up (ADSP + q6/APR + VA DMIC + TFA9874 speaker on Senary MI2S).
 # Independent of DRM/display; ADSP is brought up by p60-power-adc.service.
 set -u
 export PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/sbin:/usr/local/bin
@@ -118,8 +118,11 @@ load soundwire_bus "$SNDMOD/soundwire-bus.ko" || exit 1
 load snd_soc_qcom_common "$SNDMOD/snd-soc-qcom-common.ko" || exit 1
 load snd_soc_qcom_sdw "$SNDMOD/snd-soc-qcom-sdw.ko" || exit 1
 load snd_soc_sc8280xp "$SNDMOD/snd-soc-sc8280xp.ko" || exit 1
+# TFA9874 codec driver must be loaded before the overlay creates its i2c client.
+load snd_soc_tfa9872 "$SND/snd-soc-tfa9872.ko" || exit 1
 load p60addphandle "$SND/p60addphandle.ko" || exit 1
-load p60cardovl "$SND/p60cardovl110.ko" || exit 1
+# New card overlay: VA capture + TFA9874/Senary MI2S playback link + i2c node.
+load p60audioout "$SND/p60audioout.ko" || exit 1
 
 if ! wait_path /dev/snd/pcmC0D2c 15; then
     log "capture PCM device did not appear"
@@ -130,20 +133,21 @@ if ! grep -q "SM8450HDK" /proc/asound/cards 2>/dev/null; then
     exit 1
 fi
 
-# P60 DMIC pins (VA macro did not claim them in the fresh-overlay order).
+# P60 DMIC and TFA9874/Senary MI2S (LPI I2S2) pin functions.
 if [ ! -d /sys/kernel/debug/pinctrl ]; then
     mount -t debugfs none /sys/kernel/debug 2>/dev/null || true
 fi
 P=/sys/kernel/debug/pinctrl/3440000.pinctrl/pinmux-select
 if [ -w "$P" ]; then
-    for x in "gpio6 dmic1_clk" "gpio7 dmic1_data" "gpio8 dmic2_clk" "gpio9 dmic2_data"; do
+    for x in "gpio6 dmic1_clk" "gpio7 dmic1_data" "gpio8 dmic2_clk" "gpio9 dmic2_data" \
+             "gpio10 i2s2_clk" "gpio11 i2s2_ws" "gpio15 i2s2_data" "gpio16 i2s2_data"; do
         echo "$x" > "$P" && log "pinmux $x ok" || log "pinmux $x failed"
     done
 else
     log "warning: pinmux-select not writable"
 fi
 
-# Set VA mixer controls using direct ALSA control ioctls (no libasound).
+# Set VA mixer controls using direct ALSA control ioctls (no libasound needed).
 if [ -r /usr/local/sbin/p60-audio-mix-ioctl.py ]; then
     if python3 /usr/local/sbin/p60-audio-mix-ioctl.py >>"$LOG" 2>&1; then
         log "mixer configured"

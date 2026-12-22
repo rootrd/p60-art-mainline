@@ -1,0 +1,47 @@
+--- /mnt/o/agent-tmp/p60_workspace/v49/audioreach-topology-v49/audioreach/audioreach.m4	2026-12-18 02:45:34.191368200 +0800
++++ /mnt/o/agent-tmp/p60-audio-out/topology/audioreach/audioreach.m4	2026-12-22 20:12:24.486292300 +0800
+@@ -69,6 +69,7 @@
+ define(`I2S_INTF_TYPE_TERTIARY', `2') dnl
+ define(`I2S_INTF_TYPE_QUATERNARY', `3') dnl
+ define(`I2S_INTF_TYPE_QUINARY', `4') dnl
++define(`I2S_INTF_TYPE_SENARY', `5') dnl
+ define(`SD_LINE_IDX_I2S_SD0', `1') dnl
+ define(`SD_LINE_IDX_I2S_SD1', `2') dnl
+ define(`SD_LINE_IDX_I2S_SD2', `3') dnl
+@@ -300,6 +301,8 @@
+ define(`RX_CODEC_DMA_RX_7', `126') dnl
+ define(`QUINARY_MI2S_RX', `127') dnl
+ define(`QUINARY_MI2S_TX', `128') dnl
++define(`SENARY_MI2S_RX', `147') dnl
++define(`SENARY_MI2S_TX', `148') dnl
+ define(`DISPLAY_PORT_RX_0', `104') dnl
+ define(`DISPLAY_PORT_RX_1', `129') dnl
+ define(`DISPLAY_PORT_RX_2', `130') dnl
+--- /mnt/o/agent-tmp/p60_workspace/v49/audioreach-topology-v49/sm8450/SM8450-HDK.m4	2026-12-18 02:45:34.465923300 +0800
++++ /mnt/o/agent-tmp/p60-audio-out/topology/sm8450/SM8450-HDK.m4	2026-12-22 20:30:55.553975400 +0800
+@@ -55,6 +55,12 @@
+ 	LPAIF_INTF_TYPE_LPAIF, I2S_INTF_TYPE_PRIMARY, SD_LINE_IDX_I2S_SD0, DATA_FORMAT_FIXED_POINT,
+ 	0x00004006, 0x00004006, 0x00006060, `PRIMARY_MI2S_RX')
+ dnl
++dnl Senary MI2S Playback (P60 TFA9874 smart PA on LPI I2S2, 32-bit slots)
++DEVICE_SG_ADD(audioreach/subgraph-device-i2s-mfc-playback.m4, `Senary', SENARY_MI2S_RX,
++	`S32_LE', 48000, 48000, 2, 2,
++	LPAIF_INTF_TYPE_WSA, I2S_INTF_TYPE_PRIMARY, SD_LINE_IDX_I2S_SD1, DATA_FORMAT_FIXED_POINT,
++	0x0000400A, 0x0000400A, 0x000060A0, `SENARY_MI2S_RX')
++dnl
+ dnl WCDRX Playback
+ DEVICE_SG_ADD(audioreach/subgraph-device-codec-dma-playback.m4, `RX_CODEC_DMA_RX_0', RX_CODEC_DMA_RX_0,
+ 	`S16_LE', 48000, 48000, 2, 2,
+@@ -75,10 +81,12 @@
+ 
+ STREAM_DEVICE_PLAYBACK_MIXER(WSA_CODEC_DMA_RX_0, ``WSA_CODEC_DMA_RX_0'', ``MultiMedia1'', ``MultiMedia2'')
+ STREAM_DEVICE_PLAYBACK_MIXER(PRIMARY_MI2S_RX, ``PRIMARY_MI2S_RX'', ``MultiMedia1'', ``MultiMedia2'')
++STREAM_DEVICE_PLAYBACK_MIXER(SENARY_MI2S_RX, ``SENARY_MI2S_RX'', ``MultiMedia1'', ``MultiMedia2'')
+ STREAM_DEVICE_PLAYBACK_MIXER(RX_CODEC_DMA_RX_0, ``RX_CODEC_DMA_RX_0'', ``MultiMedia1'', ``MultiMedia2'')
+ 
+ STREAM_DEVICE_PLAYBACK_ROUTE(WSA_CODEC_DMA_RX_0, ``WSA_CODEC_DMA_RX_0 Audio Mixer'', ``MultiMedia1, stream0.logger1'', ``MultiMedia2, stream1.logger1'')
+ STREAM_DEVICE_PLAYBACK_ROUTE(PRIMARY_MI2S_RX, ``PRIMARY_MI2S_RX Audio Mixer'', ``MultiMedia1, stream0.logger1'', ``MultiMedia2, stream1.logger1'')
++STREAM_DEVICE_PLAYBACK_ROUTE(SENARY_MI2S_RX, ``SENARY_MI2S_RX Audio Mixer'', ``MultiMedia1, stream0.logger1'', ``MultiMedia2, stream1.logger1'')
+ STREAM_DEVICE_PLAYBACK_ROUTE(RX_CODEC_DMA_RX_0, ``RX_CODEC_DMA_RX_0 Audio Mixer'', ``MultiMedia1, stream0.logger1'', ``MultiMedia2, stream1.logger1'')
+ 
+ dnl STREAM_DEVICE_CAPTURE_MIXER(stream-index, kcontro1, kcontrol2... kcontrolN)

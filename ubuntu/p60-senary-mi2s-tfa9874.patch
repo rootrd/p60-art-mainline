@@ -1,0 +1,481 @@
+diff --git a/include/dt-bindings/sound/qcom,q6dsp-lpass-ports.h b/include/dt-bindings/sound/qcom,q6dsp-lpass-ports.h
+old mode 100644
+new mode 100755
+index 6d1ce7f5d..47591c1ea
+--- a/include/dt-bindings/sound/qcom,q6dsp-lpass-ports.h
++++ b/include/dt-bindings/sound/qcom,q6dsp-lpass-ports.h
+@@ -140,6 +140,8 @@
+ #define DISPLAY_PORT_RX_6	134
+ #define DISPLAY_PORT_RX_7	135
+ #define USB_RX			136
++#define SENARY_MI2S_RX		147
++#define SENARY_MI2S_TX		148
+ 
+ #define LPASS_CLK_ID_PRI_MI2S_IBIT	1
+ #define LPASS_CLK_ID_PRI_MI2S_EBIT	2
+diff --git a/sound/soc/codecs/tfa9872.c b/sound/soc/codecs/tfa9872.c
+old mode 100644
+new mode 100755
+index 94eebe873..f448395ea
+--- a/sound/soc/codecs/tfa9872.c
++++ b/sound/soc/codecs/tfa9872.c
+@@ -127,7 +127,8 @@ static struct snd_soc_dai_driver tfa987x_dai = {
+ 	.name = "tfa987x-hifi",
+ 	.playback = {
+ 		.stream_name	= "HiFi Playback",
+-		.formats	= SNDRV_PCM_FMTBIT_S16_LE,
++		.formats	= SNDRV_PCM_FMTBIT_S16_LE |
++				  SNDRV_PCM_FMTBIT_S32_LE,
+ 		.rates		= SNDRV_PCM_RATE_48000,
+ 		.rate_min	= 48000,
+ 		.rate_max	= 48000,
+@@ -216,6 +217,57 @@ static bool tfa987x_setup_dcdc(struct device *dev, struct regmap *rmap, u16 rev)
+ 	return true;
+ }
+ 
++
++struct tfa987x_reg_val {
++	u8 reg;
++	u16 mask;
++	u16 val;
++};
++
++/* P60 Art TFA9874 INIT_CHIP + POWER_ON_L register sequence. */
++static const struct tfa987x_reg_val tfa9874_p60_init[] = {
++	{ 0x0f, 0xffff, 0x5a6b }, { 0xa0, 0x005a, 0x00fb },
++	{ 0x00, 0xffff, 0x0002 }, { 0x02, 0xffff, 0x22c8 },
++	{ 0x52, 0xffff, 0x57dc }, { 0x53, 0xffff, 0x003e },
++	{ 0x56, 0xffff, 0x0400 }, { 0x58, 0xffff, 0x16a4 },
++	{ 0x61, 0xffff, 0x013c }, { 0x66, 0xffff, 0x0701 },
++	{ 0x6f, 0xffff, 0x00a5 }, { 0x70, 0xffff, 0x87f0 },
++	{ 0x73, 0xffff, 0x0047 }, { 0x74, 0xffff, 0x50a8 },
++	{ 0x75, 0xffff, 0x9028 }, { 0x83, 0xffff, 0x0594 },
++	{ 0x84, 0xffff, 0x0001 }, { 0x85, 0xffff, 0x0001 },
++	{ 0x88, 0xffff, 0x0000 }, { 0xb0, 0xffff, 0x4c00 },
++	{ 0xc4, 0xffff, 0x2001 }, { 0xd5, 0xffff, 0x0000 },
++	{ 0x64, 0xc000, 0x8000 }, { 0x20, 0xffff, 0x2890 },
++	{ 0x22, 0xffff, 0x047c }, { 0x23, 0xffff, 0x000b },
++	{ 0x58, 0xffff, 0x1614 }, { 0x66, 0xffff, 0x0700 },
++	{ 0x68, 0xffff, 0x07cb }, { 0x80, 0xffff, 0x0000 },
++	{ 0x83, 0xffff, 0x0799 }, { 0x84, 0xffff, 0x0081 },
++	{ 0x85, 0xffff, 0x0003 }, { 0x88, 0xffff, 0x0002 },
++	{ 0xc4, 0xffff, 0x0001 }, { 0x26, 0xffff, 0x0010 },
++	{ 0x27, 0xffff, 0x0001 }, { 0x48, 0xffff, 0x0000 },
++	{ 0x10, 0xffff, 0x0000 }, { 0x44, 0xffff, 0x001f },
++	/* POWER_ON_L */
++	{ 0x61, 0x03c0, 0x0100 }, { 0x22, 0x0600, 0x0400 },
++	{ 0x00, 0x0008, 0x0008 }, { 0x00, 0x0010, 0x0010 },
++	{ 0x00, 0x0001, 0x0000 }, { 0x01, 0x0014, 0x0014 },
++	{ 0x48, 0xffff, 0x001d },
++};
++
++static void tfa987x_apply_table(struct regmap *rmap,
++				const struct tfa987x_reg_val *tbl,
++				size_t n)
++{
++	size_t i;
++
++	for (i = 0; i < n; i++) {
++		if (tbl[i].mask == 0xffff)
++			regmap_write(rmap, tbl[i].reg, tbl[i].val);
++		else
++			regmap_update_bits(rmap, tbl[i].reg, tbl[i].mask,
++					   tbl[i].val);
++	}
++}
++
+ static int tfa987x_i2c_probe(struct i2c_client *i2c)
+ {
+ 	struct device *dev = &i2c->dev;
+@@ -295,6 +347,10 @@ static int tfa987x_i2c_probe(struct i2c_client *i2c)
+ 				 TFA987X_SYS_CTRL1_MANSCONF_MSK,
+ 				 TFA987X_SYS_CTRL1_MANSCONF_MSK);
+ 
++	if (rev == 0x0c74)
++		tfa987x_apply_table(rmap, tfa9874_p60_init,
++				    ARRAY_SIZE(tfa9874_p60_init));
++
+ 	return devm_snd_soc_register_component(dev, &tfa987x_component,
+ 						    &tfa987x_dai, 1);
+ }
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+old mode 100644
+new mode 100755
+index 9f5de6d57..f831e1d0d
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -1010,6 +1010,7 @@ static int audioreach_i2s_set_media_format(struct q6apm_graph *graph,
+ 	param_data->param_id = PARAM_ID_I2S_INTF_CFG;
+ 	param_data->param_size = ic_sz - APM_MODULE_PARAM_DATA_SIZE;
+ 
++	intf_cfg->cfg.lpaif_type = module->hw_interface_type;
+ 	intf_cfg->cfg.intf_idx = module->hw_interface_idx;
+ 	intf_cfg->cfg.sd_line_idx = module->sd_line_idx;
+ 
+diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
+old mode 100644
+new mode 100755
+index f4bde8fcb..bef7762a1
+--- a/sound/soc/qcom/qdsp6/audioreach.h
++++ b/sound/soc/qcom/qdsp6/audioreach.h
+@@ -498,6 +498,7 @@ struct param_id_hw_intf_clk_cfg {
+ #define I2S_INTF_TYPE_TERTINARY		2
+ #define I2S_INTF_TYPE_QUATERNARY	3
+ #define I2S_INTF_TYPE_QUINARY		4
++#define I2S_INTF_TYPE_SENARY		5
+ #define I2S_SD0				1
+ #define I2S_SD1				2
+ #define I2S_SD2				3
+diff --git a/sound/soc/qcom/qdsp6/q6apm-lpass-dais.c b/sound/soc/qcom/qdsp6/q6apm-lpass-dais.c
+old mode 100644
+new mode 100755
+index 2f7fae806..cc7dfc75f
+--- a/sound/soc/qcom/qdsp6/q6apm-lpass-dais.c
++++ b/sound/soc/qcom/qdsp6/q6apm-lpass-dais.c
+@@ -2,6 +2,7 @@
+ // Copyright (c) 2021, Linaro Limited
+ 
+ #include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
++#include <linux/clk.h>
+ #include <linux/err.h>
+ #include <linux/init.h>
+ #include <linux/module.h>
+@@ -15,13 +16,21 @@
+ #include "q6dsp-common.h"
+ #include "audioreach.h"
+ #include "q6apm.h"
++#include "q6prm.h"
+ 
+ #define AUDIOREACH_BE_PCM_BASE	16
+ 
++struct q6apm_dai_priv_data {
++	struct clk *mclk;
++	struct clk *bclk;
++	bool mclk_enabled, bclk_enabled;
++};
++
+ struct q6apm_lpass_dai_data {
+ 	struct q6apm_graph *graph[APM_PORT_MAX];
+ 	bool is_port_started[APM_PORT_MAX];
+ 	struct audioreach_module_config module_config[APM_PORT_MAX];
++	struct q6apm_dai_priv_data priv[APM_PORT_MAX];
+ };
+ 
+ static int q6dma_set_channel_map(struct snd_soc_dai *dai,
+@@ -293,6 +302,118 @@ static int q6tdm_set_tdm_slot(struct snd_soc_dai *dai,
+ 	return 0;
+ }
+ 
++static struct clk *q6i2s_get_clock(struct device *dev,
++				   struct q6apm_lpass_dai_data *dai_data,
++				   int id, const char *name)
++{
++	struct q6apm_dai_priv_data *priv = &dai_data->priv[id];
++	struct clk **slot;
++	struct device_node *child;
++
++	if (!strcmp(name, "bclk"))
++		slot = &priv->bclk;
++	else if (!strcmp(name, "mclk"))
++		slot = &priv->mclk;
++	else
++		return NULL;
++
++	if (*slot)
++		return *slot;
++
++	for_each_child_of_node(dev->of_node, child) {
++		u32 reg;
++
++		if (of_property_read_u32(child, "reg", &reg) || reg != id)
++			continue;
++
++		*slot = of_clk_get_by_name(child, name);
++		of_node_put(child);
++		if (IS_ERR(*slot)) {
++			int err = PTR_ERR(*slot);
++
++			*slot = NULL;
++			if (err != -EPROBE_DEFER && err != -ENOENT && err != -EINVAL)
++				dev_warn(dev, "clock %s for dai %d: %d\n",
++					 name, id, err);
++		}
++		break;
++	}
++
++	return *slot;
++}
++
++static void q6i2s_disable_clocks(struct q6apm_lpass_dai_data *dai_data, int id)
++{
++	struct q6apm_dai_priv_data *priv = &dai_data->priv[id];
++
++	if (priv->mclk_enabled) {
++		clk_disable_unprepare(priv->mclk);
++		priv->mclk_enabled = false;
++	}
++	if (priv->bclk_enabled) {
++		clk_disable_unprepare(priv->bclk);
++		priv->bclk_enabled = false;
++	}
++}
++
++static int q6i2s_set_sysclk(struct snd_soc_dai *dai, int clk_id,
++			    unsigned int freq, int dir)
++{
++	struct q6apm_lpass_dai_data *dai_data = dev_get_drvdata(dai->dev);
++	struct q6apm_dai_priv_data *priv;
++	struct clk *sysclk;
++	bool *enabled;
++	int ret;
++
++	if (dai->id < 0 || dai->id >= APM_PORT_MAX)
++		return -EINVAL;
++
++	priv = &dai_data->priv[dai->id];
++	switch (clk_id) {
++	case LPAIF_MI2S_MCLK:
++		sysclk = q6i2s_get_clock(dai->dev, dai_data, dai->id, "mclk");
++		enabled = &priv->mclk_enabled;
++		break;
++	case LPAIF_MI2S_BCLK:
++		sysclk = q6i2s_get_clock(dai->dev, dai_data, dai->id, "bclk");
++		enabled = &priv->bclk_enabled;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	if (!sysclk)
++		return 0;
++	if (!freq)
++		return -EINVAL;
++
++	ret = clk_set_rate(sysclk, freq);
++	if (ret) {
++		dev_err(dai->dev, "Unable to set rate %u for sysclk %d: %d\n",
++			freq, clk_id, ret);
++		return ret;
++	}
++	if (*enabled)
++		return 0;
++
++	ret = clk_prepare_enable(sysclk);
++	if (ret) {
++		dev_err(dai->dev, "Unable to enable sysclk %d: %d\n", clk_id, ret);
++		return ret;
++	}
++	*enabled = true;
++	return 0;
++}
++
++static void q6i2s_lpass_dai_shutdown(struct snd_pcm_substream *substream,
++				     struct snd_soc_dai *dai)
++{
++	struct q6apm_lpass_dai_data *dai_data = dev_get_drvdata(dai->dev);
++
++	q6apm_lpass_dai_shutdown(substream, dai);
++	q6i2s_disable_clocks(dai_data, dai->id);
++}
++
+ static const struct snd_soc_dai_ops q6dma_ops = {
+ 	.prepare	= q6apm_lpass_dai_prepare,
+ 	.startup	= q6apm_lpass_dai_startup,
+@@ -304,9 +425,11 @@ static const struct snd_soc_dai_ops q6dma_ops = {
+ static const struct snd_soc_dai_ops q6i2s_ops = {
+ 	.prepare	= q6apm_lpass_dai_prepare,
+ 	.startup	= q6apm_lpass_dai_startup,
+-	.shutdown	= q6apm_lpass_dai_shutdown,
++	.shutdown	= q6i2s_lpass_dai_shutdown,
+ 	.set_channel_map  = q6dma_set_channel_map,
+ 	.hw_params        = q6dma_hw_params,
++	.set_fmt	= q6i2s_set_fmt,
++	.set_sysclk	= q6i2s_set_sysclk,
+ };
+ 
+ static const struct snd_soc_dai_ops q6hdmi_ops = {
+diff --git a/sound/soc/qcom/qdsp6/q6apm.h b/sound/soc/qcom/qdsp6/q6apm.h
+old mode 100644
+new mode 100755
+index 7ce08b401..75a5ab909
+--- a/sound/soc/qcom/qdsp6/q6apm.h
++++ b/sound/soc/qcom/qdsp6/q6apm.h
+@@ -16,7 +16,7 @@
+ #include <linux/soc/qcom/apr.h>
+ #include "audioreach.h"
+ 
+-#define APM_PORT_MAX		127
++#define APM_PORT_MAX		149
+ #define APM_PORT_MAX_AUDIO_CHAN_CNT 8
+ #define PCM_CHANNEL_NULL 0
+ #define PCM_CHANNEL_FL    1	/* Front left channel. */
+diff --git a/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c b/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c
+old mode 100644
+new mode 100755
+index 4eed54b07..ee3697485
+--- a/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c
++++ b/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c
+@@ -483,6 +483,34 @@ static struct snd_soc_dai_driver q6dsp_audio_fe_dais[] = {
+ 		},
+ 		.id = QUINARY_MI2S_TX,
+ 		.name = "QUIN_MI2S_TX",
++	}, {
++		.playback = {
++			.stream_name = "Senary MI2S Playback",
++			.rates = SNDRV_PCM_RATE_48000 | SNDRV_PCM_RATE_8000 |
++				 SNDRV_PCM_RATE_16000,
++			.formats = SNDRV_PCM_FMTBIT_S16_LE |
++				   SNDRV_PCM_FMTBIT_S32_LE,
++			.channels_min = 1,
++			.channels_max = 8,
++			.rate_min = 8000,
++			.rate_max = 48000,
++		},
++		.id = SENARY_MI2S_RX,
++		.name = "SEN_MI2S_RX",
++	}, {
++		.capture = {
++			.stream_name = "Senary MI2S Capture",
++			.rates = SNDRV_PCM_RATE_48000 | SNDRV_PCM_RATE_8000 |
++				 SNDRV_PCM_RATE_16000,
++			.formats = SNDRV_PCM_FMTBIT_S16_LE |
++				   SNDRV_PCM_FMTBIT_S24_LE,
++			.channels_min = 1,
++			.channels_max = 8,
++			.rate_min = 8000,
++			.rate_max = 48000,
++		},
++		.id = SENARY_MI2S_TX,
++		.name = "SEN_MI2S_TX",
+ 	},
+ 	Q6AFE_TDM_PB_DAI("Primary", 0, PRIMARY_TDM_RX_0),
+ 	Q6AFE_TDM_PB_DAI("Primary", 1, PRIMARY_TDM_RX_1),
+@@ -635,6 +663,7 @@ struct snd_soc_dai_driver *q6dsp_audio_ports_set_config(struct device *dev,
+ 			q6dsp_audio_fe_dais[i].ops = cfg->q6slim_ops;
+ 			break;
+ 		case QUINARY_MI2S_RX ... QUINARY_MI2S_TX:
++		case SENARY_MI2S_RX ... SENARY_MI2S_TX:
+ 		case PRIMARY_MI2S_RX ... QUATERNARY_MI2S_TX:
+ 			q6dsp_audio_fe_dais[i].ops = cfg->q6i2s_ops;
+ 			break;
+diff --git a/sound/soc/qcom/qdsp6/q6prm.h b/sound/soc/qcom/qdsp6/q6prm.h
+old mode 100644
+new mode 100755
+index a988a3208..bc5b9fa13
+--- a/sound/soc/qcom/qdsp6/q6prm.h
++++ b/sound/soc/qcom/qdsp6/q6prm.h
+@@ -3,6 +3,9 @@
+ #ifndef __Q6PRM_H__
+ #define __Q6PRM_H__
+ 
++#define LPAIF_MI2S_MCLK 1
++#define LPAIF_MI2S_BCLK 2
++
+ /* Clock ID for Primary I2S IBIT */
+ #define Q6PRM_LPASS_CLK_ID_PRI_MI2S_IBIT                          0x100
+ /* Clock ID for Primary I2S EBIT */
+diff --git a/sound/soc/qcom/sc8280xp.c b/sound/soc/qcom/sc8280xp.c
+old mode 100644
+new mode 100755
+index 02d6ccd26..5c13337e1
+--- a/sound/soc/qcom/sc8280xp.c
++++ b/sound/soc/qcom/sc8280xp.c
+@@ -13,6 +13,7 @@
+ #include <sound/jack.h>
+ #include <linux/input-event-codes.h>
+ #include "qdsp6/q6afe.h"
++#include "qdsp6/q6prm.h"
+ #include "common.h"
+ #include "sdw.h"
+ 
+@@ -30,6 +31,11 @@ static bool sc8280xp_is_tdm_dai(const struct snd_soc_dai *dai)
+ 	return dai->id >= PRIMARY_TDM_RX_0 && dai->id <= QUINARY_TDM_TX_7;
+ }
+ 
++static bool sc8280xp_is_mi2s_dai(const struct snd_soc_dai *dai)
++{
++	return dai->id == SENARY_MI2S_RX || dai->id == SENARY_MI2S_TX;
++}
++
+ static int sc8280xp_tdm_hw_params(struct snd_pcm_substream *substream,
+ 				  struct snd_pcm_hw_params *params)
+ {
+@@ -147,7 +153,7 @@ static void sc8280xp_snd_shutdown(struct snd_pcm_substream *substream)
+ 	struct sc8280xp_snd_data *pdata = snd_soc_card_get_drvdata(rtd->card);
+ 	struct sdw_stream_runtime *sruntime = pdata->sruntime[cpu_dai->id];
+ 
+-	if (sc8280xp_is_tdm_dai(cpu_dai))
++	if (sc8280xp_is_tdm_dai(cpu_dai) || sc8280xp_is_mi2s_dai(cpu_dai))
+ 		return;
+ 
+ 	pdata->sruntime[cpu_dai->id] = NULL;
+@@ -169,6 +175,13 @@ static int sc8280xp_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
+ 	channels->max = 2;
+ 	if (of_device_is_compatible(rtd->card->dev->of_node,
+ 				    "qcom,sm8450-sndcard") &&
++	    cpu_dai->id == SENARY_MI2S_RX) {
++		channels->min = 2;
++		channels->max = 2;
++		memset(fmt, 0, sizeof(*fmt));
++		snd_mask_set_format(fmt, SNDRV_PCM_FORMAT_S32_LE);
++	} else if (of_device_is_compatible(rtd->card->dev->of_node,
++				    "qcom,sm8450-sndcard") &&
+ 	    cpu_dai->id == TERTIARY_TDM_RX_0) {
+ 		/*
+ 		 * liuqin's four CS35L41 speakers use the vendor's 48 kHz,
+@@ -208,6 +221,28 @@ static int sc8280xp_snd_hw_params(struct snd_pcm_substream *substream,
+ 	if (sc8280xp_is_tdm_dai(cpu_dai))
+ 		return sc8280xp_tdm_hw_params(substream, params);
+ 
++	if (sc8280xp_is_mi2s_dai(cpu_dai)) {
++		int bclk_freq = params_rate(params) * params_channels(params) *
++				snd_pcm_format_width(params_format(params));
++		int mclk_freq = params_rate(params) * 256;
++		int ret;
++
++		ret = snd_soc_dai_set_fmt(cpu_dai, SND_SOC_DAIFMT_BP_FP);
++		if (ret && ret != -ENOTSUPP)
++			return ret;
++
++		ret = snd_soc_dai_set_sysclk(cpu_dai, LPAIF_MI2S_MCLK,
++					     mclk_freq, SND_SOC_CLOCK_OUT);
++		if (ret && ret != -ENOTSUPP)
++			return ret;
++
++		ret = snd_soc_dai_set_sysclk(cpu_dai, LPAIF_MI2S_BCLK,
++					     bclk_freq, SND_SOC_CLOCK_OUT);
++		if (ret && ret != -ENOTSUPP)
++			return ret;
++		return 0;
++	}
++
+ 	return qcom_snd_sdw_hw_params(substream, params, &pdata->sruntime[cpu_dai->id]);
+ }
+ 
+@@ -216,7 +251,7 @@ static int sc8280xp_snd_startup(struct snd_pcm_substream *substream)
+ 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
+ 	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+ 
+-	if (sc8280xp_is_tdm_dai(cpu_dai))
++	if (sc8280xp_is_tdm_dai(cpu_dai) || sc8280xp_is_mi2s_dai(cpu_dai))
+ 		return 0;
+ 
+ 	return qcom_snd_sdw_startup(substream);
+@@ -229,7 +264,7 @@ static int sc8280xp_snd_prepare(struct snd_pcm_substream *substream)
+ 	struct sc8280xp_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
+ 	struct sdw_stream_runtime *sruntime = data->sruntime[cpu_dai->id];
+ 
+-	if (sc8280xp_is_tdm_dai(cpu_dai))
++	if (sc8280xp_is_tdm_dai(cpu_dai) || sc8280xp_is_mi2s_dai(cpu_dai))
+ 		return 0;
+ 
+ 	return qcom_snd_sdw_prepare(substream, sruntime,
+@@ -243,7 +278,7 @@ static int sc8280xp_snd_hw_free(struct snd_pcm_substream *substream)
+ 	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+ 	struct sdw_stream_runtime *sruntime = data->sruntime[cpu_dai->id];
+ 
+-	if (sc8280xp_is_tdm_dai(cpu_dai))
++	if (sc8280xp_is_tdm_dai(cpu_dai) || sc8280xp_is_mi2s_dai(cpu_dai))
+ 		return 0;
+ 
+ 	return qcom_snd_sdw_hw_free(substream, sruntime,
