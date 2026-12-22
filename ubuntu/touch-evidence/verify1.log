@@ -1,0 +1,58 @@
+1792081514.516 ACCEPT 1 TL target=(80,80) click=(69,71)
+1792081514.634 CLICK 1 TL target=(80,80) click=(69,71) dxy=(-11,-9) [ 1623.586106] p60-thp-input spi0.0: p60thp: TOUCH release
+1792081515.592 ACCEPT 2 TC target=(610,80) click=(621,73)
+1792081515.710 CLICK 2 TC target=(610,80) click=(621,73) dxy=(+11,-7) [ 1624.714086] p60-thp-input spi0.0: p60thp: TOUCH release
+1792081517.012 ACCEPT 3 TR target=(1140,80) click=(1167,86)
+1792081517.130 CLICK 3 TR target=(1140,80) click=(1167,86) dxy=(+27,+6) [ 1625.994171] p60-thp-input spi0.0: p60thp: TOUCH sumw=1038 cx=1 cy=16 x=1168 y=87
+1792081518.630 ACCEPT 4 ML target=(80,1350) click=(59,1325)
+1792081518.747 CLICK 4 ML target=(80,1350) click=(59,1325) dxy=(-21,-25) [ 1627.730148] p60-thp-input spi0.0: p60thp: TOUCH release
+1792081519.691 ACCEPT 5 C target=(610,1350) click=(632,1354)
+1792081519.809 CLICK 5 C target=(610,1350) click=(632,1354) dxy=(+22,+4) [ 1628.671652] p60-thp-input spi0.0: p60thp: TOUCH sumw=503 cx=19 cy=8 x=633 y=1355
+1792081520.867 ACCEPT 6 MR target=(1140,1350) click=(1182,1354)
+1792081520.985 CLICK 6 MR target=(1140,1350) click=(1182,1354) dxy=(+42,+4) [ 1629.848557] p60-thp-input spi0.0: p60thp: TOUCH sumw=322 cx=19 cy=16 x=1183 y=1355
+1792081522.603 ACCEPT 7 BL target=(80,2620) click=(67,2626)
+1792081522.722 CLICK 7 BL target=(80,2620) click=(67,2626) dxy=(-13,+6) [ 1631.702070] p60-thp-input spi0.0: p60thp: TOUCH release
+1792081523.730 ACCEPT 8 BC target=(610,2620) click=(613,2611)
+1792081523.849 CLICK 8 BC target=(610,2620) click=(613,2611) dxy=(+3,-9) [ 1632.830078] p60-thp-input spi0.0: p60thp: TOUCH release
+1792081524.785 CLICK 9 BR target=(1140,2620) click=(1169,2628) dxy=(+29,+8) [ 1633.790091] p60-thp-input spi0.0: p60thp: TOUCH release
+===DMESG===
+[ 1330.383158] p60-thp-input spi0.0: p60thp: TOUCH sumw=865 cx=5 cy=0 x=156 y=0
+[ 1330.406650] p60-thp-input spi0.0: p60thp: TOUCH release
+[ 1331.518984] p60-thp-input spi0.0: p60thp: TOUCH sumw=845 cx=5 cy=8 x=156 y=1542
+[ 1331.671034] p60-thp-input spi0.0: p60thp: TOUCH release
+[ 1334.050805] p60-thp-input spi0.0: p60thp: TOUCH sumw=878 cx=23 cy=0 x=719 y=0
+[ 1334.178654] p60-thp-input spi0.0: p60thp: TOUCH sumw=612 cx=22 cy=0 x=688 y=0
+[ 1334.202667] p60-thp-input spi0.0: p60thp: TOUCH release
+[ 1335.004119] p60-thp-input spi0.0: p60thp: TOUCH sumw=1587 cx=23 cy=8 x=719 y=1542
+[ 1335.128782] p60-thp-input spi0.0: p60thp: TOUCH release
+[ 1337.435659] p60-thp-input spi0.0: p60thp: TOUCH sumw=1202 cx=1 cy=1 x=31 y=192
+[ 1337.458140] p60-thp-input spi0.0: p60thp: TOUCH sumw=1757 cx=1 cy=2 x=31 y=385
+[ 1337.554525] p60-thp-input spi0.0: p60thp: TOUCH release
+[ 1338.952860] p60-thp-input spi0.0: p60thp: TOUCH sumw=1069 cx=2 cy=9 x=62 y=1735
+[ 1339.027618] p60-thp-input spi0.0: p60thp: TOUCH sumw=1806 cx=2 cy=8 x=62 y=1542
+[ 1339.079015] p60-thp-input spi0.0: p60thp: TOUCH release
+[ 1623.492174] p60-thp-input spi0.0: p60thp: TOUCH sumw=1512 cx=1 cy=0 x=70 y=72
+[ 1623.538192] p60-thp-input spi0.0: p60thp: TOUCH sumw=1628 cx=1 cy=1 x=73 y=81
+[ 1623.562079] p60-thp-input spi0.0: p60thp: TOUCH sumw=1520 cx=1 cy=0 x=66 y=75
+[ 1623.586106] p60-thp-input spi0.0: p60thp: TOUCH release
+[ 1624.571578] p60-thp-input spi0.0: p60thp: TOUCH sumw=491 cx=1 cy=8 x=622 y=74
+[ 1624.594129] p60-thp-input spi0.0: p60thp: TOUCH sumw=1291 cx=0 cy=8 x=614 y=61
+[ 1624.714086] p60-thp-input spi0.0: p60thp: TOUCH release
+[ 1625.994171] p60-thp-input spi0.0: p60thp: TOUCH sumw=1038 cx=1 cy=16 x=1168 y=87
+[ 1626.163204] p60-thp-input spi0.0: p60thp: TOUCH release
+[ 1627.610735] p60-thp-input spi0.0: p60thp: TOUCH sumw=1344 cx=19 cy=0 x=60 y=1326
+[ 1627.730148] p60-thp-input spi0.0: p60thp: TOUCH release
+[ 1628.671652] p60-thp-input spi0.0: p60thp: TOUCH sumw=503 cx=19 cy=8 x=633 y=1355
+[ 1628.814408] p60-thp-input spi0.0: p60thp: TOUCH release
+[ 1629.848557] p60-thp-input spi0.0: p60thp: TOUCH sumw=322 cx=19 cy=16 x=1183 y=1355
+[ 1629.994638] p60-thp-input spi0.0: p60thp: TOUCH release
+[ 1631.583682] p60-thp-input spi0.0: p60thp: TOUCH sumw=1313 cx=37 cy=0 x=68 y=2628
+[ 1631.606092] p60-thp-input spi0.0: p60thp: TOUCH sumw=1646 cx=37 cy=1 x=75 y=2624
+[ 1631.679619] p60-thp-input spi0.0: p60thp: TOUCH sumw=1299 cx=37 cy=0 x=62 y=2622
+[ 1631.702070] p60-thp-input spi0.0: p60thp: TOUCH release
+[ 1632.711579] p60-thp-input spi0.0: p60thp: TOUCH sumw=593 cx=37 cy=8 x=614 y=2613
+[ 1632.830078] p60-thp-input spi0.0: p60thp: TOUCH release
+[ 1633.647603] p60-thp-input spi0.0: p60thp: TOUCH sumw=618 cx=37 cy=16 x=1170 y=2630
+[ 1633.718645] p60-thp-input spi0.0: p60thp: TOUCH sumw=1155 cx=38 cy=16 x=1152 y=2634
+[ 1633.767465] p60-thp-input spi0.0: p60thp: TOUCH sumw=1015 cx=37 cy=16 x=1158 y=2630
+[ 1633.790091] p60-thp-input spi0.0: p60thp: TOUCH release

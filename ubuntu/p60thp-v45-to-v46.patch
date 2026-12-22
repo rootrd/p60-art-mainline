@@ -1,0 +1,124 @@
+--- /mnt/o/agent-tmp/p60-art-mainline/src/p60thp_v45/p60thp_input.c	2026-12-20 17:04:47.964957000 +0800
++++ /mnt/o/agent-tmp/p60-art-mainline/src/p60thp_v46/p60thp_input.c	2026-12-22 21:04:21.964756800 +0800
+@@ -70,8 +70,13 @@
+ MODULE_PARM_DESC(use_irq, "Try GPIO56 IRQ in addition to polling");
+ 
+ #define P60_GRID_W 40
+-#define P60_GRID_ROWS 15
+-#define P60_GRID_N 600
++#define P60_GRID_ROWS 18
++#define P60_GRID_N 720
++#define P60_GRID_OFFSET 4 /* int16 payload offset: 4 metadata words precede grid */
++#define P60_GRID_RAW_MIN 5000
++#define P60_GRID_RAW_MAX 30000
++#define P60_SCREEN_W 1220
++#define P60_SCREEN_H 2700
+ 
+ struct p60thp_dev {
+ 	struct spi_device *spi;
+@@ -95,6 +100,7 @@
+ 	int touching;
+ 	int touch_seq;
+ 	int last_cx, last_cy;
++	u8 dbg_buf[P60THP_FRAME_MAX];
+ 	struct debugfs_blob_wrapper dbg_blob;
+ 	struct dentry *dbg_file;
+ };
+@@ -283,33 +289,62 @@
+ {
+ 	s16 *v = (s16 *)(p->rx + 4);
+ 	int j, sumw = 0, sumx = 0, sumy = 0;
++	int touch;
+ 
+-	if (p->rx[1] != 0xc0 || plen < 4 + P60_GRID_N * 2)
++	if (p->rx[1] != 0xc0 ||
++	    plen < (P60_GRID_OFFSET + P60_GRID_N) * 2)
+ 		return;
+ 	if (p->grid_n < 100) {
+-		for (j = 0; j < P60_GRID_N; j++)
+-			p->grid_base[j] += v[j];
++		for (j = 0; j < P60_GRID_N; j++) {
++			int raw = v[P60_GRID_OFFSET + j];
++			if (raw < P60_GRID_RAW_MIN || raw > P60_GRID_RAW_MAX)
++				continue;
++			p->grid_base[j] += raw;
++		}
+ 		p->grid_n++;
+ 		if (p->grid_n == 100) {
+ 			for (j = 0; j < P60_GRID_N; j++)
+ 				p->grid_base[j] /= 100;
+-			dev_info(&p->spi->dev, "p60thp: touch grid baseline ready (40x19)\n");
++			dev_info(&p->spi->dev, "p60thp: touch grid baseline ready (40x18, offset=%d)\n",
++				 P60_GRID_OFFSET);
+ 		}
+ 		return;
+ 	}
+ 	for (j = 0; j < P60_GRID_N; j++) {
+-		int w = p->grid_base[j] - v[j];
+-		if (w > 80) {
++		int raw = v[P60_GRID_OFFSET + j];
++		int w;
++
++		if (raw < P60_GRID_RAW_MIN || raw > P60_GRID_RAW_MAX)
++			continue;
++		w = p->grid_base[j] - raw;
++		if (w > 60 && w < 4000) {
+ 			sumw += w;
+ 			sumx += w * (j % P60_GRID_W);
+ 			sumy += w * (j / P60_GRID_W);
+ 		}
+ 	}
+-	if (!p->touching) { for (j = 0; j < P60_GRID_N; j++) p->grid_base[j] += (v[j] - p->grid_base[j]) >> 5; }
+-	if ((p->touching && sumw > 150) || (!p->touching && sumw > 300)) {
++	if (!p->touching) {
++		for (j = 0; j < P60_GRID_N; j++) {
++			int raw = v[P60_GRID_OFFSET + j];
++			if (raw < P60_GRID_RAW_MIN || raw > P60_GRID_RAW_MAX)
++				continue;
++			p->grid_base[j] += (raw - p->grid_base[j]) >> 5;
++		}
++	}
++	touch = p->touching ? (sumw > 100) : (sumw > 240);
++	if (touch) {
+ 		int cx = sumx / sumw, cy = sumy / sumw;
+-		int x = cx * 1220 / (P60_GRID_W - 1);
+-		int y = cy * 2700 / (P60_GRID_ROWS - 1);
++		/* raw column -> screen Y, raw row -> screen X (15/16 confirmed). */
++		int x = (sumy * P60_SCREEN_W + sumw * 17 / 2) / (sumw * 17);
++		int y = (sumx * P60_SCREEN_H + sumw * 39 / 2) / (sumw * 39);
++		if (x < 0)
++			x = 0;
++		if (x >= P60_SCREEN_W)
++			x = P60_SCREEN_W - 1;
++		if (y < 0)
++			y = 0;
++		if (y >= P60_SCREEN_H)
++			y = P60_SCREEN_H - 1;
+ 		if (!p->touching) p->touch_seq++;
+ 		if (!p->touching || cx != p->last_cx || cy != p->last_cy) {
+ 			dev_info(&p->spi->dev, "p60thp: TOUCH sumw=%d cx=%d cy=%d x=%d y=%d\n", sumw, cx, cy, x, y);
+@@ -396,6 +431,7 @@
+ 			dev_info(&p->spi->dev, "p60thp: non-marker poll=%lu head=%16phN\n", p->polls, p->rx);
+ 		goto out;
+ 	}
++	memcpy(p->dbg_buf, p->rx, P60THP_FRAME_MAX);
+ 	if (p->rx[1] == 0x00 && p->rx[2] == 0 && p->rx[3] == 0) {
+ 		p->idle++;
+ 	} else {
+@@ -549,7 +585,7 @@
+ 	}
+ 	dev_info(&spi->dev, "p60thp: bound input name=%s cfg_len=%u poll_ms=%d\n",
+ 		 p->input->name, p->cfg_len, poll_ms);
+-	p->dbg_blob.data = p->rx;
++	p->dbg_blob.data = p->dbg_buf;
+ 	p->dbg_blob.size = P60THP_FRAME_MAX;
+ 	p->dbg_file = debugfs_create_blob("p60thp_frame", 0444, NULL, &p->dbg_blob);
+ 	if (IS_ERR(p->dbg_file)) { dev_info(&spi->dev, "p60thp: debugfs blob err %ld\n", PTR_ERR(p->dbg_file)); p->dbg_file = NULL; }
+@@ -584,4 +620,4 @@
+ };
+ module_spi_driver(p60thp_driver);
+ MODULE_LICENSE("GPL");
+-MODULE_DESCRIPTION("P60 SM8450 Synaptics S3911 input driver (v43 + report enable/IRQ experiment)");
+\ No newline at end of file
++MODULE_DESCRIPTION("P60 SM8450 Synaptics S3911 input driver (v46 full 40x18 grid)");
+\ No newline at end of file

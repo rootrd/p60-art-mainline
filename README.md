@@ -4,7 +4,7 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 
 ## ⚠️ 2026-12-22 最新状态（先看这个）
 
-**当前手机仍跑 Ubuntu 24.04 + d428 (DRM=m) 内核，但用 no-DRM 的 USB-only 路径恢复了 USB，并完成了音频播放/采集、蓝牙控制器与 BlueZ 用户态、ADC/电池和 SLPI/SSC 传感器。**
+**当前手机仍跑 Ubuntu 24.04 + d428 (DRM=m) 内核，但用 no-DRM 的 USB-only 路径恢复了 USB，并完成了音频播放/采集、蓝牙控制器与 BlueZ 用户态、ADC/电池、SLPI/SSC 传感器和全屏触控。**
 
 - ✅ 显示：simplefb + Xorg fbdev 1220x2700（`/dev/fb0`，无 `/dev/dri`）；未加载 DRM/AUX
 - ✅ USB：USB-only QMP（`typec → qmp-usbc → qmp-combo`，不依赖 DRM）+ RNDIS/ACM gadget；UDC `a600000.usb`，`usb0=192.168.42.1/24`，USB SSH 已验证
@@ -13,12 +13,13 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 - ✅ 电池/充电与 ADC/thermal：`p60-power-adc.service` 自动恢复；电池状态/容量/电压/电流/USB online、19 路 IIO、37 个 thermal 节点
 - ✅ 蓝牙：WCN6855 UART `serial@894000` @3.2Mbps + QCA 固件下载完成；`hci0`、BD_ADDR `01:00:00:00:60:02`，HCI 命令与 LE scan 成功；**BlueZ 5.72 已安装并自启，adapter powered，真实扫描发现 4 台设备**；未对陌生设备配对
 - ✅ SLPI/SSC 传感器：`remoteproc1` running（`qcom/sm8450/slpi.mdt`）+ FastRPC + `hexagonrpcd`；`accel`、`gyro`、`ambient_light`、`mag` 均读到真实样本；`proximity` 流可接受但静止状态为 on-change 无事件
-- 🟡 触控：当前仍只有中央有效区；边缘问题未解决
+- ✅ 触控：**`p60thp_input` v46 全屏 40×18 网格修复**；修正 4 字节偏移/15→18 行截断/横竖轴映射/CTM，四角四边中心 9/9 验收通过，冷启动自动加载
 - ❌ 相机 CAMSS、Modem、GPU/DRM 显示栈仍未恢复
 
-**下一目标建议见 [NEXT_TARGETS_20261222.md](NEXT_TARGETS_20261222.md)**：首选触控边缘/全屏坐标；蓝牙配对需指定可信设备；SLPI proximity 需现场遮挡触发；GPU/DRM 列为高价值高风险后续项。
+**下一目标建议见 [NEXT_TARGETS_20261222.md](NEXT_TARGETS_20261222.md)**：触控全屏已完成；下一步蓝牙真实配对需指定可信设备；SLPI proximity 需现场遮挡触发；GPU/DRM 列为高价值高风险后续项。
 
 完整当前状态见 **[STATUS_20261222_ubuntu_usb_audio_bt_slpi.md](STATUS_20261222_ubuntu_usb_audio_bt_slpi.md)**；本轮详细记录：
+- [P60_TOUCH_FULL_GRID_FIX_2026-12-22.md](P60_TOUCH_FULL_GRID_FIX_2026-12-22.md) — 触控全屏 40×18 修复、9 点验收与冷启动固化
 - [P60_AUDIO_BT_SENSORS_ONE_SHOT_2026-12-22.md](P60_AUDIO_BT_SENSORS_ONE_SHOT_2026-12-22.md) — 音频播放/BlueZ/传感器一次打通
 - [P60_USB_ONLY_QMP_PERSIST_2026-12-22.md](P60_USB_ONLY_QMP_PERSIST_2026-12-22.md)
 - [P60_AUDIO_VA_DMIC_PERSIST_2026-12-22.md](P60_AUDIO_VA_DMIC_PERSIST_2026-12-22.md)
@@ -36,7 +37,7 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 - ❌ USB / 音频 / ADC / SLPI / 蓝牙 / SSC / 相机 当时均未恢复
 - 为了不让 drm 自动加载（加载后 simplefb 画面会冻结），`/lib/modules` 已挪到 `/lib/modules.off`，并拉黑 qmp-combo/typec/aux_bridge
 
-**仍然欢迎帮助的问题**：触控边缘有效区、drm 加载导致 simplefb 冻结、a6d8 Xorg OOM、GPU/DRM 显示栈恢复。
+**仍然欢迎帮助的问题**：drm 加载导致 simplefb 冻结、a6d8 Xorg OOM、GPU/DRM 显示栈恢复（触控边缘/全屏问题已于 2026-12-22 修复）。
 → 详细见 **[STATUS_20261220_ubuntu_touch_help_wanted.md](STATUS_20261220_ubuntu_touch_help_wanted.md)**（复现/证据/猜想都在里面，欢迎 issue / PR）
 
 
@@ -56,7 +57,7 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 - ❌ SSC sensor userspace, Camera CAMSS — pending/limited by mainline support
 
 ## Key docs
-- `STATUS_20261222_ubuntu_usb_audio_bt_slpi.md` — 2026-12-22 当前状态（USB/音频/蓝牙/SLPI 固化）
+- `STATUS_20261222_ubuntu_usb_audio_bt_slpi.md` — 2026-12-22 当前状态（USB/音频/蓝牙/SLPI/触控固化）
 - `NEXT_TARGETS_20261222.md` — 下一阶段硬件目标与推荐顺序
 - `P60_AUDIO_BT_SENSORS_ONE_SHOT_2026-12-22.md` — 音频播放 + BlueZ + 传感器一次打通
 - `P60_USB_ONLY_QMP_PERSIST_2026-12-22.md` — USB-only QMP 固化
@@ -73,7 +74,7 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 - `round58_touch_working_20261219.md` — touch decode & evdev verified
 - `round54_touch_report_enable_20261218.md` — touch enable-report experiments
 - `openharmony7_port_feasibility_20261219.md` — OpenHarmony 7 port research
-- `src/` — latest WSL driver source trees (p60thp_v45 = working touch, p60bttry, p60gputry, p60slpitry, p60powertry, p60aliascan, p60thp_v44dbg)
+- `src/` — latest WSL driver source trees (p60thp_v46 = full-screen touch, p60thp_v45 = previous touch, p60bttry, p60gputry, p60slpitry, p60powertry, p60aliascan, p60thp_v44dbg)
 
 ## Device tree overlays / boot model
 P60 boots the kernel as EFI BOOTAA64.EFI from the `cache` vfat partition. Runtime DT overlays are applied by small modules built in `src/`: display/gpu (p60gputry), power (p60powertry: pmic-glink), SLPI (p60slpitry), BT UART18 (p60bttry), touch (p60thpovl in docs), ADC v44, etc. Latest audio overlay `p60audioout` adds TFA9874 i2c node + p60-snd card + Senry MI2S bclk child.

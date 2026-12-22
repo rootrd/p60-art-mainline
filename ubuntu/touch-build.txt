@@ -1,0 +1,56 @@
+P60 Art touch driver v46 build and verification notes (2026-12-22)
+
+Source:
+  src/p60thp_v46/p60thp_input.c
+  ubuntu/p60thp-v45-to-v46.patch (diff from src/p60thp_v45/p60thp_input.c)
+  ubuntu/p60-touch-cal.sh (identity CTM)
+  ubuntu/p60-touch-survey.py, ubuntu/p60-touch-verify.py, ubuntu/p60-touch-verify5.py
+
+Kernel:
+  6.17.0-rc1-gc25f056e0c20-dirty
+  kernel build dir: /mnt/o/agent-tmp/p60-usb-split-build
+  Toolchain: Ubuntu clang 18.1.3 (LLVM=1) + lld 18.0.3
+  (ld.lld path used locally:
+   /root/Android/Sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld)
+
+Build command:
+  make -C /mnt/o/agent-tmp/p60-usb-split-build \
+    M=/mnt/o/agent-tmp/p60-touch-work/p60thp_v46 \
+    ARCH=arm64 LLVM=1 \
+    LD=/root/Android/Sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld \
+    KBUILD_MODPOST_WARN=1 modules
+
+Module binary:
+  ubuntu/touch-modules/p60thp_input.ko
+  SHA-256 4761d2ae54adf482eed4fef250454dcb924ad85eba40bcdc695152f82bf9c3a7
+  vermagic 6.17.0-rc1-gc25f056e0c20-dirty SMP preempt mod_unload aarch64
+
+Device deployment:
+  /opt/p60touch/p60thp_input.ko            (v46)
+  /opt/p60touch/p60thp_input.ko.v45.20261222 (backup)
+  /usr/local/sbin/p60-touch-cal.sh         SHA-256 cffc94516b5b8aab0f9e17f6fae2d07d72867da5e05f5d6ed967b54f928b93c2
+  Loaded by existing p60-touch.service:
+    insmod /opt/p60touch/p60thp_input.ko poll_ms=20 get_config=0
+
+Raw frame facts:
+  1594 bytes total; header a5 c0 36 06; payload 795 int16 (<795h at +4)
+  vals[0:4] metadata (7,0,32,0)
+  vals[4:724] valid 40x18 = 720 capacitance cells (idle ~18,600..19,500)
+  vals[724:795] wild ±32k trailing words, ignored
+  screen X = raw_row * 1220 / 17   (raw_row 0..17)
+  screen Y = raw_col * 2700 / 39   (raw_col 0..39)
+  touch weights: 60 < (baseline - raw) < 4000; start threshold 240, hold 100
+  debugfs now copies completed frame to separate dbg_buf to avoid memset/SPI race
+
+Verification:
+  Pre-reboot live 9-point verify (/root/p60_touch_verify.log -> verify1.log):
+    all 9 targets TL/TC/TR/ML/C/MR/BL/BC/BR clicked near target;
+    max |dxy| = 42 px (one cell ~70 px), mean bias ~+10 px X, -2 px Y.
+  Cold boot boot_id 9f51b3f6-9f57-4061-985f-374af465d030:
+    p60-touch.service active; p60thp_input loaded; dmesg
+    "touch grid baseline ready (40x18, offset=4)";
+    p60-touch-cal.service set identity CTM;
+    /dev/fb0 present; /dev/dri absent; all core services active.
+  After cold boot user tapped all 5 verification targets (corners + center);
+  device was then moved to charger and became unreachable, so
+  /root/p60_touch_verify5.log fetch is still pending next USB connection.
