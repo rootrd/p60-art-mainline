@@ -20,6 +20,7 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 
 完整当前状态见 **[STATUS_20261222_ubuntu_usb_audio_bt_slpi.md](STATUS_20261222_ubuntu_usb_audio_bt_slpi.md)**；本轮详细记录：
 - [P60_TOUCH_FULL_GRID_FIX_2026-12-22.md](P60_TOUCH_FULL_GRID_FIX_2026-12-22.md) — 触控全屏 40×18 修复、9 点验收与冷启动固化
+- [P60_DRM_GPU_SPLIT_PLAN_2026-12-22.md](P60_DRM_GPU_SPLIT_PLAN_2026-12-22.md) — DRM/GPU 依赖拆分与逐项 bring-up 计划（阶段 0–7）
 - [P60_AUDIO_BT_SENSORS_ONE_SHOT_2026-12-22.md](P60_AUDIO_BT_SENSORS_ONE_SHOT_2026-12-22.md) — 音频播放/BlueZ/传感器一次打通
 - [P60_USB_ONLY_QMP_PERSIST_2026-12-22.md](P60_USB_ONLY_QMP_PERSIST_2026-12-22.md)
 - [P60_AUDIO_VA_DMIC_PERSIST_2026-12-22.md](P60_AUDIO_VA_DMIC_PERSIST_2026-12-22.md)

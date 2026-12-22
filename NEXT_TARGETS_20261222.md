@@ -16,7 +16,8 @@
 - 验收：proximity 至少出现 near/far 变化事件；不破坏既有传感器。
 - 风险：低；只需复用 `/opt/p60slpi/tools/` 脚本。注意冷启动后等待约 1 分钟再查询。
 
-### 3. GPU / DRM 显示栈 —— 高价值高风险
+### 3. GPU / DRM 显示栈 —— 高价值高风险（已记录拆分计划）
+- 拆分计划见 `P60_DRM_GPU_SPLIT_PLAN_2026-12-22.md`：阶段 0 基线隔离 → 1 共享依赖解耦 → 2 固件/SCM 链 → 3 时钟/供电/SMMU/DT → 4 CPU dumb buffer 的可见 KMS → 5 GPU-only render node → 6 GPU+KMS → 7 背光/DP。
 - 现状：simplefb + Xorg fbdev 正常；加载 DRM 会冻结物理画面；历史 Debian + DRM=y 曾初始化 Adreno 730/GMU。
 - 目标：先在可回滚的单独启动配置/实验核中定位 DRM 与 simplefb 冲突，再验证 DRM modeset、GPU firmware/GMU 与真实 render workload。
 - 验收：不冻结当前 simplefb；`/dev/dri/card0`、GPU initialized、真实 3D/render workload；保留 USB/串口/WiFi 回退。
