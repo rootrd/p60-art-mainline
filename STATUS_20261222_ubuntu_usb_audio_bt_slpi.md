@@ -4,6 +4,8 @@
 > 基线：simplefb + Xorg fbdev，1220x2700；`/dev/dri` 不存在
 > 所有改动均未修改 `/lib/modules.off`、`/etc/modprobe.d/p60-nodrm.conf`，未刷写启动分区。
 
+> **2026-12-23 更新**：SLPI proximity 遮挡触发已验证（msg769 `raw_adc` 基线 ~541→遮挡 654–810→松开 453–509，`near_far` 仍 0），报告 `P60_SLPI_PROXIMITY_TRIGGER_2026-12-22.md`；蓝牙 HCI/扫描正常但外部不可见，排查显示扩展广播命令成功却无空中包，GPIO82 实为 SW_CTRL input（不可强制输出高），已排除 NVM/固件/电源轨/地址/WiFi 关联，详见 `P60_BLUETOOTH_RF_TX_INVESTIGATION_2026-12-23.md`。设备曾因 WiFi 卸载实验离线，恢复后需检查 WiFi/BT 服务并恢复原厂 firmware/NVM。
+
 ## 已恢复并开机自启
 
 | 子系统 | 状态 | 关键产物/证据 |

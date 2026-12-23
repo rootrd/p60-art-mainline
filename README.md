@@ -1,18 +1,20 @@
 # P60 Art (MNA-AL00A / SM8475) — mainline Linux full-driver bring-up
 
-Private working archive: docs, patches, evidence, driver sources and small module binaries from the P60 Art mainline port (2026-12-15 → 2026-12-22).
+Private working archive: docs, patches, evidence, driver sources and small module binaries from the P60 Art mainline port (2026-12-15 → 2026-12-23).
 
-## ⚠️ 2026-12-22 最新状态（先看这个）
+## ⚠️ 2026-12-23 最新状态（先看这个）
 
-**当前手机仍跑 Ubuntu 24.04 + d428 (DRM=m) 内核，但用 no-DRM 的 USB-only 路径恢复了 USB，并完成了音频播放/采集、蓝牙控制器与 BlueZ 用户态、ADC/电池、SLPI/SSC 传感器和全屏触控。**
+**SLPI proximity 遮挡触发已验证（msg769 `raw_adc` 基线 ~541 → 遮挡 654–810 → 松开 453–509；`near_far` 仍为 0）；蓝牙“可扫描但对外不可见”已收敛到射频发射侧（HCI 广播命令成功但空中无包），仍需 P60 射频前端/BDF 或硬件排查。详见 [P60_BLUETOOTH_RF_TX_INVESTIGATION_2026-12-23.md](P60_BLUETOOTH_RF_TX_INVESTIGATION_2026-12-23.md) 与 [P60_SLPI_PROXIMITY_TRIGGER_2026-12-22.md](P60_SLPI_PROXIMITY_TRIGGER_2026-12-22.md)。**
+
+**2026-12-22 基线：手机跑 Ubuntu 24.04 + d428 (DRM=m) 内核，用 no-DRM 的 USB-only 路径恢复 USB，完成音频播放/采集、蓝牙控制器与 BlueZ 用户态、ADC/电池、SLPI/SSC 传感器和全屏触控。**
 
 - ✅ 显示：simplefb + Xorg fbdev 1220x2700（`/dev/fb0`，无 `/dev/dri`）；未加载 DRM/AUX
 - ✅ USB：USB-only QMP（`typec → qmp-usbc → qmp-combo`，不依赖 DRM）+ RNDIS/ACM gadget；UDC `a600000.usb`，`usb0=192.168.42.1/24`，USB SSH 已验证
 - ✅ 音频采集：ADSP/q6/APR + `SM8450HDK` 声卡；VA DMIC0 录音非零 PCM（4800 帧，peak 3144/21165，nonzero 4598/4769）
 - ✅ 音频播放：**TFA9874 (I2C 0x34, rev 0x0c74) + Senary MI2S (LPI I2S2, SD1)**；48 kHz / S32_LE / 2ch，BCLK 3.072 MHz；1 kHz 播放由 VA DMIC 回采到 1000 Hz 主峰 139.4（底噪 1.6）
 - ✅ 电池/充电与 ADC/thermal：`p60-power-adc.service` 自动恢复；电池状态/容量/电压/电流/USB online、19 路 IIO、37 个 thermal 节点
-- ✅ 蓝牙：WCN6855 UART `serial@894000` @3.2Mbps + QCA 固件下载完成；`hci0`、BD_ADDR `01:00:00:00:60:02`，HCI 命令与 LE scan 成功；**BlueZ 5.72 已安装并自启，adapter powered，真实扫描发现 4 台设备**；未对陌生设备配对
-- ✅ SLPI/SSC 传感器：`remoteproc1` running（`qcom/sm8450/slpi.mdt`）+ FastRPC + `hexagonrpcd`；`accel`、`gyro`、`ambient_light`、`mag` 均读到真实样本；`proximity` 流可接受但静止状态为 on-change 无事件
+- 🟡 蓝牙：WCN6855 UART `serial@894000` @3.2Mbps + QCA 固件下载完成；`hci0`、BD_ADDR `01:00:00:00:60:02`，HCI 命令、LE scan 与扩展广播 HCI 命令全部成功；**BlueZ 5.72 已安装并自启，adapter powered，真实扫描发现多台设备**；但 PC/手机/Pad 均收不到 P60 广播/Inquiry 响应（已排除 GPIO82/XO/2.8V 天线开关/NVM/固件/地址/ WiFi 关联），TX 射频通路待查
+- ✅ SLPI/SSC 传感器：`remoteproc1` running（`qcom/sm8450/slpi.mdt`）+ FastRPC + `hexagonrpcd`；`accel`、`gyro`、`ambient_light`、`mag` 均读到真实样本；**`proximity` msg769 遮挡触发已验证：静止 raw_adc ≈541，遮挡 654–810，松开 453–509；`near_far` 仍 0**
 - ✅ 触控：**`p60thp_input` v46 全屏 40×18 网格修复**；修正 4 字节偏移/15→18 行截断/横竖轴映射/CTM，四角四边中心 9/9 验收通过，冷启动自动加载
 - ❌ 相机 CAMSS、Modem、GPU/DRM 显示栈仍未恢复
 
@@ -25,6 +27,8 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 - [P60_USB_ONLY_QMP_PERSIST_2026-12-22.md](P60_USB_ONLY_QMP_PERSIST_2026-12-22.md)
 - [P60_AUDIO_VA_DMIC_PERSIST_2026-12-22.md](P60_AUDIO_VA_DMIC_PERSIST_2026-12-22.md)
 - [P60_BLUETOOTH_WCN6855_PERSIST_2026-12-22.md](P60_BLUETOOTH_WCN6855_PERSIST_2026-12-22.md)
+- [P60_BLUETOOTH_RF_TX_INVESTIGATION_2026-12-23.md](P60_BLUETOOTH_RF_TX_INVESTIGATION_2026-12-23.md) — 蓝牙对外不可见排查（GPIO82 语义/电源轨/NVM/固件/PC 抓包）
+- [P60_SLPI_PROXIMITY_TRIGGER_2026-12-22.md](P60_SLPI_PROXIMITY_TRIGGER_2026-12-22.md) — SLPI proximity 遮挡触发证据与脚本
 - [P60_SLPI_SSC_SENSOR_PERSIST_2026-12-22.md](P60_SLPI_SSC_SENSOR_PERSIST_2026-12-22.md)
 - 设备侧脚本/unit/补丁/小模块在 `ubuntu/`（音频播放补丁 `ubuntu/p60-senary-mi2s-tfa9874.patch`、拓扑 patch、`p60audioout.dts`、`audio-modules/`）
 
