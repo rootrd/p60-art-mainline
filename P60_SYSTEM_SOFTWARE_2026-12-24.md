@@ -68,12 +68,19 @@
 - `/usr/local/bin/plyra-preview-start.sh` 优先顺序：`preview-quantum-full` → `preview-quantum-term` → `preview-quantum` → `preview`（全部保留回退）。
 - **未做**：`--linux-apps`（Rust/Smithay + Wayland/Pixman/xkbcommon 交叉 Toolchain 未搭建，设备无 Rust；标为下一步）。`--pin` 为实验性本地 UI PIN，不替代系统会话锁。
 
-## 5. 冷启动与注意事项
+## 5. 冷启动复验与注意事项
 
-- 移动 `/opt` 与 `/root/p60displaytry` 到 `/data` 后尚未做一次完整冷启动复验；已用 systemd 依赖核验：`data.mount Before=local-fs.target`，引用这些路径的 9 个 p60 服务全部 `After=local-fs.target`，风险低。建议电量更充足时（或明早）重启确认，并顺便验证：
-  - `/opt/p60*`、`/root/p60displaytry` symlink 在早期启动可用（display/audio/WiFi/SLPI/BT/USB 全部正常）；
-  - IBus/OSK autostart、`pipe:zh_CN` 布局、中文应用名称与 Plyra 全功能启动。
-- 设备电量：测试期间 `24% Charging`（USB online=1）；本轮操作已尽量控制 CPU（无重型设备端编译），Plyra/计算器已停止；主机侧 Zig 编译不耗设备电。
+- **已通过冷启动复验**（2026-12-24 15:31 UTC 重启，`boot_id fc986bb4-f618-42da-ae38-34576dcea5e6`，WiFi SSH `192.168.3.247`；同时 USB RNDIS 在线；证据 `ubuntu/full-linux/evidence_coldboot_system_software_20261224.txt`）：
+  - 系统服务 `phosh`、`p60-phosh-activate`、`p60-display-up`、`p60-wifi-mods`、`p60-bt-up`、`p60-audio-up`、`p60-slpi-up`、`p60-power-adc`、`NetworkManager` 全部 active；p60 logind session `Active=yes State=active Type=wayland`。
+  - `/root/p60displaytry` 与 11 个 `/opt/p60*` 符号链接在冷启动全部解析正常（`display/audio/WiFi/SLPI/BT/USB` 服务均按预期启动）。
+  - 用户级 `org.freedesktop.IBus.session.GNOME` 与 `p60-screen-idle` 均 active；`ibus-daemon --panel disable` 与 `phosh-osk-stub --allow-replacement` 自动启动，OSK 环境含 `POS_DEBUG=force-completion`、`LANG=zh_CN.UTF-8`、`WAYLAND_DISPLAY=wayland-0`。
+  - 输入源保持 `[('xkb','us'), ('ibus','pipe:zh_CN')]`，Pipe command `/usr/local/bin/p60-pinyin-pipe`，completion-mode `['manual']`；当前 boot journal 中 `has no language - ignoring`（phosh-osk-stub 0.38 的 `g_warning`）计数 0；`p60-pinyin-pipe` 实测 `nihao→你好/你/尼/呢…`。
+  - `p60-screen-idle.py` 冷启动恢复亮度 `prop=80`，60 秒后自动背光息屏（`saved_sysfs=3284 prop=80`），进程与用户 unit 正常在线。
+  - 应用中文包在位：`eog`/`gnome-calculator`/`gnome-clocks`/`gnome-text-editor` 的 `zh_CN.mo`，`gnome-weather` 为 desktop `Name[zh_CN]=天气` + `org.gnome.Weather.mo`；Plyra `preview-quantum-full` PCK SHA-256 与重启前一致（`0b2815af5d55afeace37b011eebef8fdd104852aa4b81a383779645e9675ba85`）。
+  - 磁盘：`/` 142MB 可用（93%），`/data` 448GB 可用；电池 25–26% `Charging`。
+- 主机侧 WiFi SSH 修复：`p60-ssh.sh` / `p60-wifi-ssh.sh` 的 `/24` 扫描原先调用 WindowsApps 的 `python3` stub（exit 49），导致 DHCP 换 IP 后扫描失败；改为 `py -3`（Python 3.13）后，缓存 `.246` 过期时可自动扫描并连接 `.247`，缓存已更新为 `192.168.3.247`。脚本位于 `O:\agent-tmp\p60-touch-work\`（主机侧，不入库）。
+- 说明：OSK 中文候选的实际触摸点选交互仍需人工操作，列入明早清单；本轮冷启动已验证组件自启动、布局无警告及 libpinyin 管道输出。
+- 设备电量：测试期间约 24–26% `Charging`（USB online=1）；本轮操作已尽量控制 CPU（无重型设备端编译），Plyra/计算器已停止；主机侧 Zig 编译不耗设备电。
 
 ## 6. 明早系统软件人工确认
 
