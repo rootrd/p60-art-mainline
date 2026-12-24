@@ -1,0 +1,50 @@
+=== boot ===
+53c790b6-336e-411e-8684-3530877cc241
+Linux p60 6.17.0-rc1-gc25f056e0c20-dirty #33 SMP PREEMPT Thu Dec 24 20:59:30 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+=== inputs ===
+N: Name="p60thp"
+H: Handlers=event0 
+N: Name="gpio-keys"
+H: Handlers=kbd event1 
+N: Name="pmic_pwrkey"
+H: Handlers=kbd event2 
+N: Name="SM8450-HDK Headset Jack"
+H: Handlers=kbd event3 
+event0 p60thp key=400 0 0 0 0 0
+event1 gpio-keys key=8000000000000 0
+event2 pmic_pwrkey key=10000000000000 0
+event3 SM8450-HDK Headset Jack key=40 0 0 0 0 30 400000000 0 c000000000000 0
+=== led ===
+ls: /sys/class/leds/: 没有可用的数据
+总计 0
+lrwxrwxrwx 1 root root 0 12月 24 13:26 p60-rgb -> ../../devices/platform/soc@0/c400000.spmi/spmi-0/0-02/p60-lpg.1.auto/leds/p60-rgb
+0 511 0 0 0 blue green red 
+=== modules ===
+panel_p60_mna_c07 msm drm_display_helper drm_kms_helper drm drm_mipi_dsi backlight p60lpgfix p60ledovl leds_qcom_lpg qcom_pbs led_class_multicolor qcom_pon p60keysovl 
+=== reboot check ===
+12月 24 13:26:27 p60 systemd[1]: Shutting down.
+12月 24 13:26:27 p60 systemd-shutdown[1]: Syncing filesystems and block devices.
+12月 24 13:26:27 p60 systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+12月 24 13:26:27 p60 systemd-journald[299]: Received SIGTERM from PID 1 (systemd-shutdow).
+12月 24 13:26:27 p60 systemd-journald[299]: Journal stopped
+=== mounts ===
+TARGET SOURCE     FSTYPE OPTIONS
+/data  /dev/sda43 ext4   rw,noatime,stripe=2
+TARGET SOURCE            FSTYPE OPTIONS
+/home  /dev/sda43[/home] ext4   rw,noatime,stripe=2
+=== display ===
+2026-12-24T13:26:27+00:00 begin
+2026-12-24T13:26:29+00:00 failsafe armed 90s
+2026-12-24T13:26:31+00:00 loading msm from /root/p60displaytry/msm.fixed.ko params=[]
+2026-12-24T13:26:33+00:00 loading panel from /root/p60displaytry/panel-p60-v41.ko
+2026-12-24T13:26:37+00:00 starting phosh.service (mobile UI)
+2026-12-24T13:26:43+00:00 DSI enabled=enabled dpms=On
+2026-12-24T13:26:43+00:00 dri: by-path card0 renderD128 
+2026-12-24T13:26:43+00:00 modules: panel_p60_mna_c07 msm 
+2026-12-24T13:26:43+00:00 gpu: gpu-initialized: 1 revision: 0 (7.3.0.1) 
+2026-12-24T13:26:43+00:00 failsafe disarmed
+2026-12-24T13:26:43+00:00 done
+=== time ===
+2026年 12月 24日 星期四 13:27:51 UTC
+     Active: active (running) since Thu 2026-12-24 13:26:27 UTC; 1min 24s ago
+     Status: "Contacted time server 185.125.190.58:123 (ntp.ubuntu.com)."

@@ -114,12 +114,12 @@ free -m: total 10641 MiB, available ~9408 MiB
 | 相机 CAMSS | ❌ blocked | 6.17 主线无 SM8450/P60 CAMSS 适配，无 `/dev/video*`；需驱动移植 |
 | Modem / 通话 | ❌ blocked | 无 modem remoteproc/QRTR 适配；主线缺口 |
 | GNSS / NFC | ❌ 未适配 | DT 无节点/无 `/dev/gnss*` `/dev/nfc*`；需 DT+驱动 |
-| LED / 振动 / 闪光灯 | ❌ 未适配 | 无 `/sys/class/leds`、无 haptics 驱动 |
+| LED / 振动 / 闪光灯 | 🟡 RGB LED 已通；振动/闪光灯待适配 | RGB LED：PM8350C LPG 驱动 + `p60ledovl/p60lpgfix` → `/sys/class/leds/p60-rgb`（max 511，`blue green red`）已可控；振动：AW869xx@i2c@984000(0x5A/5B) 主线无驱动；闪光灯：PM8350C `led-controller@ee00`，需开 `CONFIG_LEDS_CLASS_FLASH` + overlay。详见 `P60_KEYS_LED_REBOOT_2026-12-24.md` |
 | SLPI proximity `near_far` | 🟡 部分 | 遮挡 raw_adc 变化已验证（~541→654–810→453–509），但 `near_far` 仍 0；改阈值曾破坏 raw 输出已回滚，需 TCS3718 vendor 校准/阈值资料 |
 | USB3 / Type-C PD / DP alt | ❌ 未做 | 当前 USB2 gadget/RNDIS/ACM 稳定基线 |
-| 有序 reboot/poweroff | ⚠️ 已知问题 | DRM 在线时 `systemctl reboot/poweroff` 可能卡住；继续用 `sync; echo b > /proc/sysrq-trigger` 或长按电源；今晚未复测以免打断使用 |
+| 有序 reboot/poweroff | ✅ reboot 已验证；poweroff 待测 | 2026-12-24 夜带 `p60failsafe.ko seconds=45` 兜底连续两次 `systemctl reboot` 成功（32s/26s，未触发 failsafe，journal 正常到 `reboot.target`）；此前卡死未复现。`systemctl poweroff` 留明早电源键验证后测；保留 sysrq b 兜底 |
 | Phosh WiFi 快捷开关 | ⚠️ 未整合 | 使用自定义 `p60-wifi.service`+wpa_supplicant；未装 NetworkManager，Phosh 顶栏无 WiFi 控制（WiFi/SSH 本身正常） |
-| 电源键 / 音量键 | ❌ 未打通（已入计划） | 输入设备只有 `p60thp` 与耳机孔；主line `pmk8350.dtsi` 的 `pon_pwrkey` (`qcom,pmk8350-pwrkey`, KEY_POWER) `status="disabled"` 且 P60 DTS 未 enable（驱动 `CONFIG_INPUT_PM8941_PWRKEY=y` 已内建）；vendor FDT 另有 `gpio_keys/vol_up`（PMIC gpio6，KEY_VOLUMEUP），P60 主线 DTS 缺该节点（`CONFIG_KEYBOARD_GPIO=y` 已内建）。计划：补 DT/overlay 启用 pwrkey + gpio-keys，并验证 Phosh 电源菜单/长按关机 |
+| 电源键 / 音量键 | ✅ 驱动/输入设备已启用（物理按键留明早） | 2026-12-24 夜：`p60keysovl.ko`（overlay 启用 pmk8350 pwrkey + PM8350 gpio6 gpio_keys vol_up）+ `qcom-pon.ko`（populate pwrkey）；`event1=gpio-keys KEY_VOLUMEUP`、`event2=pmic_pwrkey KEY_POWER`，冷启动自加载；明早实测按下/Phosh 电源菜单/长按关机 |
 | 自动旋转 | ⚠️ 未适配 | SLPI 传感器未接 iio-sensor-proxy；靠触屏/Phosh UI 操作 |
 | 背光/息屏物理效果 | 🟡 需用户确认 | sysfs 与 DPMS/面板关屏链路已验证；明早可肉眼确认亮度变化与 60s 灭屏唤醒手感 |
 

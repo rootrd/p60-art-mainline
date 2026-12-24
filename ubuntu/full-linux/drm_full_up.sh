@@ -36,6 +36,28 @@ sleep 2
 # Failsafe: auto reboot if bring-up hangs (disarmed at end).
 insmod "$D/p60failsafe.ko" seconds=90 && log "failsafe armed 90s"
 
+# 0) Keys: overlay enables PMK8350 pwrkey + PM8350 gpio6 vol_up gpio-keys;
+#    loading qcom-pon afterwards makes it populate the now-available pwrkey child.
+if [ -f "$D/p60keysovl.ko" ] && ! grep -q '^p60keysovl ' /proc/modules; then
+    insmod "$D/p60keysovl.ko" || log "p60keysovl load failed"
+fi
+if [ -f "$D/qcom-pon.ko" ] && ! grep -q '^qcom_pon ' /proc/modules; then
+    insmod "$D/qcom-pon.ko" || log "qcom-pon load failed"
+fi
+
+# 0b) PM8350C RGB LPG LED: driver modules first, then overlay, then parent fix.
+for m in led-class-multicolor qcom-pbs leds-qcom-lpg; do
+    [ -f "$D/$m.ko" ] || continue
+    mn=$(echo "$m" | tr '-' '_')
+    grep -q "^$mn " /proc/modules || insmod "$D/$m.ko" || log "insmod $m failed"
+done
+if [ -f "$D/p60ledovl.ko" ] && ! grep -q '^p60ledovl ' /proc/modules; then
+    insmod "$D/p60ledovl.ko" || log "p60ledovl load failed"
+fi
+if [ -f "$D/p60lpgfix.ko" ] && ! grep -q '^p60lpgfix ' /proc/modules; then
+    insmod "$D/p60lpgfix.ko" || log "p60lpgfix load failed"
+fi
+
 # 1) Load DRM dependency modules first (clock/power providers ready for SMMU/GPU).
 for m in backlight drm_mipi_dsi drm drm_exec drm_gpuvm gpu-sched drm_kms_helper \
          drm_client_lib mdt_loader ocmem ubwc_config llcc-qcom cec \

@@ -1,0 +1,44 @@
+/dts-v1/;
+
+/ {
+	/* Add a new PM8350C LPG controller node (existing mainline "pwm" node
+	 * is status=disabled and cannot be re-probed by a status overlay).
+	 * RGB tri-LED channels 1/2/3 at 0xe800/0xe900/0xea00, TRILED at 0xef00. */
+	fragment@0 {
+		target-path = "/soc@0/spmi@c400000/pmic@2";
+		__overlay__ {
+			p60_lpg: p60-lpg {
+				compatible = "qcom,pm8350c-pwm";
+				#pwm-cells = <0x02>;
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				status = "okay";
+
+				multi-led {
+					#address-cells = <0x01>;
+					#size-cells = <0x00>;
+					color = <0x09>;
+					label = "p60-rgb";
+
+					led@1 {
+						reg = <0x01>;
+						color = <0x01>;
+						label = "p60-rgb:red";
+					};
+
+					led@2 {
+						reg = <0x02>;
+						color = <0x02>;
+						label = "p60-rgb:green";
+					};
+
+					led@3 {
+						reg = <0x03>;
+						color = <0x03>;
+						label = "p60-rgb:blue";
+					};
+				};
+			};
+		};
+	};
+};

@@ -1,6 +1,8 @@
 # P60 下一阶段硬件目标清单（2026-12-24 晚更新）
 
 > **2026-12-24 晚新增完成**：**12GB RAM 解锁**（内核 #33，MemTotal ~10.4GiB）、**512GB `/data` 启用**（sda43 重建 ext4 p60data，450GB 可用，`/home` bind）、**Phosh 0.38 移动桌面开机自启**（scale=3，`--unlocked`，触摸可用）、**DCS 背光 `/sys/class/backlight/p60-backlight`**、**60 秒息屏 + 触摸唤醒**（`p60-screen-idle.service`）、`systemd-timesyncd`。详见 `P60_FULL_LINUX_PHOSH_2026-12-24.md`。
+>
+> **2026-12-24 夜间续推**：**电源/音量上键已启用**（`p60keysovl.ko` + `qcom-pon.ko`，事件设备 `gpio-keys`/`pmic_pwrkey` 冷启动自加载；物理按键实测待明早）；**PM8350C RGB LED 已启用**（`/sys/class/leds/p60-rgb`，max 511，`blue green red`，写入测试通过并关灯）；**`systemctl reboot` 有序重启连续两次成功**（32s/26s，journal 正常到 reboot.target；`poweroff` 待明早电源键验证后测）；详见 `P60_KEYS_LED_REBOOT_2026-12-24.md`。
 
 ## 2026-12-24 晚剩余计划（按优先级）
 
@@ -8,11 +10,12 @@
 - 仓库：`https://github.com/J-x-Z/plyra-mobile`（已浅克隆到 `O:\agent-tmp\plyra-mobile`，~50MB，GPL-3.0-only）。
 - 目标：触摸优先的 Linux 桌面/手机 shell，**ARM64 GNU/Linux (glibc) + Wayland + Vulkan**；Godot 引擎（README 要求 **Godot 4.8**）+ **Vulkan**（mobile renderer）。
 - 特性：实时渲染的模拟量子动态背景（**AetherLang 0.3.2 SDK + aethc/LLVM**，量子线路在本机普通 CPU 上模拟量子态；Aether Veil 8/14 qubits，125ms 采样插值驱动 Godot shaders）；磁贴布局参考 **Windows 10 / Windows 10 Mobile** 开始屏幕；后台概览/快捷面板参考 **Samsung One UI**；玻璃材质参考 **Apple 公开设计资源**；解锁丝束散开动效灵感来自 Bungie《命运 2》，由 Plyra 自有着色器实时绘制；**生物电解锁未实装**，研究参考 IEEE TMC 2024-01 *Touchscreens Can Reveal User Identity: Capacitive Plethysmogram-Based Biometrics*（DOI 10.1109/TMC.2022.3214846）。
-- 前置：Phosh 0.38 继续作稳定回退；确认 P60 Adreno 730 Mesa Vulkan（freedreno/turnip）可用；Godot 4.8 ARM64 二进制放 O:/data（不要放 C:）；Python 3.11+/`cc`/中文字体；`--quantum` 需 AetherLang SDK（`aethc` on PATH）；`--linux-apps` 需 Rust/Cargo + Wayland/Pixman/xkbcommon 开发库；`--pin` 需 OpenSSL 开发库；终端为 C PTY + libvterm。
+- 前置：Phosh 0.38 继续作稳定回退；**当前设备只有 `libvulkan1` loader，`/usr/share/vulkan/icd.d` 无 ICD，需先安装 `mesa-vulkan-drivers` 并验证 FD730 turnip/Vulkan（vulkaninfo）**；Godot 4.8 ARM64 二进制放 O:/data（不要放 C:）；Python 3.11+/`cc`/中文字体；`--quantum` 需 AetherLang SDK（`aethc` on PATH）；`--linux-apps` 需 Rust/Cargo + Wayland/Pixman/xkbcommon 开发库；`--pin` 需 OpenSSL 开发库；终端为 C PTY + libvterm。
 - 启动时机：**A（按键）及 1-5 剩余硬件/稳定性项全部完成后**；先跑 `python3 tools/mobile/preview.py --handheld`（`--no-terminal` 可跳过 `cc`），再逐步启用 `--quantum`/`--linux-apps`，最后评估作为 Phosh 替代会话接入。
 
-### A. 电源键 / 音量键（用户 2026-12-24 点名加入计划）
-- 现状：`/proc/bus/input/devices` 只有 `p60thp`（event0）和 `Headset Jack`（event1），**无电源/音量键输入设备**。
+### A. 电源键 / 音量键（代码/驱动已于 2026-12-24 夜打通，物理按键实测留明早）
+- **2026-12-24 夜完成**：`p60keysovl.ko` 启用 `pon_pwrkey`（KEY_POWER）并添加 PM8350 gpio6 `gpio_keys/vol_up`（KEY_VOLUMEUP）；先加载 overlay 再加载 `qcom-pon.ko` 让 PON populate pwrkey；已写入开机脚本；冷启动后输入设备为 `event1 gpio-keys`、`event2 pmic_pwrkey`（能力位已核对）。**明早验证**：物理按键事件、Phosh 电源菜单、息屏唤醒、长按关机；`systemctl reboot` 已两次成功，`systemctl poweroff` 留明早测。
+- 原始现状：`/proc/bus/input/devices` 只有 `p60thp`（event0）和 `Headset Jack`（event1），**无电源/音量键输入设备**。
 - 根因/线索：
   - 电源键：主线 `pmk8350.dtsi` 的 `pon_pwrkey` (`compatible="qcom,pmk8350-pwrkey"`, `linux,code=KEY_POWER`) 明确 `status = "disabled"`，P60 DTS 未 enable；驱动 `CONFIG_INPUT_PM8941_PWRKEY=y` 已内建，`/sys/bus/platform/drivers/pm8941-pwrkey` 已注册但无设备。vendor runtime FDT 的 pwrkey 有 `interrupts=<0 0x13 7 3>` + `pm8010-reset-gpios`。
   - 音量键：vendor runtime FDT 有根节点 `gpio_keys`（`compatible="gpio-keys"`，`pinctrl-0=<key_vol_up>`，PMIC gpio6，active-low，`linux,code=KEY_VOLUMEUP=0x73`，wakeup）；主线 P60 DTS 无此节点；`CONFIG_KEYBOARD_GPIO=y` 已内建。

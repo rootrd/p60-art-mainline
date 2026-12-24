@@ -1,0 +1,58 @@
+/dts-v1/;
+
+/ {
+	/* Enable PMK8350 PON power key (mainline node is status=disabled). */
+	fragment@0 {
+		target-path = "/soc@0/spmi@c400000/pmic@0/pon@1300/pwrkey";
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	/* PM8350 gpio6: volume-up key, active low, pull-up, power-source L1. */
+	fragment@1 {
+		target-path = "/soc@0/spmi@c400000/pmic@1/gpio@8800";
+		__overlay__ {
+			key_vol_up_default {
+				pins = "gpio6";
+				function = "normal";
+				input-enable;
+				bias-pull-up;
+				power-source = <0x01>;
+				phandle = <0x01>;
+			};
+		};
+	};
+
+	fragment@2 {
+		target-path = "/";
+		__overlay__ {
+			gpio_keys {
+				compatible = "gpio-keys";
+				label = "gpio-keys";
+				pinctrl-names = "default";
+				pinctrl-0 = <0x01>;
+
+				vol_up {
+					label = "volume_up";
+					gpios = <0xdc 0x06 0x01>;
+					linux,input-type = <0x01>;
+					linux,code = <0x73>;
+					gpio-key,wakeup;
+					debounce-interval = <0x0f>;
+					linux,can-disable;
+				};
+			};
+		};
+	};
+
+	__local_fixups__ {
+		fragment@2 {
+			__overlay__ {
+				gpio_keys {
+					pinctrl-0 = <0x00>;
+				};
+			};
+		};
+	};
+};
