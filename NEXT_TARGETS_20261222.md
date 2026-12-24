@@ -1,5 +1,7 @@
 # P60 下一阶段硬件目标清单（2026-12-24 晚更新）
 
+> **2026-12-24 深夜补完**：**亮度调节**（Phosh session 未激活根因 + `p60-activate-phosh-session.sh`/`30-p60-activate-session.conf`，D-Bus 35/80 验证）、**音频调节**（WirePlumber legacy ALSA + Sink 43 + 播放路由 `SENARY_MI2S_RX Audio Mixer MultiMedia1`）、**WiFi NetworkManager**（`wlp1s0:connected:p60wifi`，含凭据 profile 仅存设备）、**中文覆盖**（Phosh zh_CN + `phosh-mobile-settings` 自制 zh_CN 翻译）、**Plyra Mobile 预览已直接运行**（Godot 4.8 + Vulkan Turnip Adreno 730，中文玻璃磁贴/快捷面板截图归档）。详见 **[P60_UI_AUDIO_WIFI_LOCALE_PLYRA_2026-12-24.md](P60_UI_AUDIO_WIFI_LOCALE_PLYRA_2026-12-24.md)**。待新会话冷启动复验以上配置。
+
 > **2026-12-24 晚新增完成**：**12GB RAM 解锁**（内核 #33，MemTotal ~10.4GiB）、**512GB `/data` 启用**（sda43 重建 ext4 p60data，450GB 可用，`/home` bind）、**Phosh 0.38 移动桌面开机自启**（scale=3，`--unlocked`，触摸可用）、**DCS 背光 `/sys/class/backlight/p60-backlight`**、**60 秒息屏 + 触摸唤醒**（`p60-screen-idle.service`）、`systemd-timesyncd`。详见 `P60_FULL_LINUX_PHOSH_2026-12-24.md`。
 >
 > **2026-12-24 夜间续推**：**电源/音量上键已启用并经用户实测正常**（`p60keysovl.ko` + `qcom-pon.ko`，事件设备 `gpio-keys`/`pmic_pwrkey` 冷启动自加载；电源键/音量上键、Phosh 电源菜单、息屏按键唤醒、长按关机/重启均正常）；**PM8350C RGB LED 已启用**（`/sys/class/leds/p60-rgb`，max 511，`blue green red`，写入测试通过并关灯）；**PM8350C 闪光/手电已启用**（`p60flash.ko` + `led-class-flash/leds-qcom-flash`，`white:flash-0..3` 已注册、未点亮）；**`systemctl reboot` 有序重启连续两次成功**（32s/26s，journal 正常到 reboot.target；`poweroff` 待测）；**Vulkan Turnip Adreno 730 已验证**；详见 `P60_KEYS_LED_REBOOT_2026-12-24.md`。

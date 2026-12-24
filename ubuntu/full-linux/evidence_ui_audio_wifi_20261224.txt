@@ -1,0 +1,42 @@
+P60 Art - brightness / audio / WiFi / Chinese UI / Plyra verification (2026-12-24 13:47-13:54 UTC)
+
+== Display & brightness ==
+VT before fix: /sys/class/tty/tty0/active = tty1
+logind phosh session: Id=73 TTY=tty7 Active=no State=online (root ttyGS0 session 1 Active=yes)
+Root cause: phosh runs on tty7 but VT stayed on tty1, so logind Session.SetBrightness failed silently inside gsd-power.
+Fix: /usr/local/sbin/p60-activate-phosh-session.sh + phosh.service.d/30-p60-activate-session.conf (ExecStartPost=+...)
+After loginctl activate 73:
+  /sys/class/tty/tty0/active = tty7
+  loginctl show-session 73: Active=yes State=active
+  gsd-power D-Bus set Brightness=35 -> /sys/class/backlight/p60-backlight/brightness=1459, property=35
+  gsd-power D-Bus set Brightness=80 -> /sys/class/backlight/p60-backlight/brightness=3284, property=80
+Package: pkexec 124-2ubuntu1.24.04.4 installed (gsd-backlight-helper restored to 0755; gsd-power uses logind Session.SetBrightness when session active).
+Backlight udev permission rule: /etc/udev/rules.d/99-p60-backlight.rules (chgrp video, chmod 664; p60 direct write works).
+
+== Audio (PipeWire/WirePlumber) ==
+/etc/wireplumber/main.lua.d/51-p60-alsa.lua: api.alsa.use-acp=false, use-ucm=false, soft-mixer=true, ignore-dB=true
+wpctl status: Device 42 Built-in Audio [alsa:pcm]; default Sink 43 Built-in Audio [vol:1.00]; Source 41 Built-in Audio (MultiMedia3 Capture)
+Plyra Mobile stream active: output_FL/output_FR -> SM8450-HDK:playback_FL/FR [active]
+wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.55 -> volume 0.55
+Earlier pw-play /tmp/p60_test.wav rc=0 on hardware sink 43
+Persistent mixer: /usr/local/sbin/p60-audio-mix-ioctl.py sets SENARY_MI2S_RX Audio Mixer MultiMedia1 = [1,1] for playback route.
+
+== WiFi (NetworkManager) ==
+p60-wifi-mods.service loads WCN6855/ath11k modules; NetworkManager dropin After/Wants p60-wifi-mods.service
+Old p60-wifi.service disabled (script retained as fallback)
+nmcli device status: wlp1s0:connected:p60wifi; ip 192.168.3.236/24; WiFi SSH reachable
+Profile /etc/NetworkManager/system-connections/p60wifi.nmconnection stays device-only (chmod 600, NOT archived).
+
+== Locale & Chinese UI ==
+phosh.service.d/20-p60-locale.conf: LANG=zh_CN.UTF-8, LANGUAGE=zh_CN:zh (verified in phosh process env)
+phosh-mobile-settings 0.38 has no upstream zh_CN; authored zh_CN.po (50 msgids) and compiled zh_CN.mo
+Installed /usr/share/locale/zh_CN/LC_MESSAGES/phosh-mobile-settings.mo (md5 bcb3eff70d16edfacfa37d94ca7ced7c)
+gettext verification: Mobile Settings -> 移动设置; Compositor -> 合成器; Lockscreen -> 锁屏; Feedback -> 反馈
+
+== Plyra Mobile preview ==
+Godot 4.8-stable ARM64 at /data/tools/godot/Godot_v4.8-stable_linux.arm64
+AetherLang SDK 0.3.2 at /data/tools/aetherlang/aetherlang-v0.3.2-linux-aarch64 (aethc 0.3.2)
+Source /data/plyra-mobile; preview pck /data/plyra-mobile/build/preview/plyra-mobile.pck
+Running PID 7298: Godot 4.8 + Vulkan 1.4.318 Forward Mobile on Turnip Adreno (TM) 730
+Log: MOBILE_SHELL_READY touch_first=true external_backend=unavailable scene_transport=unavailable
+Screenshots: plyra_preview_home_20261224.png (Chinese glass tile home), plyra_quickpanel_zh_20261224.png (Chinese quick panel editor)

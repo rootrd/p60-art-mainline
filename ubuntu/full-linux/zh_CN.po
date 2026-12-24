@@ -1,0 +1,220 @@
+# Simplified Chinese translation for phosh-mobile-settings 0.38.0.
+# Translated for P60 Art Ubuntu mobile UI.
+msgid ""
+msgstr ""
+"Project-Id-Version: phosh-mobile-settings\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-02-13 20:12+0100\n"
+"PO-Revision-Date: 2026-12-24 13:50+0000\n"
+"Last-Translator: P60 Art UI\n"
+"Language-Team: Simplified Chinese\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: data/mobi.phosh.MobileSettings.desktop.in:3
+#: src/mobile-settings-application.c:196 src/ui/mobile-settings-window.ui:5
+msgid "Mobile Settings"
+msgstr "移动设置"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons. The list MUST also end with a semicolon.
+#: data/mobi.phosh.MobileSettings.desktop.in:12
+msgid "Mobile;Preferences;MobileSettings;"
+msgstr "移动;首选项;移动设置;手机设置;MobileSettings;"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:4
+msgid "Phosh Mobile Settings"
+msgstr "Phosh 移动设置"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:8
+msgid ""
+"This app allows you to configure some aspects of Phosh that would otherwise "
+"require command line usage."
+msgstr "此应用可配置 Phosh 的部分选项，否则需要通过命令行进行设置。"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:13
+msgid "Advanced settings for Mobile devices using Phosh"
+msgstr "使用 Phosh 的移动设备高级设置"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:33
+msgid "Available panels"
+msgstr "可用面板"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:37
+msgid "Compositor panel"
+msgstr "合成器面板"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:41
+msgid "Feedback panel"
+msgstr "反馈面板"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:48
+msgid "Bugfix release"
+msgstr "缺陷修复版本"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:52
+msgid "Allow plugins to have preferences"
+msgstr "允许插件提供首选项"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:56
+msgid "Support UPERFECT X Mini lapdock"
+msgstr "支持 UPERFECT X Mini 扩展底座"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:60
+msgid "Bug fixes release"
+msgstr "缺陷修复版本"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:64
+msgid "Allow to enable/disable lockscreen widgets and bug fixes"
+msgstr "允许启用/禁用锁屏小组件并修复缺陷"
+
+#: data/mobi.phosh.MobileSettings.metainfo.xml.in:68
+msgid "Initial release"
+msgstr "初始版本"
+
+#: plugins/librem5/ms-plugin-librem5-panel.c:213
+#, c-format
+msgid "Critical temperature is %.2f°C"
+msgstr "临界温度为 %.2f°C"
+
+#: src/gtk/help-overlay.ui:11
+msgctxt "shortcut window"
+msgid "General"
+msgstr "通用"
+
+#: src/gtk/help-overlay.ui:14
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "显示快捷键"
+
+#: src/gtk/help-overlay.ui:20
+msgctxt "shortcut window"
+msgid "Quit"
+msgstr "退出"
+
+#: src/mobile-settings-application.c:205
+msgid "translator-credits"
+msgstr "中文翻译：P60 Art 项目"
+
+#: src/mobile-settings-window.c:84
+msgid "Device"
+msgstr "设备"
+
+#: src/ms-util.c:149
+msgid "Full"
+msgstr "完全"
+
+#: src/ms-util.c:151
+msgid "Quiet"
+msgstr "轻声"
+
+#: src/ms-util.c:153
+msgid "Silent"
+msgstr "静音"
+
+#: src/ui/mobile-settings-window.ui:72
+msgid "Back"
+msgstr "返回"
+
+#: src/ui/mobile-settings-window.ui:93
+msgid "Welcome"
+msgstr "欢迎"
+
+#: src/ui/mobile-settings-window.ui:99
+msgid "Welcome to Mobile Settings"
+msgstr "欢迎使用移动设置"
+
+#: src/ui/mobile-settings-window.ui:100
+msgid "Tweak advanced mobile settings"
+msgstr "调整高级移动设置"
+
+#: src/ui/mobile-settings-window.ui:108
+msgid "Feedback"
+msgstr "反馈"
+
+#: src/ui/mobile-settings-window.ui:119
+msgid "Compositor"
+msgstr "合成器"
+
+#: src/ui/mobile-settings-window.ui:130
+msgid "Lockscreen"
+msgstr "锁屏"
+
+#: src/ui/mobile-settings-window.ui:141
+msgid "Convergence"
+msgstr "融合模式"
+
+#: src/ui/mobile-settings-window.ui:161
+msgid "_Keyboard Shortcuts"
+msgstr "_键盘快捷键"
+
+#: src/ui/mobile-settings-window.ui:165
+msgid "_About Mobile Settings"
+msgstr "关于移动设置(_A)"
+
+#: src/ui/ms-compositor-panel.ui:16
+msgid "Scaling down of running applications"
+msgstr "缩放运行中的应用程序"
+
+#: src/ui/ms-compositor-panel.ui:17
+msgid "Only enable this for broken apps that don't fit the screen"
+msgstr "仅对无法适应屏幕的异常应用启用"
+
+#: src/ui/ms-compositor-panel.ui:30
+msgid "Scale down all applications"
+msgstr "缩放所有应用程序"
+
+#: src/ui/ms-compositor-panel.ui:31
+msgid "Forcibly scale down all applications. Only use this as a last resort."
+msgstr "强制缩放所有应用程序。仅在万不得已时使用。"
+
+#: src/ui/ms-compositor-panel.ui:34
+msgid "Scale down all apps"
+msgstr "缩放所有应用"
+
+#: src/ui/ms-compositor-panel.ui:40 src/ui/ms-convergence-panel.ui:40
+#: src/ui/ms-lockscreen-panel.ui:25 src/ui/ms-scale-to-fit-row.ui:11
+msgid "Enabled"
+msgstr "已启用"
+
+#: src/ui/ms-convergence-panel.ui:20
+msgid "No known docks detected"
+msgstr "未检测到已知扩展坞"
+
+#: src/ui/ms-convergence-panel.ui:34
+msgid "Map built-in touch screen"
+msgstr "映射内置触摸屏"
+
+#: src/ui/ms-feedback-panel.ui:17
+msgid "Feedback profile"
+msgstr "反馈配置"
+
+#: src/ui/ms-feedback-panel.ui:18
+msgid "The global maximum feedback profile"
+msgstr "全局最大反馈配置"
+
+#: src/ui/ms-feedback-panel.ui:34
+msgid "Per Application settings"
+msgstr "按应用设置"
+
+#: src/ui/ms-lockscreen-panel.ui:15
+msgid "Unlocking"
+msgstr "解锁"
+
+#: src/ui/ms-lockscreen-panel.ui:18
+msgid "Shuffle keypad"
+msgstr "随机排列键盘"
+
+#: src/ui/ms-lockscreen-panel.ui:19
+msgid "Whether to shuffle the numbers on the keypad"
+msgstr "是否随机排列键盘上的数字"
+
+#: src/ui/ms-lockscreen-panel.ui:36
+msgid "Widgets"
+msgstr "小组件"
+
+#: src/ui/ms-lockscreen-panel.ui:37
+msgid "Additional widgets for the lock screen"
+msgstr "锁屏附加小组件"

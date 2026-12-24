@@ -88,6 +88,15 @@ def main():
         elem_write(fd, idb, typ, [1])
         now = elem_read(fd, idb, typ, count)
         print(f"{name}: new={now} ({names[1]})")
+
+        # Playback route: Senary MI2S (TFA9874) from MultiMedia1.
+        name = "SENARY_MI2S_RX Audio Mixer MultiMedia1"
+        typ, count, items, cur_item, idb = elem_info(fd, name)
+        old = elem_read(fd, idb, typ, count)
+        new = [1] * count
+        elem_write(fd, idb, typ, new)
+        now = elem_read(fd, idb, typ, count)
+        print(f"{name}: type={typ} count={count} old={old} new={now}")
     finally:
         os.close(fd)
 

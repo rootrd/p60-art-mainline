@@ -1,5 +1,7 @@
 # P60 Art 完整 Linux：12GB 内存解锁、512GB 存储启用、Phosh 移动 UI 与背光/息屏（2026-12-24）
 
+> 最新补完（亮度调节/音频/WiFi NetworkManager/中文覆盖/Plyra 预览）见 **[P60_UI_AUDIO_WIFI_LOCALE_PLYRA_2026-12-24.md](P60_UI_AUDIO_WIFI_LOCALE_PLYRA_2026-12-24.md)**；本文中“WiFi 快捷开关未整合/亮度滑块待确认”等条目已被该报告更新。
+
 > 设备：Huawei P60 Art (`MNA-AL00A` / SM8475 / cape) · Ubuntu 24.04 arm64
 > 内核：`6.17.0-rc1-gc25f056e0c20-dirty #33 SMP PREEMPT Thu Dec 24 20:59:30 CST 2026`
 > 目标：解锁完整 12GB RAM 与 512GB 存储，安装移动 Linux 界面（Phosh），并处理屏幕 1 分钟息屏、背光与剩余硬件盘点。

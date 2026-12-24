@@ -1,0 +1,14 @@
+[Unit]
+Description=P60 Art WCN6855 WiFi module loader (NetworkManager mode)
+After=local-fs.target
+Before=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/p60-wifi-mods.sh
+TimeoutStartSec=90
+SyslogIdentifier=p60wifimods
+
+[Install]
+WantedBy=multi-user.target
