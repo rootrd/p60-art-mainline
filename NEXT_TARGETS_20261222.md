@@ -10,7 +10,7 @@
 - 仓库：`https://github.com/J-x-Z/plyra-mobile`（已浅克隆到 `O:\agent-tmp\plyra-mobile`，~50MB，GPL-3.0-only）。
 - 目标：触摸优先的 Linux 桌面/手机 shell，**ARM64 GNU/Linux (glibc) + Wayland + Vulkan**；Godot 引擎（README 要求 **Godot 4.8**）+ **Vulkan**（mobile renderer）。
 - 特性：实时渲染的模拟量子动态背景（**AetherLang 0.3.2 SDK + aethc/LLVM**，量子线路在本机普通 CPU 上模拟量子态；Aether Veil 8/14 qubits，125ms 采样插值驱动 Godot shaders）；磁贴布局参考 **Windows 10 / Windows 10 Mobile** 开始屏幕；后台概览/快捷面板参考 **Samsung One UI**；玻璃材质参考 **Apple 公开设计资源**；解锁丝束散开动效灵感来自 Bungie《命运 2》，由 Plyra 自有着色器实时绘制；**生物电解锁未实装**，研究参考 IEEE TMC 2024-01 *Touchscreens Can Reveal User Identity: Capacitive Plethysmogram-Based Biometrics*（DOI 10.1109/TMC.2022.3214846）。
-- 前置：Phosh 0.38 继续作稳定回退；**当前设备只有 `libvulkan1` loader，`/usr/share/vulkan/icd.d` 无 ICD，需先安装 `mesa-vulkan-drivers` 并验证 FD730 turnip/Vulkan（vulkaninfo）**；Godot 4.8 ARM64 二进制放 O:/data（不要放 C:）；Python 3.11+/`cc`/中文字体；`--quantum` 需 AetherLang SDK（`aethc` on PATH）；`--linux-apps` 需 Rust/Cargo + Wayland/Pixman/xkbcommon 开发库；`--pin` 需 OpenSSL 开发库；终端为 C PTY + libvterm。
+- 前置：Phosh 0.38 继续作稳定回退；**已安装 `mesa-vulkan-drivers 25.2.8` + `vulkan-tools`，`vulkaninfo --summary` 验证 Turnip Adreno (TM) 730 / Vulkan API 1.4.318 / DRIVER_ID_MESA_TURNIP（证据 `ubuntu/full-linux/evidence_vulkan_turnip_20261224.txt`）**；Godot 4.8 ARM64 二进制放 O:/data（不要放 C:）；Python 3.11+/`cc`/中文字体；`--quantum` 需 AetherLang SDK（`aethc` on PATH）；`--linux-apps` 需 Rust/Cargo + Wayland/Pixman/xkbcommon 开发库；`--pin` 需 OpenSSL 开发库；终端为 C PTY + libvterm。
 - 启动时机：**A（按键）及 1-5 剩余硬件/稳定性项全部完成后**；先跑 `python3 tools/mobile/preview.py --handheld`（`--no-terminal` 可跳过 `cc`），再逐步启用 `--quantum`/`--linux-apps`，最后评估作为 Phosh 替代会话接入。
 
 ### A. 电源键 / 音量键（代码/驱动已于 2026-12-24 夜打通，物理按键实测留明早）

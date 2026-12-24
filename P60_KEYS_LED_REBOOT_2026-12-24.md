@@ -63,8 +63,8 @@
 ## 5. Plyra Mobile 前置检查
 
 - 仓库已浅克隆 `O:\agent-tmp\plyra-mobile`（~50MB）。
-- 设备当前仅安装 `libvulkan1`（loader `libvulkan.so.1.3.275`），`/usr/share/vulkan/icd.d` **无 ICD**，缺 `mesa-vulkan-drivers`（freedreno/turnip）或其它 Vulkan 驱动；Godot 4.8 ARM64 尚未下载。
-- 启动前需要：安装 `mesa-vulkan-drivers` 并验证 FD730 Vulkan（`vulkaninfo`）、Godot 4.8 ARM64 包放 O:/data、AetherLang 0.3.2/`aethc`（量子壁纸）、Rust/Smithay/OpenSSL（`--linux-apps`/`--pin`）。按用户要求等剩余硬件/稳定性项完成后再开始，不替换当前 Phosh 基线。
+- **Vulkan 已验证可用**：安装 `mesa-vulkan-drivers 25.2.8-0ubuntu0.24.04.5` + `vulkan-tools` 后，`vulkaninfo --summary` 识别到 **GPU0: Turnip Adreno (TM) 730，Vulkan API 1.4.318，driverVersion 25.2.8，DRIVER_ID_MESA_TURNIP**（`/usr/share/vulkan/icd.d/freedreno_icd.json` 生效；证据 `ubuntu/full-linux/evidence_vulkan_turnip_20261224.txt`）。
+- 其余启动前需要：Godot 4.8 ARM64 包放 O:/data（不写 C:）、AetherLang 0.3.2/`aethc`（量子壁纸）、Rust/Smithay/OpenSSL（`--linux-apps`/`--pin`）。按用户要求等剩余硬件/稳定性项完成后再开始，不替换当前 Phosh 基线。
 
 ## 6. 归档与验证命令
 

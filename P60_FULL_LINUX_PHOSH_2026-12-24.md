@@ -146,7 +146,7 @@ free -m: total 10641 MiB, available ~9408 MiB
   - 玻璃材质参考 Apple 公开设计资源；解锁丝束散开动效灵感来自 Bungie《命运 2》，由 Plyra 自己的着色器实时绘制；
   - 生物电解锁**未实装**；研究参考 IEEE TMC 2024-01 论文 *Touchscreens Can Reveal User Identity: Capacitive Plethysmogram-Based Biometrics*（DOI 10.1109/TMC.2022.3214846）。
 - 运行前置（启动时核对）：
-  - ARM64 Ubuntu 24.04 glibc 已满足；Wayland 由 Phoc/Phosh 提供；需确认 **Mesa Vulkan（freedreno/turnip）** 在 P60 Adreno 730 上可用（`vulkaninfo` / `libvulkan` / `mesa-vulkan-drivers`）；
+  - ARM64 Ubuntu 24.04 glibc 已满足；Wayland 由 Phoc/Phosh 提供；**Mesa Vulkan freedreno/turnip 已在 P60 Adreno 730 验证通过**：`mesa-vulkan-drivers 25.2.8` + `vulkan-tools`，`vulkaninfo --summary` → `Turnip Adreno (TM) 730`，Vulkan API `1.4.318`，`DRIVER_ID_MESA_TURNIP`（证据 `ubuntu/full-linux/evidence_vulkan_turnip_20261224.txt`）；
   - 安装 **Godot 4.8 ARM64 Linux 二进制**（放 O:/data，不写 C:）、Python 3.11+、`cc`、中文字体（已有文泉驿）；
   - 预览命令：`python3 tools/mobile/preview.py --handheld`（可选 `--no-terminal`）；`--quantum` 需要先构建/安装 AetherLang SDK 并把 `aethc` 放 PATH；`--linux-apps` 需要 Cargo 及 Wayland/Pixman/xkbcommon 开发库（Rust/Smithay helper）；`--pin` 需要 OpenSSL 开发库；
   - 终端为本地真实 shell（C PTY 适配 + libvterm）；本地预览不接管登录/电源；完整手机会话/锁屏/方向等后续再接入。
