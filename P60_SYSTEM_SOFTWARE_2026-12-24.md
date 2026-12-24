@@ -101,6 +101,12 @@
 - 说明：OSK 中文候选的实际触摸点选交互仍需人工操作，列入明早清单；本轮冷启动已验证组件自启动、布局无警告及 libpinyin 管道输出。
 - 设备电量：测试期间约 24–26% `Charging`（USB online=1）；本轮操作已尽量控制 CPU（无重型设备端编译），Plyra/计算器已停止；主机侧 Zig 编译不耗设备电。
 
+### 5.1 自动挂起循环（2026-12-25 凌晨发现并临时禁用）
+
+- 设备空闲约 15 分钟后，gsd-power 按默认 `sleep-inactive-{ac,battery}-type='suspend'`（timeout 900s）请求 logind 挂起；P60 进入 `PM: suspend entry (deep)` 后约 2 秒立即 `PM: suspend exit` 被唤醒，logind 在空闲状态下反复重试（16:06:03 / 16:06:19 / 16:06:42 …），期间 WiFi 掉线、SSH 超时（主机 ping 间歇丢失），电量从 24% 降至 22%。
+- 处理：以 p60 用户设置 `sleep-inactive-ac-type='nothing'`、`sleep-inactive-battery-type='nothing'`、对应 timeout=0（dconf 持久化）。设置后 journal 无新 suspend 记录，主机 ping `192.168.3.248` 6/6 成功，电量 22%→23% `Charging`，Phosh/OSK/IBus/屏幕息屏服务均正常。
+- 保留 `p60-screen-idle` 60 秒背光息屏；若后续需要真正休眠省电，需先定位立即唤醒源（可能 rtc/触屏/USB/PMIC/蓝牙等）再重新启用。
+
 ## 6. 明早系统软件人工确认
 
 1. 打开文本编辑器/计算器/时钟/天气/图像查看器/NetSurf/设置/系统监视器/文件压缩器/字符/字体/磁盘/地图/文档查看器/Lollypop，确认中文名称与应用可启动；重点试 `设置` 的 Wi-Fi/蓝牙/显示/声音面板（`gnome-control-center` 首次启动会经 D-Bus 激活 accounts-daemon/colord 等）。
