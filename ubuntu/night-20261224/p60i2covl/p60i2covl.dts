@@ -1,0 +1,66 @@
+/dts-v1/;
+
+/ {
+	/* Enable qupv3_se1 i2c@984000: AW86907 haptic + sensors/wireless charger bus. */
+	fragment@0 {
+		target-path = "/soc@0/geniqup@9c0000/i2c@984000";
+		__overlay__ {
+			status = "okay";
+			aw869xx_haptic@5A {
+				compatible = "awinic,awinic_haptic";
+				reg = <0x5a>;
+				reset-gpio = <0x94 0x2a 0x00>;
+				irq-gpio = <0x94 0x62 0x00>;
+				vib_mode = <0x00>;
+				vib_f0_ref = <0x6a4>;
+				vib_f0_cali_percent = <0x07>;
+				vib_cont_drv1_lvl = <0x7f>;
+				vib_cont_drv2_lvl = <0x36>;
+				vib_cont_brk_time = <0x06>;
+				vib_cont_tset = <0x06>;
+				vib_cont_bemf_set = <0x02>;
+				vib_cont_drv_width = <0x6a>;
+				vib_cont_wait_num = <0x06>;
+				vib_cont_bst_brk_gain = <0x05>;
+				vib_cont_brk_gain = <0x08>;
+				vib_cont_drv1_time = <0x04>;
+				vib_cont_drv2_time = <0x22>;
+				vib_cont_track_margin = <0x12>;
+				vib_sine_array = <0x05 0xb2 0xff 0xef>;
+				vib_d2s_gain = <0x04>;
+				vib_bstcfg = <0x20 0x24 0x9a 0x40 0x11>;
+				vib_prctmode = <0x2d 0x3e 0x3f>;
+				vib_trig_config = <0x01 0x00 0x01 0x01 0x01 0x02 0x00 0x00 0x01 0x00 0x00 0x01 0x00 0x02 0x00 0x00 0x01 0x00 0x00 0x01 0x00 0x02 0x00 0x00>;
+				vib_is_enabled_auto_bst;
+				vib_is_enabled_i2s;
+				vib_is_enabled_powerup_f0_cali;
+				vib_is_enabled_lower_amp = <0x01>;
+				status = "okay";
+			};
+		};
+	};
+
+	/* Enable qupv3_se9 geniqup + i2c@a84000: NXP SN110 NFC @0x28. */
+	fragment@1 {
+		target-path = "/soc@0/geniqup@ac0000";
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	fragment@2 {
+		target-path = "/soc@0/geniqup@ac0000/i2c@a84000";
+		__overlay__ {
+			status = "okay";
+			nfc@28 {
+				compatible = "nxp,nxp-nci-i2c";
+				reg = <0x28>;
+				interrupt-parent = <0x94>;
+				interrupts = <0x2e 0x04>;
+				enable-gpios = <0x94 0x22 0x00>;
+				firmware-gpios = <0x94 0x2d 0x00>;
+				status = "okay";
+			};
+		};
+	};
+};

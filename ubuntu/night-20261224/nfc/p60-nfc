@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+import socket, struct, sys, time, errno, select
+AF_NETLINK=16; NETLINK_GENERIC=16
+GENL_ID_CTRL=0x10; CTRL_CMD_GETFAMILY=3
+NLM_F_REQUEST=1; NLM_F_ACK=4; NLMSG_ERROR=2
+CTRL_ATTR_FAMILY_ID=1; CTRL_ATTR_FAMILY_NAME=2
+CMD={k:i for i,k in enumerate(['UNSPEC','GET_DEVICE','DEV_UP','DEV_DOWN','DEP_LINK_UP','DEP_LINK_DOWN','START_POLL','STOP_POLL','GET_TARGET'],0)}
+ATTR={'DEVICE_INDEX':1,'DEVICE_NAME':2,'PROTOCOLS':3,'TARGET_INDEX':4,'TARGET_NFCID1':7,'COMM_MODE':10,'RF_MODE':11,'DEVICE_POWERED':12,'IM_PROTOCOLS':13,'TM_PROTOCOLS':14}
+PROTO_MASK=(1<<1)|(1<<2)|(1<<3)|(1<<4)|(1<<5)|(1<<6)
+
+def attr(t,payload):
+    b=struct.pack('=HH',4+len(payload),t)+payload
+    return b+b'\x00'*((4-len(b)%4)%4)
+def u32(t,v): return attr(t,struct.pack('=I',v))
+def sattr(t,s): return attr(t,s.encode()+b'\x00')
+seq=0
+def xchg(sock,fam,cmd,attrs=b'',timeout=10):
+    global seq; seq+=1
+    payload=struct.pack('=BBH',cmd,1,0)+attrs
+    sock.send(struct.pack('=IHHII',16+len(payload),fam,NLM_F_REQUEST|NLM_F_ACK,seq,0)+payload)
+    end=time.time()+timeout
+    while time.time()<end:
+        sock.settimeout(max(0.1,end-time.time()))
+        try: data=sock.recv(65536)
+        except socket.timeout: return ('TIMEOUT',None,None)
+        off=0
+        while off+16<=len(data):
+            ln,typ,flags,rseq,pid=struct.unpack_from('=IHHII',data,off)
+            body=data[off+16:off+ln]
+            if rseq==seq:
+                if typ==NLMSG_ERROR:
+                    err=struct.unpack_from('=i',body,0)[0]
+                    return ('ACK',0,None) if err==0 else ('ERR',err,None)
+                return ('REPLY',typ,body)
+            off+=(ln+3)&~3
+    return ('TIMEOUT',None,None)
+
+def parse_attrs(body):
+    if not body: return {}
+    out={}; off=4
+    while off+4<=len(body):
+        alen,atype=struct.unpack_from('=HH',body,off)
+        if alen<4: break
+        out[atype&0x3fff]=body[off+4:off+alen]
+        off+=(alen+3)&~3
+    return out
+
+def main():
+    sock=socket.socket(AF_NETLINK,socket.SOCK_RAW,NETLINK_GENERIC); sock.bind((0,0))
+    typ,err,body=xchg(sock,GENL_ID_CTRL,CTRL_CMD_GETFAMILY,sattr(CTRL_ATTR_FAMILY_NAME,'nfc'),3)
+    if typ!='REPLY': print('no nfc family',typ,err); return 1
+    fam=struct.unpack_from('=H',parse_attrs(body)[CTRL_ATTR_FAMILY_ID],0)[0]
+    action=sys.argv[1] if len(sys.argv)>1 else 'info'
+    if action in ('up','down','poll','start_poll','stop','stop_poll','info'):
+        if action=='up':
+            print('DEV_UP',xchg(sock,fam,CMD['DEV_UP'],u32(ATTR['DEVICE_INDEX'],0),15)[:2])
+        elif action=='down':
+            print('DEV_DOWN',xchg(sock,fam,CMD['DEV_DOWN'],u32(ATTR['DEVICE_INDEX'],0),10)[:2])
+        elif action in ('poll','start_poll'):
+            print('START_POLL',xchg(sock,fam,CMD['START_POLL'],u32(ATTR['DEVICE_INDEX'],0)+u32(ATTR['PROTOCOLS'],PROTO_MASK),10)[:2])
+        elif action in ('stop','stop_poll'):
+            print('STOP_POLL',xchg(sock,fam,CMD['STOP_POLL'],u32(ATTR['DEVICE_INDEX'],0),10)[:2])
+        else:
+            typ,e,b=xchg(sock,fam,CMD['GET_DEVICE'],u32(ATTR['DEVICE_INDEX'],0),5)
+            if typ=='REPLY':
+                a=parse_attrs(b)
+                def iv(name, default=0):
+                    if name not in a: return default
+                    v=a[name]
+                    return v[0] if len(v)==1 else struct.unpack('=I',v[:4])[0]
+                print('GET_DEVICE reply: name=%s index=%d protocols=0x%x powered=%s rf=%s' % (
+                    a.get(ATTR['DEVICE_NAME'],b'').rstrip(b'\0').decode(errors='replace'),
+                    iv(ATTR['DEVICE_INDEX'], -1),
+                    iv(ATTR['PROTOCOLS'], 0),
+                    iv(ATTR['DEVICE_POWERED'], '?'),
+                    iv(ATTR['RF_MODE'], '?')))
+            else: print('GET_DEVICE',typ,e)
+    elif action=='watch':
+        # start poll then listen for targets-found events for N seconds
+        secs=float(sys.argv[2]) if len(sys.argv)>2 else 15
+        print('START_POLL',xchg(sock,fam,CMD['START_POLL'],u32(ATTR['DEVICE_INDEX'],0)+u32(ATTR['PROTOCOLS'],PROTO_MASK),10)[:2])
+        end=time.time()+secs
+        while time.time()<end:
+            sock.settimeout(max(0.1,end-time.time()))
+            try: data=sock.recv(65536)
+            except socket.timeout: break
+            off=0
+            while off+16<=len(data):
+                ln,typ,flags,rseq,pid=struct.unpack_from('=IHHII',data,off)
+                body=data[off+16:off+ln]
+                if typ==GENL_ID_CTRL: pass
+                if typ!=NLMSG_ERROR and len(body)>=4:
+                    cmd,ver,res=struct.unpack_from('=BBH',body,0)
+                    a=parse_attrs(body)
+                    print('EVENT cmd=%d type=%s attrs=%s' % (cmd, typ, {k:(v.hex() if len(v)<=16 else v[:16].hex()+'...') for k,v in a.items()}))
+                    if cmd==9: # NFC_EVENT_TARGETS_FOUND
+                        print('TARGETS_FOUND')
+                off+=(ln+3)&~3
+        print('STOP_POLL',xchg(sock,fam,CMD['STOP_POLL'],u32(ATTR['DEVICE_INDEX'],0),5)[:2])
+    return 0
+if __name__=='__main__':
+    sys.exit(main())

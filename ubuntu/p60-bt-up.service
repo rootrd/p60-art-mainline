@@ -1,7 +1,7 @@
 [Unit]
 Description=P60 WCN6855 Bluetooth bring-up (UART20/894000, QCA firmware + hci0)
-After=local-fs.target p60-wifi.service p60-audio-up.service
-Wants=p60-wifi.service
+After=local-fs.target p60-wifi-mods.service p60-audio-up.service
+Wants=p60-wifi-mods.service
 Before=multi-user.target
 
 [Service]

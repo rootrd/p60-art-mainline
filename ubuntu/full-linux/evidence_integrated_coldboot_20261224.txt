@@ -1,0 +1,107 @@
+=== P60 INTEGRATED COLD BOOT CHECK 2026-12-24T14:42:18+00:00 ===
+boot_id=b5f7ddb8-9768-4a6d-b7d3-4c5a48c821de uptime=up 0 minutes kernel=6.17.0-rc1-gc25f056e0c20-dirty
+
+== units ==
+phosh                    enabled=enabled   active=active
+p60-phosh-activate       enabled=enabled   active=active
+p60-display-up           enabled=enabled   active=active
+p60-wifi-mods            enabled=enabled   active=active
+NetworkManager           enabled=enabled   active=active
+
+== sessions / VT ==
+3    0 root -     ttyGS0 active no -
+5 1000 p60  seat0 tty7   active no -
+7    0 root -     -      active no -
+tty0/active=tty7
+Id=5
+TTY=tty7
+Active=yes
+State=active
+
+== modules ==
+p60i2covl: loaded
+p60pcaovl: loaded
+awhaptic: loaded
+nfc: loaded
+nci: loaded
+nxp_nci: loaded
+nxp_nci_i2c: loaded
+typec_ucsi: loaded
+ucsi_glink: loaded
+typec_displayport: loaded
+pmic_glink_altmode: loaded
+aux_hpd_bridge: loaded
+aux_bridge: loaded
+
+== haptics ==
+crw-rw---- 1 root input 10, 259 12月 24 14:42 /dev/haptics
+lrwxrwxrwx 1 root root 0 12月 24 14:42 /sys/class/leds/vibrator -> ../../devices/platform/soc@0/9c0000.geniqup/984000.i2c/i2c-1/1-005a/leds/vibrator
+[   16.195861] aw869xx_read_chipid aw86907 id: 0x04
+[   16.398654] aw869xx_i2c_probe probe completed successfully
+[   24.548736] aw869xx_ram_loaded enter
+[   24.548744] aw869xx_ram_loaded: loaded aw8690_haptic.bin - size: 7081 bytes
+[   24.548755] aw869xx_ram_loaded: check sum pass: 0x2498
+
+== i2c / pca6416 / nfc / typec ==
+/dev/i2c-0 /dev/i2c-1 /dev/i2c-2 
+0-0020 0-0034 0-0043 1-005a 2-0028 i2c-0 i2c-1 i2c-2 
+lrwxrwxrwx 1 root root 0 12月 24 14:42 /sys/class/nfc/nfc0 -> ../../devices/platform/soc@0/ac0000.geniqup/a84000.i2c/i2c-2/2-0028/nfc/nfc0
+lrwxrwxrwx 1 root root 0 12月 24 14:42 /sys/class/typec/port0 -> ../../devices/platform/pmic-glink/pmic_glink.ucsi.0/typec/port0
+typec power_role=source [sink] data_role=host [device] pd_rev=3.0
+lrwxrwxrwx 1 root root 0 12月 24 14:41 /sys/bus/i2c/devices/0-0020 -> ../../../devices/platform/soc@0/9c0000.geniqup/994000.i2c/i2c-0/0-0020
+
+== brightness ==
+i 80
+sysfs_before=3284
+after_set35_sysfs=1459
+after_set80_sysfs=3284
+
+== audio ==
+ ├─ Devices:
+ │      39. Built-in Audio                      [alsa:pcm]
+ ├─ Sinks:
+ │  *   44. Built-in Audio                      [vol: 0.67]
+ ├─ Sources:
+ │  *   45. Built-in Audio (MultiMedia3 Capture (*)) [vol: 1.00]
+ ├─ Devices:
+ ├─ Sinks:
+ ├─ Sources:
+Volume: 0.67
+
+== wifi ==
+wlp1s0:connected:p60wifi
+usb0:unmanaged:
+lo:unmanaged:
+wlp1s0           UP             192.168.3.245/24 
+
+== locale / dconf ==
+LANGUAGE=zh_CN:zh
+LANG=zh_CN.UTF-8
+false
+uint32 0
+
+== screen-idle ==
+active
+
+== recent errors ==
+12月 24 14:42:07 p60 kernel: OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/qcom,dmic-sample-rate
+12月 24 14:42:07 p60 kernel: OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/vdd-micb-supply
+12月 24 14:42:07 p60 kernel: OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+12月 24 14:42:07 p60 kernel: OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/codec@33f0000/pinctrl-0
+12月 24 14:42:07 p60 kernel: OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/remoteproc@2400000/status
+12月 24 14:42:07 p60 kernel: OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/remoteproc@2400000/firmware-name
+12月 24 14:42:08 p60 kernel: OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/geniqup@8c0000/status
+12月 24 14:42:08 p60 kernel: OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/dma-controller@800000/status
+12月 24 14:42:08 p60 kernel: OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/geniqup@8c0000/serial@894000/status
+12月 24 14:42:10 p60 bluetoothd[1436]: profiles/sap/server.c:sap_server_register() Sap driver initialization failed.
+12月 24 14:42:10 p60 bluetoothd[1436]: sap-server: Operation not permitted (1)
+12月 24 14:42:14 p60 (capsh)[1538]: PAM unable to dlopen(pam_lastlog.so): /usr/lib/security/pam_lastlog.so: cannot open shared object file: No such file or directory
+12月 24 14:42:14 p60 (capsh)[1538]: PAM adding faulty module: pam_lastlog.so
+12月 24 14:42:15 p60 pipewire[1564]: spa.alsa: 'hw:0,1': playback open failed: 无效的参数
+12月 24 14:42:15 p60 pipewire[1564]: mod.adapter: usage: node.name=<string>
+12月 24 14:42:15 p60 kernel:  MultiMedia2 Playback: ASoC: no backend DAIs enabled for MultiMedia2 Playback, possibly missing ALSA mixer-based routing or UCM profile
+12月 24 14:42:15 p60 pipewire[1564]: spa.alsa: 'hw:0,3': capture open failed: 无效的参数
+12月 24 14:42:15 p60 pipewire[1564]: mod.adapter: usage: node.name=<string>
+12月 24 14:42:18 p60 bluetoothd[1436]: src/profile.c:ext_start_servers() RFCOMM server failed for Hands-Free Voice gateway: socket(STREAM, RFCOMM): Protocol not supported (93)
+12月 24 14:42:18 p60 bluetoothd[1436]: src/profile.c:ext_start_servers() RFCOMM server failed for Hands-Free unit: socket(STREAM, RFCOMM): Protocol not supported (93)
+=== END ===

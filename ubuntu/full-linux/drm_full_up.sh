@@ -4,6 +4,7 @@ set -u
 R=$(uname -r)
 M=/lib/modules.off/$R/extra/p60drm
 D=/root/p60displaytry
+MODDIR=/data/tools/p60-modules
 LOG=/root/drm_full_up.log
 exec >"$LOG" 2>&1
 log() { echo "$(date -Is 2>/dev/null || date) $*"; }
@@ -69,6 +70,25 @@ if [ -f "$D/leds-qcom-flash.ko" ] && ! grep -q '^leds_qcom_flash ' /proc/modules
     insmod "$D/leds-qcom-flash.ko" || log "leds-qcom-flash load failed"
 fi
 
+# 0d) I2C buses + AW86907 haptic + SN110 NFC + Type-C UCSI/PD.
+# Overlay enables i2c1 (AW86907 @0x5a) and i2c9 (NXP SN110 NFC @0x28).
+if [ -f "$MODDIR/p60i2covl.ko" ] && ! grep -q '^p60i2covl ' /proc/modules; then
+    insmod "$MODDIR/p60i2covl.ko" || log "p60i2covl load failed"
+fi
+if [ -f "$MODDIR/p60pcaovl.ko" ] && ! grep -q '^p60pcaovl ' /proc/modules; then
+    insmod "$MODDIR/p60pcaovl.ko" || log "p60pcaovl load failed"
+fi
+for m in nfc nci nxp-nci nxp-nci_i2c; do
+    f="$MODDIR/$m.ko"; mn=$(echo "$m" | tr '-' '_')
+    [ -f "$f" ] || continue
+    grep -q "^$mn " /proc/modules || insmod "$f" || log "insmod $m failed"
+done
+for m in typec_ucsi ucsi_glink; do
+    f="$MODDIR/$m.ko"
+    [ -f "$f" ] || continue
+    grep -q "^$m " /proc/modules || insmod "$f" || log "insmod $m failed"
+done
+
 # 1) Load DRM dependency modules first (clock/power providers ready for SMMU/GPU).
 for m in backlight drm_mipi_dsi drm drm_exec drm_gpuvm gpu-sched drm_kms_helper \
          drm_client_lib mdt_loader ocmem ubwc_config llcc-qcom cec \
@@ -111,6 +131,27 @@ if ! grep -q '^panel_p60_mna_c07 ' /proc/modules; then
     insmod "$PANEL" || log "panel load failed"
 fi
 sleep 3
+
+# 5b) AW86907 haptic (needs snd_soc_core/snd_pcm loaded by p60-audio-up) and
+#     Type-C DisplayPort altmode HPD bridge (needs DRM/drm_display_helper up).
+i=0
+while [ $i -lt 20 ] && ! grep -q '^snd_soc_core ' /proc/modules; do
+    i=$((i+1)); sleep 0.5
+done
+if [ -f "$MODDIR/awhaptic.ko" ] && ! grep -q '^awhaptic ' /proc/modules; then
+    insmod "$MODDIR/awhaptic.ko" || log "awhaptic load failed"
+fi
+if [ -f "$MODDIR/typec_displayport.ko" ] && ! grep -q '^typec_displayport ' /proc/modules; then
+    insmod "$MODDIR/typec_displayport.ko" || log "typec_displayport load failed"
+fi
+for m in aux-bridge aux-hpd-bridge; do
+    [ -f "$M/$m.ko" ] || continue
+    mn=$(echo "$m" | tr '-' '_')
+    grep -q "^$mn " /proc/modules || insmod "$M/$m.ko" || log "insmod $m failed"
+done
+if [ -f "$MODDIR/pmic_glink_altmode.ko" ] && ! grep -q '^pmic_glink_altmode ' /proc/modules; then
+    insmod "$MODDIR/pmic_glink_altmode.ko" || log "pmic_glink_altmode load failed"
+fi
 
 # 6) Start the configured UI (Phosh mobile shell if enabled, else XFCE/Xorg).
 if systemctl is-enabled --quiet phosh.service 2>/dev/null; then

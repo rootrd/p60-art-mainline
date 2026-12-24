@@ -13,12 +13,18 @@ export LD_LIBRARY_PATH="$TOOLS/lib/aarch64-linux-gnu:$TOOLS/usr/lib/aarch64-linu
 export PATH="$TOOLS/sbin:$TOOLS/usr/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
 log() { echo "p60wifi: $*"; }
-loaded() { grep -q "^$1 " /proc/modules; }
+loaded() { grep -q "^$(echo "$1" | tr '-' '_') " /proc/modules; }
 load_mod() {
     local name="$1" file="$2"
     if loaded "$name"; then log "already loaded $name"; return 0; fi
     log "insmod $file"
-    if ! insmod "$MODDIR/$file"; then log "insmod FAILED $file"; return 1; fi
+    if ! insmod "$MODDIR/$file"; then
+        # Another unit/udev may auto-load the module between our check and insmod.
+        if loaded "$name" || [ -e "/sys/module/$(echo "$name" | tr '-' '_')" ]; then
+            log "loaded concurrently $name"; return 0
+        fi
+        log "insmod FAILED $file"; return 1
+    fi
     if ! loaded "$name"; then log "not present after insmod $name"; return 1; fi
 }
 

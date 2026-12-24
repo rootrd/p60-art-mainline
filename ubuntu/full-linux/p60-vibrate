@@ -1,0 +1,11 @@
+#!/bin/sh
+# Trigger P60 AW86907 haptics via /dev/haptics (vendor aw869xx effect encoding).
+# Usage: p60-vibrate [duration_ms] [amplitude 0-8]
+ms="${1:-100}"
+amp="${2:-4}"
+case "$ms" in ''|*[!0-9]*) echo "usage: p60-vibrate [duration_ms] [amplitude 0-8]" >&2; exit 2;; esac
+case "$amp" in ''|*[!0-9]*) echo "usage: p60-vibrate [duration_ms] [amplitude 0-8]" >&2; exit 2;; esac
+[ "$ms" -gt 0 ] || { echo "duration must be > 0" >&2; exit 2; }
+[ "$amp" -le 8 ] || { echo "amplitude must be 0-8" >&2; exit 2; }
+[ -e /dev/haptics ] || { echo "/dev/haptics not found" >&2; exit 1; }
+printf '%s' "$((ms * 100 + amp))" > /dev/haptics

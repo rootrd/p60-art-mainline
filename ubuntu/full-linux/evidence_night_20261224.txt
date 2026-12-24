@@ -1,0 +1,87 @@
+P60 Art night verification evidence (2026-12-24 22:30-22:50 local / 14:30-14:50 UTC)
+Kernel 6.17.0-rc1-gc25f056e0c20-dirty #33; rootfs /dev/sda42 ~138M free; /data /dev/sda43 449G free.
+All host artifacts on O: (O:\agent-tmp\p60-art-mainline, O:\agent-tmp\p60-touch-work); no C: writes.
+
+== Final integrated cold boot (boot_id b5f7ddb8-9768-4a6d-b7d3-4c5a48c821de) ==
+See ubuntu/full-linux/evidence_integrated_coldboot_20261224.txt for full output. Key results:
+- phosh active; p60-phosh-activate active; p60-display-up active; p60-wifi-mods active; NetworkManager active.
+- logind session p60 tty7 Active=yes State=active; /sys/class/tty/tty0/active=tty7.
+- modules loaded: p60i2covl, p60pcaovl, awhaptic, nfc, nci, nxp_nci, nxp_nci_i2c,
+  typec_ucsi, ucsi_glink, typec_displayport, pmic_glink_altmode, aux_hpd_bridge, aux_bridge.
+- i2c buses: /dev/i2c-0,1,2; devices 0-0020 (PCA6416), 0-0034 (TFA9874), 0-0043 (eUSB2),
+  1-005a (AW86907), 2-0028 (SN110 NFC).
+- haptics: /dev/haptics root:input 0660; /sys/class/leds/vibrator; chip id 0x04 AW86907;
+  lra_f0=1771 cont_f0=1778-1785, lra_resistance=4502;
+  firmware: loaded aw8690_haptic.bin - size 7081, check sum pass 0x2498, ram firmware update complete.
+  test: p60-vibrate 100 4 (effect_id=10004) -> "aw869xx_irq chip playback done" -> standby.
+- NFC: /sys/class/nfc/nfc0; GET_DEVICE nfc0 index=0 protocols=0x7e powered=0 rf=2;
+  p60-nfc up -> ACK 0, info powered=1; p60-nfc poll -> START_POLL ACK 0; down -> ACK 0.
+- Type-C: /sys/class/typec/port0; usb_power_delivery_revision=3.0;
+  power_role=source [sink]; data_role=host [device].
+- Brightness D-Bus: initial 80/sysfs 3284 -> set 35/sysfs 1459 -> set 80/sysfs 3284.
+- Audio: default Sink 44 Built-in Audio vol 0.67; Source 45 MultiMedia3 Capture; wpctl get-volume 0.67.
+- WiFi: wlp1s0 connected p60wifi, single IPv4 192.168.3.245/24; p60-wifi.service inactive,
+  p60-wifi-mods active, p60-bt-up active; no old udhcpc/wpa_supplicant processes.
+- Locale: LANG=zh_CN.UTF-8, LANGUAGE=zh_CN:zh; idle-dim=false; idle-delay=0; p60-screen-idle active.
+
+== Phosh cold boot root cause/fix ==
+Old /etc/systemd/system/phosh.service.d/30-p60-activate-session.conf (ExecStartPost loginctl activate)
+raced session setup: logind "Failed to start session scope ... No such process" and phoc kill SIGHUP every ~5s.
+Fix: removed drop-in; added p60-phosh-activate.service (After/Wants=phosh.service, Before=graphical.target,
+RemainAfterExit=yes, enabled); script waits for phosh process + /run/user/1000/wayland-0 + 2s, then loginctl activate.
+Cold boot evidence: session active, no phoc SIGHUP loop.
+
+== Screen idle / wake fix ==
+Phoc auto DPMS-off periodically failed: "phoc[..]: Failed to commit power mode change to 0" during
+screen-idle (even with gsd-power idle-dim=false), leaving output frozen (grim timeout).
+New /usr/local/bin/p60-screen-idle.py: no ScreenSaver.SetActive(true); writes backlight sysfs 0 after 60s;
+restores saved brightness on p60thp evdev touch (and SIGUSR1 test hook); calls SetActive(false) best-effort.
+Test (P60_IDLE_SECONDS=5): log "screen off after idle (saved=3284)", brightness readback 40/0, dpms=On,
+GetActive=(false), no phoc power-mode error; SIGUSR1 wake restored brightness=3284, grim rc=0 (72KB PNG).
+Physical touch wake path is the same wake() function (to be confirmed in morning).
+
+== WiFi boot fix ==
+p60-wifi-mods.sh: hyphen->underscore module name matching; accept concurrent insmod (File exists + /sys/module).
+p60-bt-up.service: After/Wants changed from p60-wifi.service to p60-wifi-mods.service.
+Result: no duplicate old wpa_supplicant/udhcpc; NetworkManager single lease/IP.
+
+== PCA6416 / hall ==
+p60pcaovl overlay adds ti,tca6416 @ i2c0 0x20 -> /dev/gpiochip8 (16 lines).
+Line values read via GPIO chardev v2: 0:0 1:0 2:1 3:0 4:1 5:1 6:1 7:0 8:0 ... (hall gpio4/5, ant gpio8).
+AS7341 @0x39 and STWLC88 @0x61 on i2c1: NACK (ENXIO); 0x35 ET5907 reads 0100.
+
+== Flash / LEDs ==
+white:flash-0..3 present; max_brightness=255, flash_timeout=1280000;
+echo 1 > white:flash-0/brightness rc=0, readback 1; echo 0 rc=0.
+
+== Plyra --quantum ==
+Device aethc 0.3.2 compiled veil.aeth -> veil.o (6.7K), portable.aeth -> aether_veil.o (15K);
+Godot dump gdextension_interface.h (142494 bytes).
+WSL Zig 0.13.0 cross-linked:
+  libplyra_veil.so  sha256 090b4a8b4db9542ba991980377f3d31d57d5ec7d0cc84494e89cb6f43fb29b26 (29K)
+  libaether_veil.so sha256 d7816a6d08fa216979e94b42fb0a0b6188c7db6b4f262c0ca631373a7949498a (168K)
+PCK: /data/plyra-mobile/build/preview-quantum/plyra-mobile.pck 7.2MB
+  SHA-256 95ee4ffda80dca52022ae59ae320165a192f95699e5e7dd79ada3fdd7f582bcc
+  files=250 input_bytes=7527864
+Runtime maps loaded both libplyra_veil.so and libaether_veil.so under Godot 4.8 + Vulkan Turnip Adreno 730.
+Headless test: MOBILE_VEIL {"checks":84,"failures":[],"native":true}
+Launcher: /usr/local/bin/plyra-preview-start.sh prefers preview-quantum/start-mobile.
+
+== Module / library SHA-256 ==
+(see evidence_night_modules_sha256_20261224.txt)
+p60i2covl.ko      1ec8115c1c1d88c59e6791865c3d74c0deee87f39e4b18f5f15bea4e69dbb7ce
+p60pcaovl.ko      f0f3d130fc417753bb857928bc8e594b25f110cd5ae7b4fc1fd7b936c2e9832c
+awhaptic.ko       7d354a37c90c8411700dfe777e693934100af29ba566324f7ac8635f9c44eaf8
+nfc.ko            6c69c4eac2499287dbf9b70870eaeeab62b9005514b296004c93ee2103c2b942
+nci.ko            be37c53de70221c6de413d6ef0cfc59d73906b67e5c57c9ff55eb9d98049711d
+nxp-nci.ko        031909c29070f8fcf701ef607b3aff8a9942b06e29ab6b21ad4a5352809a8288
+nxp-nci_i2c.ko    ef6ac54279a51358448224d1602bd6228d2522f3a8875e75f2a5a28a10ad8f00
+typec_ucsi.ko     4119083d2a623b5ff6cc74409c86ca58f485d9f93bfc3ee68edefccbd6aa365c
+ucsi_glink.ko     9d17416ea8ec5b6f431d54ebb6f19728dabc9cac40bd9fee2fe4986168f95b4f
+typec_displayport.ko 520644308162f00d459a773137e4518f2fb61e437c5fe0e119d20ff8225e6c12
+pmic_glink_altmode.ko 54edb2657c976df223e646526e9da96090e8ef375118e5ccee163ffb3c50cd77
+
+== Hardware still requiring physical/user test ==
+haptic feel; NFC tag scan; flash/RGB light position; physical touch wake; PD charger / USB-C DP adapter / USB3 cable;
+hall magnet; poweroff + power-key boot; Bluetooth RF TX pairing; SLPI near_far.
+Blocked mainline gaps: camera CAMSS, modem/IPA/GNSS, FPC fingerprint, STWLC88/AS7341 (no ACK/no driver).

@@ -1,0 +1,2 @@
+# P60 AW86907 haptics: allow p60 user (input/video groups) to trigger vibration.
+SUBSYSTEM=="misc", KERNEL=="haptics", MODE="0660", GROUP="input"

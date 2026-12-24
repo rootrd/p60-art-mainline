@@ -1,0 +1,13 @@
+1ec8115c1c1d88c59e6791865c3d74c0deee87f39e4b18f5f15bea4e69dbb7ce *p60-touch-work/p60i2covl/p60i2covl.ko
+f0f3d130fc417753bb857928bc8e594b25f110cd5ae7b4fc1fd7b936c2e9832c *p60-touch-work/p60pcaovl/p60pcaovl.ko
+7d354a37c90c8411700dfe777e693934100af29ba566324f7ac8635f9c44eaf8 *p60-touch-work/awhaptic/awhaptic.ko
+6c69c4eac2499287dbf9b70870eaeeab62b9005514b296004c93ee2103c2b942 *p60-msm-build/net/nfc/nfc.ko
+be37c53de70221c6de413d6ef0cfc59d73906b67e5c57c9ff55eb9d98049711d *p60-msm-build/net/nfc/nci/nci.ko
+031909c29070f8fcf701ef607b3aff8a9942b06e29ab6b21ad4a5352809a8288 *p60-msm-build/drivers/nfc/nxp-nci/nxp-nci.ko
+ef6ac54279a51358448224d1602bd6228d2522f3a8875e75f2a5a28a10ad8f00 *p60-msm-build/drivers/nfc/nxp-nci/nxp-nci_i2c.ko
+4119083d2a623b5ff6cc74409c86ca58f485d9f93bfc3ee68edefccbd6aa365c *p60-msm-build/drivers/usb/typec/ucsi/typec_ucsi.ko
+9d17416ea8ec5b6f431d54ebb6f19728dabc9cac40bd9fee2fe4986168f95b4f *p60-msm-build/drivers/usb/typec/ucsi/ucsi_glink.ko
+520644308162f00d459a773137e4518f2fb61e437c5fe0e119d20ff8225e6c12 *p60-msm-build/drivers/usb/typec/altmodes/typec_displayport.ko
+54edb2657c976df223e646526e9da96090e8ef375118e5ccee163ffb3c50cd77 *p60-msm-build/drivers/soc/qcom/pmic_glink_altmode.ko
+090b4a8b4db9542ba991980377f3d31d57d5ec7d0cc84494e89cb6f43fb29b26 *p60-touch-work/plyra-quantum/native/libplyra_veil.so
+d7816a6d08fa216979e94b42fb0a0b6188c7db6b4f262c0ca631373a7949498a *p60-touch-work/plyra-quantum/native/libaether_veil.so

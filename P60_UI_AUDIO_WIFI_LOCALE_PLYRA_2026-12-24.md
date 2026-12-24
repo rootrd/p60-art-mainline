@@ -1,5 +1,10 @@
 # P60 Art：亮度/音频/WiFi 打通、中文覆盖与 Plyra Mobile UI 预览（2026-12-24 晚）
 
+> **2026-12-24 通宵更正（见 [P60_HARDWARE_NIGHT_2026-12-24.md](P60_HARDWARE_NIGHT_2026-12-24.md)）**：
+> - 原文第 1 节的 `30-p60-activate-session.conf` 在冷启动会与 session 初始化竞态导致 phoc 退出；**已删除该 drop-in**，改为独立 `p60-phosh-activate.service` 延迟激活。
+> - 原文“Sink 43”对象号随会话变化（冷启动为 39/44，语义为默认 `Built-in Audio`）；`--quantum` 已完成（AetherLang 0.3.2 + Zig 交叉链接，84/84 自测通过），不再“待 cc”。
+> - 息屏改用背光 0 方案，避免 phoc DPMS-off 竞态；详见新报告。
+
 > 设备：Huawei P60 Art (`MNA-AL00A` / SM8475 / cape) · Ubuntu 24.04 arm64 · 内核 `#33`
 > 前序基线：`P60_FULL_LINUX_PHOSH_2026-12-24.md`、`P60_KEYS_LED_REBOOT_2026-12-24.md`
 > 用户反馈：亮度调节、音频调节、WiFi 连接未打通，设置中文未覆盖，要求直接启动 Plyra UI。

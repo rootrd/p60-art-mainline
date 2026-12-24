@@ -1,0 +1,14 @@
+[Unit]
+Description=Activate P60 Phosh logind session after Phosh is up
+After=phosh.service
+Wants=phosh.service
+Before=graphical.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/p60-activate-phosh-session.sh
+TimeoutStartSec=40
+
+[Install]
+WantedBy=graphical.target

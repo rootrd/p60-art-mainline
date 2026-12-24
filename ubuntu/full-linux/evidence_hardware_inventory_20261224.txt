@@ -1,0 +1,319 @@
+=== P60 HARDWARE INVENTORY 2026-12-24T14:11:43+00:00 ===
+kernel=6.17.0-rc1-gc25f056e0c20-dirty boot_id=f1158a08-221a-45af-b7b1-30c72c3ac25b
+model=Huawei P60 Art (MNA-AL00)
+compatible=huawei,p60-art qcom,sm8475 
+cmdline=earlycon=simplefb console=tty0 loglevel=7 consoleblank=0 fbcon=font:TER16x32 nomodeset clk_ignore_unused pd_ignore_unused rootwait panic=0 keep_bootcon nokaslr efi=debug
+
+== Leds ==
+p60-rgb: max=511 bright=0
+white:flash-0: max=255 bright=0
+white:flash-1: max=255 bright=0
+white:flash-2: max=255 bright=0
+white:flash-3: max=255 bright=0
+
+== Input devices ==
+I: Bus=001c Vendor=0000 Product=0000 Version=0000
+N: Name="p60thp"
+P: Phys=spi0.0/input0
+S: Sysfs=/devices/platform/soc@0/9c0000.geniqup/998000.spi/spi_master/spi0/spi0.0/input/input0
+U: Uniq=
+H: Handlers=event0 
+B: PROP=2
+B: EV=b
+B: KEY=400 0 0 0 0 0
+B: ABS=660800001000003
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="gpio-keys"
+P: Phys=gpio-keys/input0
+S: Sysfs=/devices/platform/gpio_keys/input/input1
+U: Uniq=
+H: Handlers=kbd event1 
+B: PROP=0
+B: EV=3
+B: KEY=8000000000000 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="pmic_pwrkey"
+P: Phys=pmic_pwrkey/input0
+S: Sysfs=/devices/platform/soc@0/c400000.spmi/spmi-0/0-00/c400000.spmi:pmic@0:pon@1300/c400000.spmi:pmic@0:pon@1300:pwrkey/input/input2
+U: Uniq=
+H: Handlers=kbd event2 
+B: PROP=0
+B: EV=3
+B: KEY=10000000000000 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="SM8450-HDK Headset Jack"
+P: Phys=ALSA
+S: Sysfs=/devices/platform/p60-snd/sound/card0/input3
+U: Uniq=
+H: Handlers=kbd event3 
+B: PROP=0
+B: EV=23
+B: KEY=40 0 0 0 0 30 400000000 0 c000000000000 0
+B: SW=d4
+
+
+== Power supplies ==
+--- qcom-battmgr-bat type=Battery online= status=Charging capacity=30
+--- qcom-battmgr-usb type=USB online=1 status= capacity=
+--- qcom-battmgr-wls type=Wireless online=0 status= capacity=
+
+== Backlight / DRM ==
+p60-backlight: 3284/4095
+card0: status= enabled= dpms=
+card0-DSI-1: status=connected enabled=enabled dpms=On
+card0-Writeback-1: status=unknown enabled=disabled dpms=On
+renderD128: status= enabled= dpms=
+version: status= enabled= dpms=
+
+== IIO / hwmon / thermal / rfkill / extcon / typec / udc / watchdog / rtc ==
+--- /sys/class/iio ---
+--- /sys/class/hwmon ---
+hwmon0
+hwmon1
+hwmon10
+hwmon11
+hwmon12
+hwmon13
+hwmon14
+hwmon15
+hwmon16
+hwmon17
+hwmon18
+hwmon19
+hwmon2
+hwmon20
+hwmon21
+hwmon22
+hwmon23
+hwmon24
+hwmon25
+hwmon26
+hwmon27
+hwmon28
+hwmon29
+hwmon3
+hwmon30
+hwmon31
+hwmon32
+hwmon33
+hwmon34
+hwmon35
+hwmon4
+hwmon5
+hwmon6
+hwmon7
+hwmon8
+hwmon9
+--- /sys/class/thermal ---
+cooling_device0
+cooling_device1
+cooling_device2
+cooling_device3
+cooling_device4
+thermal_zone0
+thermal_zone1
+thermal_zone10
+thermal_zone11
+thermal_zone12
+thermal_zone13
+thermal_zone14
+thermal_zone15
+thermal_zone16
+thermal_zone17
+thermal_zone18
+thermal_zone19
+thermal_zone2
+thermal_zone20
+thermal_zone21
+thermal_zone22
+thermal_zone23
+thermal_zone24
+thermal_zone25
+thermal_zone26
+thermal_zone27
+thermal_zone28
+thermal_zone29
+thermal_zone3
+thermal_zone30
+thermal_zone31
+thermal_zone32
+thermal_zone4
+thermal_zone5
+thermal_zone6
+thermal_zone7
+thermal_zone8
+thermal_zone9
+--- /sys/class/rfkill ---
+rfkill0
+rfkill1
+--- /sys/class/extcon ---
+--- /sys/class/typec ---
+--- /sys/class/udc ---
+a600000.usb
+--- /sys/class/watchdog ---
+--- /sys/class/rtc ---
+rtc0
+--- /sys/class/video4linux ---
+--- /sys/class/bluetooth ---
+hci0
+--- /sys/class/ieee80211 ---
+phy0
+
+== I2C buses/devices ==
+0-0034
+0-0043
+i2c-0
+/dev/i2c-0
+
+== SPI devices ==
+spi0.0
+
+== USB ==
+--- udc ---
+a600000.usb: state=configured current_speed=high-speed max_speed=super-speed-plus
+--- typec port ---
+
+== Net / BT ==
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+usb0             UP             02:11:22:33:44:55 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+wlp1s0           UP             00:03:7f:12:36:c7 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+bt: hci0 addr=
+hci0:	Type: Primary  Bus: UART
+	BD Address: 02:60:00:00:00:01  ACL MTU: 1024:7  SCO MTU: 240:4
+	UP RUNNING PSCAN ISCAN 
+	RX bytes:1543 acl:0 sco:0 events:134 errors:0
+	TX bytes:168218 acl:0 sco:0 commands:761 errors:0
+	Features: 0xff 0xfe 0x8f 0xfe 0xd8 0x3f 0x5b 0x87
+	Packet type: DM1 DM3 DM5 DH1 DH3 DH5 HV1 HV2 HV3 
+	Link policy: RSWITCH HOLD SNIFF 
+	Link mode: PERIPHERAL ACCEPT 
+	Name: 'p60'
+	Class: 0x0c0000
+	Service Classes: Rendering, Capturing
+	Device Class: Miscellaneous, 
+	HCI Version: 5.3 (0xc)  Revision: 0x0
+	LMP Version: 5.3 (0xc)  Subversion: 0x8674
+	Manufacturer: Qualcomm (29)
+
+
+== Loaded modules ==
+apr ath11k ath11k_pci backlight bluetooth btbcm btqca cec cfg80211 dispcc_sm8450 drm drm_client_lib drm_display_helper drm_dp_aux_bus drm_exec drm_gpuvm drm_kms_helper drm_mipi_dsi ecc ecdh_generic fastrpc gpucc_sm8450 gpu_sched hci_uart led_class_flash led_class_multicolor leds_qcom_flash leds_qcom_lpg libarc4 llcc_qcom mac80211 mdt_loader mhi michael_mic msm ocmem p60adcfix p60adcovl p60adcovl2 p60addphandle p60adspovl p60audioout p60btaddr p60btovl p60dispfix p60flash p60gpuovl p60keysovl p60l2crsovl p60ledovl p60lpgfix p60nomodeset p60powerovl p60regctl p60slpiovl p60thp_input p60thpovl p60vaovl p60vaovl2 p60vaovl3 p60vaovl4 p60wcnovl p60wcnreg panel_p60_mna_c07 pci_pwrctrl_core pci_pwrctrl_pwrseq pdr_interface phy_qcom_qmp_combo phy_qcom_qmp_pcie phy_qcom_qmp_usbc pinctrl_lpass_lpi pinctrl_sm8450_lpass_lpi pmic_glink pwrseq_core pwrseq_qcom_wcn q6apm_dai q6apm_lpass_dais q6core q6prm q6prm_clocks qcom_battmgr qcom_common qcom_glink_smem qcom_pbs qcom_pd_mapper qcom_pdr_msg qcom_pil_info qcom_pon qcom_q6v5 qcom_q6v5_pas qcom_spmi_adc5 qcom_sysmon qcom_vadc_common qmi_helpers qrtr qrtr_mhi qrtr_smd rfkill snd snd_compress snd_pcm snd_pcm_dmaengine snd_q6apm snd_q6dsp_common snd_soc_core snd_soc_lpass_macro_common snd_soc_lpass_va_macro snd_soc_qcom_common snd_soc_qcom_sdw snd_soc_sc8280xp snd_soc_tfa9872 snd_timer soundcore soundwire_bus spi_geni_qcom typec ubwc_config 
+
+== Available modules matching hardware ==
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/aux-bridge.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/aux-hpd-bridge.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/backlight.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/cec.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/dispcc-sm8450.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/drm_client_lib.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/drm_display_helper.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/drm_dp_aux_bus.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/drm_exec.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/drm_gpuvm.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/drm_kms_helper.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/drm.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/drm_mipi_dsi.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/gpucc-sm8450.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/gpu-sched.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/llcc-qcom.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/mdt_loader.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/msm.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/ocmem.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/p60ovl_try.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/panel-p60-mna-c07.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/phy-qcom-qmp-combo.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/pmic_glink.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/qcom_battmgr.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/typec.ko
+/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/ubwc_config.ko
+/root/p60displaytry/drivers/clk/qcom/dispcc-sm8450.ko
+/root/p60displaytry/drivers/gpu/drm/bridge/aux-bridge.ko
+/root/p60displaytry/drivers/gpu/drm/clients/drm_client_lib.ko
+/root/p60displaytry/drivers/gpu/drm/display/drm_display_helper.ko
+/root/p60displaytry/drivers/gpu/drm/display/drm_dp_aux_bus.ko
+/root/p60displaytry/drivers/gpu/drm/drm_exec.ko
+/root/p60displaytry/drivers/gpu/drm/drm_gpuvm.ko
+/root/p60displaytry/drivers/gpu/drm/drm_kms_helper.ko
+/root/p60displaytry/drivers/gpu/drm/drm.ko
+/root/p60displaytry/drivers/gpu/drm/drm_mipi_dsi.ko
+/root/p60displaytry/drivers/gpu/drm/msm/msm.ko
+/root/p60displaytry/drivers/gpu/drm/panel/panel-p60-mna-c07.ko
+/root/p60displaytry/drivers/gpu/drm/scheduler/gpu-sched.ko
+/root/p60displaytry/drivers/media/cec/core/cec.ko
+/root/p60displaytry/drivers/soc/qcom/llcc-qcom.ko
+/root/p60displaytry/drivers/soc/qcom/mdt_loader.ko
+/root/p60displaytry/drivers/soc/qcom/ocmem.ko
+/root/p60displaytry/drivers/soc/qcom/ubwc_config.ko
+/root/p60displaytry/drivers/video/backlight/backlight.ko
+/root/p60displaytry/led-class-flash.ko
+/root/p60displaytry/led-class-multicolor.ko
+/root/p60displaytry/leds-qcom-flash.ko
+/root/p60displaytry/leds-qcom-lpg.ko
+/root/p60displaytry/msm.fixed.ko
+/root/p60displaytry/p60btovl.ko
+/root/p60displaytry/p60dispfix.ko
+/root/p60displaytry/p60failsafe.ko
+/root/p60displaytry/p60flash.ko
+/root/p60displaytry/p60gpuovl.ko
+/root/p60displaytry/p60keysovl.ko
+/root/p60displaytry/p60ledovl.ko
+/root/p60displaytry/p60lpgfix.ko
+/root/p60displaytry/p60nomodeset.ko
+/root/p60displaytry/p60ovl_try2.ko
+/root/p60displaytry/p60ovl_try3.ko
+/root/p60displaytry/p60ovl_try4.ko
+/root/p60displaytry/p60ovl_try.ko
+/root/p60displaytry/p60powerovl.ko
+/root/p60displaytry/p60slpiovl.ko
+/root/p60displaytry/panel.421563.brt.ko
+/root/p60displaytry/panel.421563.ko
+/root/p60displaytry/panel.new.ko
+/root/p60displaytry/panel.old.ko
+/root/p60displaytry/panel-p60-lanes2.ko
+/root/p60displaytry/panel-p60-v41.ko
+/root/p60displaytry/qcom-pbs.ko
+/root/p60displaytry/qcom-pon.ko
+
+== Firmware matching ==
+
+== Device tree nodes (depth<=2) with status/compatible ==
+
+== Relevant dmesg ==
+[    0.139215] SuperH (H)SCI(F) driver initialized
+[    0.270152] P60 DEFER BEGIN: smp2p-modem
+[    0.271690] P60 DEFER END: smp2p-modem
+[    0.272008] P60 DEFER BEGIN: smp2p-slpi
+[    0.272763] P60 DEFER END: smp2p-slpi
+[   16.119020] tfa987x 0-0034: Chip revision: 0x0c74
+[   16.162643] p60audioout: applied TFA9874 + Senary MI2S card overlay id=18
+[   16.257869] remoteproc remoteproc1: slpi is available
+[   16.258171] remoteproc remoteproc1: powering up slpi
+[   16.258175] remoteproc remoteproc1: Booting fw image qcom/sm8450/slpi.mdt, size 9244
+[   16.258256] p60slpiovl: apply ret=0 id=19 size=241
+[   16.464858] remoteproc remoteproc1: remote processor slpi is now up
+
+== SLPI / sensor processes ==
+root          99       2  0 14:05 ?        00:00:00 [irq/24-c263000.thermal-sensor]
+root         100       2  0 14:05 ?        00:00:00 [irq/25-c263000.thermal-sensor]
+root         101       2  0 14:05 ?        00:00:00 [irq/26-c265000.thermal-sensor]
+root         102       2  0 14:05 ?        00:00:00 [irq/27-c265000.thermal-sensor]
+root         113       2  0 14:05 ?        00:00:00 [irq/22-smp2p-slpi]
+root        1292       1  0 14:05 ?        00:00:00 /opt/p60slpi/bin/hexagonrpcd -f /dev/fastrpc-sdsp -d sdsp -s -R /opt/p60sensors
+/opt/p60sensors:
+总计 16
+drwxrwxrwx  4 root root 4096 12月 22 11:23 .
+drwxr-xr-x 13 root root 4096 10月 15 15:58 ..
+drwxrwxrwx  5 root root 4096 12月 22 11:23 sensors
+drwxrwxrwx  2 root root 4096 12月 22 11:23 socinfo
+
+/opt/p60slpi:
+总计 20
+drwxr-xr-x  5 root root 4096 10月 15 15:59 .
+drwxr-xr-x 13 root root 4096 10月 15 15:58 ..
+drwxr-xr-x  2 root root 4096 10月 15 16:02 bin
+drwxr-xr-x  2 root root 4096 10月 15 16:02 modules
+drwxr-xr-x  3 root root 4096 10月 15 16:01 tools
+=== END ===
