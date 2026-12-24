@@ -66,7 +66,8 @@ free -m: total 10641 MiB, available ~9408 MiB
   - `mkfs.ext4 -F -L p60data -m 1 /dev/sda43`（454GiB 可用）
   - `/etc/fstab`: `LABEL=p60data /data ext4 defaults,noatime 0 2` + `/data/home /home none bind 0 0`
   - 已将 `/home` 内容迁入 `/data/home` 并 bind；`/var/lib/apt/lists -> /data/apt-lists`，`/var/cache/apt -> /data/apt-cache`；旧根分区备份（`msm.spp2.ko`、`p60_modules.tar.gz`、superblock 备份）迁入 `/data/backups/`。
-- 结果：`/data` 454G、已用 280M、可用 450G；rootfs 剩余 321M（83% 已用，原 94% / 51M）。rootfs `/home` 保留原副本，作为 bind 失败时的回退。
+- 结果：`/data` 454G、已用 280M、可用 450G；rootfs 剩余 311–321M（~84% 已用，原 94% / 51M）。rootfs `/home` 保留原副本，作为 bind 失败时的回退。
+- 冷启动验证通过（`evidence_cold_boot_20261224.txt`）：`findmnt /data` → `/dev/sda43` ext4；`findmnt /home` → `/dev/sda43[/home]` ext4 bind（fstab 使用 `bind,x-systemd.requires-mounts-for=/data` 生成 `RequiresMountsFor=/data`）；rootfs 311M 可用。
 
 ## 3. Phosh 移动 Linux UI
 
@@ -129,6 +130,23 @@ free -m: total 10641 MiB, available ~9408 MiB
 - 面板模块：`ubuntu/full-linux/panel-p60-mna-c07-v41.c` / `.ko`（md5 `0f007d8e98860baab67c8a968faa9297`）；旧 lanes2 备份 `.ko.backup`
 - 启动脚本/服务：`ubuntu/full-linux/drm_full_up.sh`、`p60-display-up.service`、`10-p60-display.conf`、`10-p60-unlocked.conf`、`phoc.ini`、`fstab`、`p60-screen-timeout.sh/.desktop`
 - 息屏服务：`ubuntu/full-linux/p60-screen-idle.py`、`p60-screen-idle.service`
+- 后续移动 UI 目标：**Plyra Mobile**（见下节；浅克隆 `O:\agent-tmp\plyra-mobile`，约 50MB）
 - 证据：`ubuntu/full-linux/evidence_full_linux_20261224.txt`、`phosh_*.png`
 - O 盘暂存：`O:\agent-tmp\p60_workspace\memfix\`、`O:\agent-tmp\p60_workspace\v41\`、`O:\agent-tmp\p60_imgs_out\`
 - 关系：显示/GPU 基线见 `P60_GPU_DRM_BRINGUP_2026-12-24.md`；USB/WiFi/音频/SLPI/蓝牙控制器基线见 `STATUS_20261222_ubuntu_usb_audio_bt_slpi.md`。
+
+## 8. 下一阶段移动 UI 目标：Plyra Mobile（全部剩余硬件/稳定性完成后启动）
+
+- 仓库：`https://github.com/J-x-Z/plyra-mobile`（GPL-3.0-only；已浅克隆到本机 `O:\agent-tmp\plyra-mobile`，约 50MB）
+- 定位：触摸优先的 Linux 桌面/手机 shell，目标平台 **ARM64 GNU/Linux (glibc) + Wayland + Vulkan**；当前 Phosh 0.38 保留为稳定基线，待剩余硬件与稳定性项完成后再开始移植/运行尝试。
+- 特性/设计：
+  - **Godot 引擎（README 要求 Godot 4.8）+ Vulkan**（project.godot `renderer/rendering_method="mobile"`）；
+  - 实时渲染的**模拟量子**动态背景：**AetherLang 0.3.2 SDK + `aethc`（LLVM 后端）**，量子线路在本机普通 CPU 上模拟量子态；Aether Veil 场景 8/14 qubits，125ms 采样插值驱动 Godot 着色器；Plyra 内置 Veil/Ink Tide；
+  - 磁贴布局参考 Windows 10 / Windows 10 Mobile 开始屏幕（横向玻璃磁贴墙）；后台概览与快捷面板参考 Samsung One UI；
+  - 玻璃材质参考 Apple 公开设计资源；解锁丝束散开动效灵感来自 Bungie《命运 2》，由 Plyra 自己的着色器实时绘制；
+  - 生物电解锁**未实装**；研究参考 IEEE TMC 2024-01 论文 *Touchscreens Can Reveal User Identity: Capacitive Plethysmogram-Based Biometrics*（DOI 10.1109/TMC.2022.3214846）。
+- 运行前置（启动时核对）：
+  - ARM64 Ubuntu 24.04 glibc 已满足；Wayland 由 Phoc/Phosh 提供；需确认 **Mesa Vulkan（freedreno/turnip）** 在 P60 Adreno 730 上可用（`vulkaninfo` / `libvulkan` / `mesa-vulkan-drivers`）；
+  - 安装 **Godot 4.8 ARM64 Linux 二进制**（放 O:/data，不写 C:）、Python 3.11+、`cc`、中文字体（已有文泉驿）；
+  - 预览命令：`python3 tools/mobile/preview.py --handheld`（可选 `--no-terminal`）；`--quantum` 需要先构建/安装 AetherLang SDK 并把 `aethc` 放 PATH；`--linux-apps` 需要 Cargo 及 Wayland/Pixman/xkbcommon 开发库（Rust/Smithay helper）；`--pin` 需要 OpenSSL 开发库；
+  - 终端为本地真实 shell（C PTY 适配 + libvterm）；本地预览不接管登录/电源；完整手机会话/锁屏/方向等后续再接入。

@@ -1,0 +1,40 @@
+=== uname ===
+Linux p60 6.17.0-rc1-gc25f056e0c20-dirty #33 SMP PREEMPT Thu Dec 24 20:59:30 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+=== mem ===
+               total        used        free      shared  buff/cache   available
+内存：         10641         756        9565         197         692        9884
+=== mounts ===
+TARGET SOURCE     FSTYPE OPTIONS
+/data  /dev/sda43 ext4   rw,noatime,stripe=2
+TARGET SOURCE            FSTYPE OPTIONS
+/home  /dev/sda43[/home] ext4   rw,noatime,stripe=2
+=== rootfs ===
+文件系统       类型  大小  已用  可用 已用% 挂载点
+/dev/sda42     ext4  2.0G  1.5G  311M   84% /
+/dev/sda43     ext4  454G  280M  450G    1% /data
+/dev/sda43     ext4  454G  280M  450G    1% /home
+=== services ===
+active inactive active 
+active
+LABEL=p60data /data ext4 defaults,noatime 0 2
+/data/home /home none bind,x-systemd.requires-mounts-for=/data 0 0
+=== display ===
+2026-12-24T13:10:32+00:00 failsafe armed 90s
+2026-12-24T13:10:35+00:00 loading msm from /root/p60displaytry/msm.fixed.ko params=[]
+2026-12-24T13:10:37+00:00 loading panel from /root/p60displaytry/panel-p60-v41.ko
+2026-12-24T13:10:40+00:00 starting phosh.service (mobile UI)
+2026-12-24T13:10:46+00:00 DSI enabled=enabled dpms=On
+2026-12-24T13:10:46+00:00 dri: by-path card0 renderD128 
+2026-12-24T13:10:46+00:00 modules: panel_p60_mna_c07 msm 
+2026-12-24T13:10:47+00:00 gpu: gpu-initialized: 1 revision: 0 (7.3.0.1) 
+2026-12-24T13:10:47+00:00 failsafe disarmed
+2026-12-24T13:10:47+00:00 done
+drm: connected enabled On 
+backlight: 4095 4095 
+=== time ===
+2026年 12月 24日 星期四 13:12:33 UTC
+     Active: active (running) since Thu 2026-12-24 13:10:30 UTC; 2min 2s ago
+     Status: "Contacted time server 185.125.190.56:123 (ntp.ubuntu.com)."
+=== input ===
+N: Name="p60thp"
+N: Name="SM8450-HDK Headset Jack"
