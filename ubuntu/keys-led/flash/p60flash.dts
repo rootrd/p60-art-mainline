@@ -1,0 +1,55 @@
+/dts-v1/;
+
+/ {
+	fragment@0 {
+		target-path = "/soc@0/spmi@c400000/pmic@2";
+		__overlay__ {
+			p60_flash: p60-flash {
+				compatible = "qcom,pm8350c-flash-led", "qcom,spmi-flash-led";
+				reg = <0xee00>;
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+
+				led-0 {
+					function = "flash";
+					color = <0x00>;
+					led-sources = <0x01>;
+					led-max-microamp = <0x7a120>;
+					flash-max-microamp = <0x16e360>;
+					flash-max-timeout-us = <0x138800>;
+					function-enumerator = <0x00>;
+				};
+
+				led-1 {
+					function = "flash";
+					color = <0x00>;
+					led-sources = <0x02>;
+					led-max-microamp = <0x7a120>;
+					flash-max-microamp = <0x16e360>;
+					flash-max-timeout-us = <0x138800>;
+					function-enumerator = <0x01>;
+				};
+
+				led-2 {
+					function = "flash";
+					color = <0x00>;
+					led-sources = <0x03>;
+					led-max-microamp = <0x7a120>;
+					flash-max-microamp = <0x16e360>;
+					flash-max-timeout-us = <0x138800>;
+					function-enumerator = <0x02>;
+				};
+
+				led-3 {
+					function = "flash";
+					color = <0x00>;
+					led-sources = <0x04>;
+					led-max-microamp = <0x7a120>;
+					flash-max-microamp = <0x16e360>;
+					flash-max-timeout-us = <0x138800>;
+					function-enumerator = <0x03>;
+				};
+			};
+		};
+	};
+};

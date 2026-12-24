@@ -37,6 +37,7 @@
   - `p60ledovl.ko`（md5 `d7275b47...`）在 `pmic@2` 下新增 `p60-lpg` (`qcom,pm8350c-pwm`) 及 `multi-led`（color RGB=9；led@1/2/3 = red/green/blue）节点。
   - 由于 overlay 自动创建的 platform device 无 parent，导致 `dev_get_regmap(parent)` 返回 -ENXIO；`p60lpgfix.ko`（md5 `80eccb83...`）删除该顶层设备并用 `platform_device_register_full()` 以 SPMI `0-02` 设备为 parent 重新创建，驱动 probe 成功。
   - 依赖模块：`led-class-multicolor.ko`、`qcom-pbs.ko`、`leds-qcom-lpg.ko`；已全部放入 `/root/p60displaytry/` 并由 `drm_full_up.sh` 按序加载。
+- 闪光/手电（PM8350C 4 通道）：`p60flash.ko`（md5 `63d4fe45...`，overlay 加 `p60-flash` 节点 + 以 SPMI 0-02 为 parent 重建设备）→ 加载 `leds-qcom-flash.ko`（md5 `d8bf7bfd...`，依赖 `led-class-flash.ko` md5 `07c3254f...`）；`/sys/class/leds/white:flash-0..3` 已注册，`brightness=0`、`flash_strobe=0`（未点亮）。均放入 `/root/p60displaytry/` 并由 `drm_full_up.sh` 按序加载。
 - 验收：`/sys/class/leds/p60-rgb`（max_brightness=511，`multi_index=blue green red`）；`multi_intensity` 写入 `1 0 0` 与 `brightness` 写 1/0 均 rc=0 无错误，已关灯。**物理灯珠发光位置/颜色留明早确认**。
 
 ## 3. 有序 reboot / poweroff
@@ -53,7 +54,7 @@
 | 电源/音量键 | PMK8350 pwrkey + PM8350 gpio6 gpio_keys | ✅ 已用 overlay + qcom-pon 启用（输入设备已注册） | 明早物理按键/长按/息屏唤醒实测 |
 | RGB LED | PM8350C LPG 3 通道 tri-led | ✅ 已用 LPG 驱动 + overlay + parent fix 出现 `/sys/class/leds/p60-rgb` | 明早看灯珠实际位置/颜色 |
 | 振动马达 | vendor `aw869xx_haptic@5A` / `haptic_hv@5B` 在 `qupv3_se1_i2c` (`i2c@984000`)，reset gpio 0x2a(42)、irq gpio 0x62(98)；PM8350B `qcom,hv-haptics@f000` 标了 `qcom,haptics_not_onboard` | 主线无 AW869xx/AW8692x 驱动；i2c1 未启用；vendor 树无该开源驱动源码 | 需移植 AW869xx 驱动 + 使能 i2c1 + reset/irq pinctrl；物理振动验证放明早/下一阶段 |
-| 闪光灯/手电筒 | PM8350C `led-controller@ee00` `qcom,pm8350c-flash-led`（4 flash+torch） | 主线 `leds-qcom-flash.c` 匹配 `qcom,spmi-flash-led`；`CONFIG_LEDS_CLASS_FLASH` 未开；节点 disabled | 下次内核重编开 `CONFIG_LEDS_CLASS_FLASH=m` + overlay 子节点；实测需控制亮度避免刺眼 |
+| 闪光灯/手电筒 | PM8350C `led-controller@ee00` `qcom,pm8350c-flash-led`（4 通道 flash+torch） | ✅ 已通过外置模块启用：`led-class-flash.ko` + `leds-qcom-flash.ko` + `p60flash.ko`（overlay + SPMI parent fix）；`/sys/class/leds/white:flash-0..3` 已出现（brightness=0，flash_strobe=0，未点亮），已写入开机脚本 | 物理手电/闪光效果由用户按低亮度验证；避免强闪刺眼 |
 | NFC | `nfc@28` `qcom,nq-pn547`（`nfc_chip_type=sn110u`，NXP SN110+ESE p61），位于 `qupv3_se9_i2c` (`i2c@a84000`)，int gpio 0x2e(46)、ven 0x22(34)、firm 0x2d(45) | 主线 `nxp-nci` 绑定 `nxp,nxp-nci-i2c` 且需固件/供电/时钟；i2c9 未启用 | 需写 DT overlay + 固件（NXP SN110）；可先用 i2c scan/NFC tag 验证明早后推进 |
 | GNSS | vendor 仅 `gnss,chiptype=qcom_v2`，无独立 DT 节点 | 集成在 modem/SLPI 路径，主线无 P60 GNSS | 与 Modem 一起列为 blocked |
 | 相机 | vendor CAMSS/CSIPHY (`qcom,csiphy-v2.1.3`) | 主线 6.17 CAMSS 无 SM8450/Waipio/P60 支持 | blocked/后续大工程 |
@@ -78,6 +79,7 @@
 1. ✅ 实测电源键/音量上键（输入事件、Phosh 电源菜单、息屏按键唤醒、长按关机/重启）——用户确认全部正常。
 2. 确认 RGB LED 物理位置/颜色（`/sys/class/leds/p60-rgb` 设低亮度颜色）。
 3. 测试 `systemctl poweroff`（电源键开机已验证可用）。
+4. 低亮度测试手电/闪光（`/sys/class/leds/white:flash-0..3`，避免强闪）；并确认冷启动后自动出现（脚本已加入加载顺序，待下次重启验证）。
 4. 触摸唤醒 60s 息屏体验（`p60-screen-idle.service`，已实测自动关屏与 `SetActive(false)` 唤醒链路）。
 5. 背光实际亮度手感、Phosh 亮度和屏幕关断效果。
 6. 其余硬件项按上表顺序推进（振动/闪光灯/NFC 可做；GNSS/相机/Modem blocked）。

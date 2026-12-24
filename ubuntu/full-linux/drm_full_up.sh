@@ -58,6 +58,17 @@ if [ -f "$D/p60lpgfix.ko" ] && ! grep -q '^p60lpgfix ' /proc/modules; then
     insmod "$D/p60lpgfix.ko" || log "p60lpgfix load failed"
 fi
 
+# 0c) PM8350C flash/torch LED (4 channels): class -> overlay+parent -> driver.
+if [ -f "$D/led-class-flash.ko" ] && ! grep -q '^led_class_flash ' /proc/modules; then
+    insmod "$D/led-class-flash.ko" || log "led-class-flash load failed"
+fi
+if [ -f "$D/p60flash.ko" ] && ! grep -q '^p60flash ' /proc/modules; then
+    insmod "$D/p60flash.ko" || log "p60flash load failed"
+fi
+if [ -f "$D/leds-qcom-flash.ko" ] && ! grep -q '^leds_qcom_flash ' /proc/modules; then
+    insmod "$D/leds-qcom-flash.ko" || log "leds-qcom-flash load failed"
+fi
+
 # 1) Load DRM dependency modules first (clock/power providers ready for SMMU/GPU).
 for m in backlight drm_mipi_dsi drm drm_exec drm_gpuvm gpu-sched drm_kms_helper \
          drm_client_lib mdt_loader ocmem ubwc_config llcc-qcom cec \

@@ -2,7 +2,7 @@
 
 > **2026-12-24 晚新增完成**：**12GB RAM 解锁**（内核 #33，MemTotal ~10.4GiB）、**512GB `/data` 启用**（sda43 重建 ext4 p60data，450GB 可用，`/home` bind）、**Phosh 0.38 移动桌面开机自启**（scale=3，`--unlocked`，触摸可用）、**DCS 背光 `/sys/class/backlight/p60-backlight`**、**60 秒息屏 + 触摸唤醒**（`p60-screen-idle.service`）、`systemd-timesyncd`。详见 `P60_FULL_LINUX_PHOSH_2026-12-24.md`。
 >
-> **2026-12-24 夜间续推**：**电源/音量上键已启用**（`p60keysovl.ko` + `qcom-pon.ko`，事件设备 `gpio-keys`/`pmic_pwrkey` 冷启动自加载；物理按键实测待明早）；**PM8350C RGB LED 已启用**（`/sys/class/leds/p60-rgb`，max 511，`blue green red`，写入测试通过并关灯）；**`systemctl reboot` 有序重启连续两次成功**（32s/26s，journal 正常到 reboot.target；`poweroff` 待明早电源键验证后测）；详见 `P60_KEYS_LED_REBOOT_2026-12-24.md`。
+> **2026-12-24 夜间续推**：**电源/音量上键已启用并经用户实测正常**（`p60keysovl.ko` + `qcom-pon.ko`，事件设备 `gpio-keys`/`pmic_pwrkey` 冷启动自加载；电源键/音量上键、Phosh 电源菜单、息屏按键唤醒、长按关机/重启均正常）；**PM8350C RGB LED 已启用**（`/sys/class/leds/p60-rgb`，max 511，`blue green red`，写入测试通过并关灯）；**PM8350C 闪光/手电已启用**（`p60flash.ko` + `led-class-flash/leds-qcom-flash`，`white:flash-0..3` 已注册、未点亮）；**`systemctl reboot` 有序重启连续两次成功**（32s/26s，journal 正常到 reboot.target；`poweroff` 待测）；**Vulkan Turnip Adreno 730 已验证**；详见 `P60_KEYS_LED_REBOOT_2026-12-24.md`。
 
 ## 2026-12-24 晚剩余计划（按优先级）
 

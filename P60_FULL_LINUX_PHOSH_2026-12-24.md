@@ -114,7 +114,7 @@ free -m: total 10641 MiB, available ~9408 MiB
 | 相机 CAMSS | ❌ blocked | 6.17 主线无 SM8450/P60 CAMSS 适配，无 `/dev/video*`；需驱动移植 |
 | Modem / 通话 | ❌ blocked | 无 modem remoteproc/QRTR 适配；主线缺口 |
 | GNSS / NFC | ❌ 未适配 | DT 无节点/无 `/dev/gnss*` `/dev/nfc*`；需 DT+驱动 |
-| LED / 振动 / 闪光灯 | 🟡 RGB LED 已通；振动/闪光灯待适配 | RGB LED：PM8350C LPG 驱动 + `p60ledovl/p60lpgfix` → `/sys/class/leds/p60-rgb`（max 511，`blue green red`）已可控；振动：AW869xx@i2c@984000(0x5A/5B) 主线无驱动；闪光灯：PM8350C `led-controller@ee00`，需开 `CONFIG_LEDS_CLASS_FLASH` + overlay。详见 `P60_KEYS_LED_REBOOT_2026-12-24.md` |
+| LED / 振动 / 闪光灯 | 🟡 RGB LED + 闪光/手电驱动已通；振动待适配 | RGB：`/sys/class/leds/p60-rgb`（max 511，`blue green red`）；闪光/手电：`p60flash.ko` + `led-class-flash/leds-qcom-flash` → `/sys/class/leds/white:flash-0..3`（已注册、未点亮，低亮度物理测试待用户）；振动：AW869xx@i2c@984000(0x5A/5B) 主线无驱动。详见 `P60_KEYS_LED_REBOOT_2026-12-24.md` |
 | SLPI proximity `near_far` | 🟡 部分 | 遮挡 raw_adc 变化已验证（~541→654–810→453–509），但 `near_far` 仍 0；改阈值曾破坏 raw 输出已回滚，需 TCS3718 vendor 校准/阈值资料 |
 | USB3 / Type-C PD / DP alt | ❌ 未做 | 当前 USB2 gadget/RNDIS/ACM 稳定基线 |
 | 有序 reboot/poweroff | ✅ reboot 已验证；poweroff 待测 | 2026-12-24 夜带 `p60failsafe.ko seconds=45` 兜底连续两次 `systemctl reboot` 成功（32s/26s，未触发 failsafe，journal 正常到 `reboot.target`）；此前卡死未复现。`systemctl poweroff` 留明早电源键验证后测；保留 sysrq b 兜底 |
