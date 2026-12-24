@@ -1,0 +1,58 @@
+=== packages ===
+eog 45.3-1ubuntu2.1
+evince 46.3.1-0ubuntu1.1
+file-roller 44.3-0ubuntu2
+gnome-calculator 1:46.3-0ubuntu0.1
+gnome-characters 46.0-1build1
+gnome-clocks 46.0-1build1
+gnome-control-center 1:46.7-0ubuntu0.24.04.7
+gnome-disk-utility 46.0-1ubuntu3
+gnome-font-viewer 46.0-1build1
+gnome-maps 46.0-1build1
+gnome-system-monitor 46.0-1build1
+gnome-text-editor 46.3-0ubuntu2
+gnome-weather 46.0-1
+lollypop 1.4.37-1
+netsurf-gtk 3.11-1build5
+thunar 4.18.8-1build3
+xterm 390-1ubuntu3
+=== localized desktop names (p60, zh_CN) ===
+org.gnome.Calculator.desktop           计算器
+org.gnome.clocks.desktop               时钟
+org.gnome.Weather.desktop              天气
+org.gnome.TextEditor.desktop           文本编辑器
+org.gnome.eog.desktop                  图像查看器
+netsurf-gtk.desktop                    NetSurf 浏览器
+thunar.desktop                         Thunar 文件管理器
+org.gnome.Settings.desktop             设置
+org.gnome.SystemMonitor.desktop        系统监视器
+org.gnome.FileRoller.desktop           文件压缩器
+org.gnome.Characters.desktop           字符
+org.gnome.font-viewer.desktop          字体
+org.gnome.DiskUtility.desktop          磁盘
+org.gnome.Maps.desktop                 地图
+org.gnome.Evince.desktop               文档查看器
+org.gnome.Lollypop.desktop             Lollypop
+mobi.phosh.MobileSettings.desktop      移动设置
+plyra-preview.desktop                  Plyra 移动预览
+=== /data symlinks ===
+/usr/share/doc             -> /data/p60-usr-share-doc [ok]
+/usr/share/man             -> /data/p60-usr-share-man [ok]
+/usr/share/ibus/dicts      -> /data/p60-usr-share-ibus-dicts [ok]
+/usr/share/presage         -> /data/p60-usr-share-presage [ok]
+/root/p60displaytry        -> /data/tools/p60-boot-modules [ok]
+/opt/p60audio              -> /data/p60-opt/p60audio [ok]
+/opt/p60wifi               -> /data/p60-opt/p60wifi [ok]
+=== data.mount ordering ===
+local-fs.target
+local-fs-pre.target
+=== pinyin pipe ===
+你好
+你
+尼
+呢
+=== disk ===
+/dev/sda42      2.0G  1.7G  112M  94% /
+/dev/sda43      454G  1.8G  448G   1% /data
+=== battery ===
+24% Charging

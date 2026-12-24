@@ -9,7 +9,14 @@
 - 移动 `/root/p60displaytry` → `/data/tools/p60-boot-modules`，原路径保留 symlink；`/opt/p60*`（audio/bt/wifi/slpi/sensors/adc/power/snd/touch/usb）→ `/data/p60-opt/` 并逐项 symlink（释放 rootfs ~150MB）。
   - 已核对：`data.mount` `Before=local-fs.target`；所有引用这些路径的服务（`p60-display-up/slpi-up/audio-up/bt-up/wifi-mods/power-adc/touch/usb-phy/usb-gadget`）均 `After=local-fs.target`，开机时 `/data` 已挂载。
 - 清理 `/var/log/journal` 旧日志（原 100MB → 约 8MB）；apt 列表/缓存统一放 `/data/apt*`（`/var/lib/apt/lists -> /data/apt-lists`，新增 `/data/apt/cache/archives`）。
-- rootfs 可用从 120MB → **142MB**（安装应用/输入法后）；`/data` 约 448GB 可用。
+- rootfs 可用从 120MB → **142MB**（安装首批应用/输入法后）；`/data` 约 448GB 可用。
+- 第二批系统工具/媒体应用安装前进一步移走大目录并建 symlink：
+  - `/usr/share/doc`（23MB）→ `/data/p60-usr-share-doc`
+  - `/usr/share/man`（13MB）→ `/data/p60-usr-share-man`
+  - `/usr/share/ibus/dicts`（130MB，ibus-libpinyin 大词库；OSK 使用的 `/usr/local/bin/p60-pinyin-pipe` 依赖 `/usr/lib/aarch64-linux-gnu/libpinyin/data`，移动后实测正常）→ `/data/p60-usr-share-ibus-dicts`
+  - `/usr/share/presage`（35MB，未使用 completer 数据）→ `/data/p60-usr-share-presage`
+  - `data.mount` `Before=local-fs.target` 已核实；二次冷启动中这些 symlink 全部解析正常。
+- 最终 rootfs 可用 **122MB**（94% 已用），`/data` 448GB 可用（已用 1.8GB）。
 
 ## 2. 中文输入法 / 屏幕键盘
 
@@ -52,6 +59,13 @@
   - `gnome-calculator` 以 p60 启动成功，界面显示中文“基本”菜单（截图 `ubuntu/full-linux/gnome_calculator_zh_20261224.png`）。
 - 桌面入口：新增 `/usr/local/share/applications/plyra-preview.desktop`（`Name[zh_CN]=Plyra 移动预览`，Exec=`/usr/local/bin/plyra-preview-start.sh`）。
 
+### 3.1 第二批系统工具与媒体应用（补充）
+
+- 安装（`--no-install-recommends`）：`gnome-control-center`（设置：Wi-Fi/蓝牙/显示/声音/电源/用户等面板）、`gnome-system-monitor`（系统监视器）、`file-roller`（文件压缩器）、`gnome-characters`（字符）、`gnome-font-viewer`（字体）、`gnome-disk-utility`（磁盘）、`gnome-maps`（地图）、`evince`（文档查看器/PDF）、`lollypop`（音乐播放器）。
+- 中文 desktop 覆盖（`/usr/local/share/applications/`，避免 app grid 仍显示英文）：`mobi.phosh.MobileSettings.desktop` → `移动设置`、`netsurf-gtk.desktop` → `NetSurf 浏览器`（`Lollypop` desktop 已有 `Name[zh_CN]=Lollypop`，保留）。
+- 实测（p60，`LANG=zh_CN.UTF-8 LANGUAGE=zh_CN:zh`，Gio `DesktopAppInfo.get_display_name()`，证据 `ubuntu/full-linux/evidence_system_software_apps_20261224.txt`）：计算器、时钟、天气、文本编辑器、图像查看器、NetSurf 浏览器、Thunar 文件管理器、设置、系统监视器、文件压缩器、字符、字体、磁盘、地图、文档查看器、Lollypop、移动设置、Plyra 移动预览 全部为中文/可识别名称。
+- 仍缺：`gnome-calendar`（约需 157MB，rootfs 空间不足）；软件商店 `gnome-software` 无 snap/packagekit 后端未装；`--linux-apps` 待 Rust/Smithay 交叉工具链。`gnome-control-center` 仅验证了版本与本地化名称，面板交互留明早实机确认。
+
 ## 4. Plyra 全功能预览（quantum + terminal + pin）
 
 - 构建产物：`/data/plyra-mobile/build/preview-quantum-full/`（PCK 7.6MB，`files=252`，SHA-256 `0b2815af5d55afeace37b011eebef8fdd104852aa4b81a383779645e9675ba85`）；`start-mobile` 参数：
@@ -78,17 +92,22 @@
   - `p60-screen-idle.py` 冷启动恢复亮度 `prop=80`，60 秒后自动背光息屏（`saved_sysfs=3284 prop=80`），进程与用户 unit 正常在线。
   - 应用中文包在位：`eog`/`gnome-calculator`/`gnome-clocks`/`gnome-text-editor` 的 `zh_CN.mo`，`gnome-weather` 为 desktop `Name[zh_CN]=天气` + `org.gnome.Weather.mo`；Plyra `preview-quantum-full` PCK SHA-256 与重启前一致（`0b2815af5d55afeace37b011eebef8fdd104852aa4b81a383779645e9675ba85`）。
   - 磁盘：`/` 142MB 可用（93%），`/data` 448GB 可用；电池 25–26% `Charging`。
+- **二次冷启动复验通过**（2026-12-24 15:42 UTC，`boot_id 1677445b-5f49-4700-8737-02096eae7346`，证据 `ubuntu/full-linux/evidence_coldboot2_system_software_20261224.txt`）：
+  - 新增 `/usr/share/{doc,man,ibus/dicts,presage}` 符号链接与 `/opt/p60*`、`/root/p60displaytry` 全部解析正常。
+  - 系统/用户服务、Phosh session、IBus/OSK/`p60-screen-idle` 全部 active；OSK `POS_DEBUG=force-completion`、`LANG=zh_CN.UTF-8`、`LANGUAGE=zh_CN:zh`；`invalid-layout-warnings=0`；`p60-pinyin-pipe` 输出正常。
+  - 新增应用本地化名称全部为中文/可识别（见 3.1）；Plyra `preview-quantum-full` PCK 哈希不变；rootfs 122MB 可用；电池 24% `Charging`（`current_now` ≈0.75A）。
+  - WiFi DHCP 从 `192.168.3.247` 变为 `192.168.3.248`，主机 `p60-wifi-ssh.sh` 修正后的 `py -3` 扫描自动发现并连接（缓存更新为 `.248`），验证了助手修复。
 - 主机侧 WiFi SSH 修复：`p60-ssh.sh` / `p60-wifi-ssh.sh` 的 `/24` 扫描原先调用 WindowsApps 的 `python3` stub（exit 49），导致 DHCP 换 IP 后扫描失败；改为 `py -3`（Python 3.13）后，缓存 `.246` 过期时可自动扫描并连接 `.247`，缓存已更新为 `192.168.3.247`。脚本位于 `O:\agent-tmp\p60-touch-work\`（主机侧，不入库）。
 - 说明：OSK 中文候选的实际触摸点选交互仍需人工操作，列入明早清单；本轮冷启动已验证组件自启动、布局无警告及 libpinyin 管道输出。
 - 设备电量：测试期间约 24–26% `Charging`（USB online=1）；本轮操作已尽量控制 CPU（无重型设备端编译），Plyra/计算器已停止；主机侧 Zig 编译不耗设备电。
 
 ## 6. 明早系统软件人工确认
 
-1. 打开文本编辑器/计算器/时钟/天气/图像查看器/NetSurf，确认中文名称与应用可启动。
+1. 打开文本编辑器/计算器/时钟/天气/图像查看器/NetSurf/设置/系统监视器/文件压缩器/字符/字体/磁盘/地图/文档查看器/Lollypop，确认中文名称与应用可启动；重点试 `设置` 的 Wi-Fi/蓝牙/显示/声音面板（`gnome-control-center` 首次启动会经 D-Bus 激活 accounts-daemon/colord 等）。
 2. 文本输入框唤起 OSK → 切到 `zh_CN` → 输入 `nihao`/`zhongguo` 看中文候选并点选上屏；确认 `en` 可切回英文。
 3. 运行 Plyra 移动预览（桌面入口或 `/usr/local/bin/plyra-preview-start.sh`）：
    - 打开终端 app，确认能进入 bash 并有交互输出（PTY helper）；
    - 设置→壁纸选 Aether Veil / Ink Tide，确认量子动态背景与 4–14 qubits；
    - 如启用实验性 PIN，测试解锁 PIN 流程（本地 UI PIN）。
-4. 检查应用网格是否有明显未汉化/不可用项，记录后续补包。
-5. 重启后确认系统软件与 `/data` 符号链接均正常。
+4. 检查应用网格是否有明显未汉化/不可用项，记录后续补包；已知仍缺日历、软件商店与 `--linux-apps`。
+5. 两次冷启动已验证系统软件与 `/data` 符号链接正常；明早可再次确认电池充电、屏幕唤醒后应用网格显示。

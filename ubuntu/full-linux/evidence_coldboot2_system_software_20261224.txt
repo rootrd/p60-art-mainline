@@ -1,0 +1,87 @@
+=== boot ===
+boot_id=1677445b-5f49-4700-8737-02096eae7346
+up 0 minutes
+2026-12-24T15:43:01+00:00
+=== battery ===
+capacity=24% status=Charging current_uA=745249
+=== services(system) ===
+phosh                      active
+p60-phosh-activate         active
+p60-display-up             active
+p60-wifi-mods              active
+p60-bt-up                  active
+p60-audio-up               active
+p60-slpi-up                active
+p60-power-adc              active
+NetworkManager             active
+=== services(user p60) ===
+org.freedesktop.IBus.session.GNOME   active
+p60-screen-idle                      active
+=== phosh session ===
+Name=p60
+Type=wayland
+Class=user
+Active=yes
+State=active
+=== OSK/IBus ===
+p60         1706 /usr/bin/ibus-daemon --panel disable
+p60         1717 /usr/bin/phosh-osk-stub --allow-replacement
+LANG=zh_CN.UTF-8
+LANGUAGE=zh_CN:zh
+WAYLAND_DISPLAY=wayland-0
+POS_DEBUG=force-completion
+[('xkb', 'us'), ('ibus', 'pipe:zh_CN')]
+'/usr/local/bin/p60-pinyin-pipe'
+invalid-layout-warnings=0
+=== screen idle log ===
+2026-12-24T15:42:24+00:00 p60 systemd[1525]: Started p60-screen-idle.service - P60 Phosh 60s screen idle + touch wake.
+2026-12-24T15:42:24+00:00 p60 p60-screen-idle.py[1545]: p60-screen-idle: restored brightness prop=80 after boot
+2026-12-24T15:42:24+00:00 p60 p60-screen-idle.py[1545]: p60-screen-idle: dev=/dev/input/event0 idle=60s mode=backlight
+=== symlinks ===
+/usr/share/doc             -> /data/p60-usr-share-doc [ok]
+/usr/share/man             -> /data/p60-usr-share-man [ok]
+/usr/share/ibus/dicts      -> /data/p60-usr-share-ibus-dicts [ok]
+/usr/share/presage         -> /data/p60-usr-share-presage [ok]
+/root/p60displaytry        -> /data/tools/p60-boot-modules [ok]
+/opt/p60audio              -> /data/p60-opt/p60audio [ok]
+/opt/p60bt                 -> /data/p60-opt/p60bt [ok]
+/opt/p60wifi               -> /data/p60-opt/p60wifi [ok]
+/opt/p60slpi               -> /data/p60-opt/p60slpi [ok]
+/opt/p60sensors            -> /data/p60-opt/p60sensors [ok]
+/opt/p60adc                -> /data/p60-opt/p60adc [ok]
+/opt/p60power              -> /data/p60-opt/p60power [ok]
+/opt/p60snd                -> /data/p60-opt/p60snd [ok]
+/opt/p60touch              -> /data/p60-opt/p60touch [ok]
+/opt/p60usb                -> /data/p60-opt/p60usb [ok]
+=== pinyin pipe ===
+你好
+你
+尼
+呢
+泥
+=== app localized names ===
+org.gnome.Calculator.desktop           计算器
+org.gnome.clocks.desktop               时钟
+org.gnome.Weather.desktop              天气
+org.gnome.TextEditor.desktop           文本编辑器
+org.gnome.eog.desktop                  图像查看器
+netsurf-gtk.desktop                    NetSurf 浏览器
+thunar.desktop                         Thunar 文件管理器
+org.gnome.Settings.desktop             设置
+org.gnome.SystemMonitor.desktop        系统监视器
+org.gnome.FileRoller.desktop           文件压缩器
+org.gnome.Characters.desktop           字符
+org.gnome.font-viewer.desktop          字体
+org.gnome.DiskUtility.desktop          磁盘
+org.gnome.Maps.desktop                 地图
+org.gnome.Evince.desktop               文档查看器
+org.gnome.Lollypop.desktop             Lollypop
+mobi.phosh.MobileSettings.desktop      移动设置
+plyra-preview.desktop                  Plyra 移动预览
+=== plyra ===
+0b2815af5d55afeace37b011eebef8fdd104852aa4b81a383779645e9675ba85  /data/plyra-mobile/build/preview-quantum-full/plyra-mobile.pck
+-rwxr-xr-x 1 root root 19680 12月 24 15:24 /usr/local/bin/p60-pinyin-pipe
+-rwxr-xr-x 1 root root   690 12月 24 15:28 /usr/local/bin/plyra-preview-start.sh
+=== disks ===
+/dev/sda42      2.0G  1.7G  122M   94% /
+/dev/sda43      454G  1.8G  448G    1% /data
