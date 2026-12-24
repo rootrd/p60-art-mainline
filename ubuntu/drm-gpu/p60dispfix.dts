@@ -1,0 +1,96 @@
+/dts-v1/;
+
+/ {
+	fragment@0 {
+		target-path = "/soc@0/display-subsystem@ae00000";
+		__overlay__ {
+			compatible = "qcom,sm8450-mdss\0qcom,sc7180-mdss";
+			status = "okay";
+		};
+	};
+
+	fragment@1 {
+		target-path = "/soc@0/display-subsystem@ae00000/display-controller@ae01000";
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	fragment@2 {
+		target-path = "/soc@0/display-subsystem@ae00000/phy@ae94400";
+		__overlay__ {
+			status = "okay";
+			vdds-supply = <0xa1>;
+			phy-type = <0x0b>;
+		};
+	};
+
+	fragment@3 {
+		target-path = "/soc@0/display-subsystem@ae00000/dsi@ae94000";
+		__overlay__ {
+			status = "okay";
+			vdda-supply = <0xa2>;
+
+			panel@0 {
+				compatible = "huawei,p60-mna-310-c07";
+				reg = <0x00>;
+
+				port {
+					endpoint {
+						phandle = <0x1234>;
+					};
+				};
+			};
+		};
+	};
+
+	fragment@4 {
+		target-path = "/soc@0/display-subsystem@ae00000/dsi@ae94000/ports/port@1/endpoint";
+		__overlay__ {
+			remote-endpoint = <0x1234>;
+			data-lanes = <0x00 0x01 0x02 0x03>;
+		};
+	};
+
+	fragment@5 {
+		target-path = "/soc@0/pinctrl@f100000";
+		__overlay__ {
+			p60-te-default {
+				pins = "gpio86";
+				function = "mdp_vsync";
+				drive-strength = <0x02>;
+				bias-pull-down;
+				phandle = <0x01>;
+			};
+		};
+	};
+
+	fragment@6 {
+		target-path = "/soc@0/display-subsystem@ae00000/dsi@ae94000";
+		__overlay__ {
+			pinctrl-names = "default";
+			pinctrl-0 = <0x01>;
+		};
+	};
+
+	fragment@7 {
+		target-path = "/soc@0/iommu@3da0000";
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	__local_fixups__ {
+		fragment@4 {
+			__overlay__ {
+				remote-endpoint = <0x00>;
+			};
+		};
+
+		fragment@6 {
+			__overlay__ {
+				pinctrl-0 = <0x00>;
+			};
+		};
+	};
+};

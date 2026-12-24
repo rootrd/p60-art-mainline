@@ -1,0 +1,104 @@
+=== date/uptime ===
+2026年 10月 15日 星期四 16:03:07 UTC
+296.18 2340.77
+6.17.0-rc1-gc25f056e0c20-dirty
+=== services ===
+p60-display-up         active
+lightdm                active
+p60-wifi               active
+p60-bt-up              active
+p60-usb-phy            active
+p60-usb-gadget         active
+p60-slpi-up            active
+p60-touch              active
+p60-audio-up           active
+bluetooth              active
+=== p60-display-up unit ===
+ExecMainStartTimestamp=Thu 2026-10-15 15:58:29 UTC
+ActiveState=active
+SubState=exited
+ActiveEnterTimestamp=Thu 2026-10-15 15:58:43 UTC
+=== /dev/dri ===
+总计 0
+drwxr-xr-x 2 root root         80 10月 15 15:58 by-path
+crw-rw---- 1 root video  226,   0 10月 15 15:58 card0
+crw-rw---- 1 root render 226, 128 10月 15 15:58 renderD128
+=== DSI-1 ===
+card0-DSI-1/status=connected
+card0-DSI-1/enabled=enabled
+card0-DSI-1/dpms=On
+=== xrandr ===
+Screen 0: minimum 320 x 200, current 1220 x 2700, maximum 16383 x 16383
+DSI-1 connected 1220x2700+0+0 (normal left inverted right x axis y axis) 0mm x 0mm
+   1220x2700    120.00*+
+=== Xorg glamor ===
+[    28.434] (II) modeset(0): using drv /dev/dri/card0
+[    28.530] (II) modeset(0): glamor X acceleration enabled on FD730
+[    28.530] (II) modeset(0): glamor initialized
+[    28.530] (II) modeset(0): Modeline "1220x2700"x120.0  421.56  1220 1246 1248 1284  2700 2716 2720 2736 (328.3 kHz eP)
+[    28.530] (II) modeset(0): Output DSI-1 connected
+=== GPU debugfs ===
+7.3.0.1 Status:
+gpu-initialized: 1
+revision: 0 (7.3.0.1)
+             command  tgid dev master a   uid      magic                                                             name                   id
+                Xorg  1188   0   y    y     0          0                                                          <unset>                    5
+       xfce4-session  1205   0   n    y  1000          1                                                          <unset>                    6
+=== GPU IRQs ===
+226:        500          0          0          0          0          0          0          0 msm_mdss   0 Edge      msm
+227:        167          0          0          0          0          0          0          0 msm_mdss   4 Edge      dsi_isr
+228:        107          0          0          0          0          0          0          0    GICv3 332 Level     gpu-irq
+230:          0          0          0          0          0          0          0          0    GICv3 337 Level     gmu
+=== modules ===
+panel_p60_mna_c07 12288 0 - Live 0xffff80007b6c6000
+msm 1126400 3 - Live 0xffff80007b70f000
+p60dispfix 12288 0 - Live 0xffff80007b6e9000 (O)
+p60nomodeset 12288 0 - Live 0xffff80007b56b000 (O)
+p60gpuovl 12288 0 - Live 0xffff80007b686000 (O)
+=== dmesg GPU/DRM ===
+[   20.719572] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/gmu@3d6a000/status
+[   21.863201] platform 3d6a000.gmu: Adding to iommu group 17
+[   22.981626] msm_dsi ae94000.dsi: supply refgen not found, using dummy regulator
+[   24.992999] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops [msm])
+[   24.993382] adreno 3d00000.gpu: supply vdd not found, using dummy regulator
+[   24.993437] adreno 3d00000.gpu: supply vddcx not found, using dummy regulator
+[   25.008556] msm_dpu ae01000.display-controller: bound 3d00000.gpu (ops a3xx_ops [msm])
+[   25.009306] [drm:dpu_kms_hw_init:1174] dpu hardware revision:0x80050000
+[   25.010196] [drm] Initialized msm 1.13.0 for ae01000.display-controller on minor 0
+[   25.010993] msm_dpu ae01000.display-controller: [drm:adreno_request_fw [msm]] loaded qcom/a730_sqe.fw from new location
+[   25.011470] msm_dpu ae01000.display-controller: [drm:adreno_request_fw [msm]] loaded qcom/gmu_gen70000.bin from new location
+[   25.298654] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[   35.557521] gcc-sm8450 100000.clock-controller: sync_state() pending due to 3d6a000.gmu
+[   35.557554] sm8450-gpucc 3d90000.clock-controller: sync_state() pending due to 3d6a000.gmu
+=== network ===
+usb0             UP             192.168.42.1/24 
+wlp1s0           UP             192.168.3.202/24 
+=== display logs ===
+2026-10-15T15:58:29+00:00 begin
+2026-10-15T15:58:31+00:00 failsafe armed 90s
+2026-10-15T15:58:43+00:00 DSI enabled=enabled dpms=On
+2026-10-15T15:58:43+00:00 dri: by-path card0 renderD128 
+2026-10-15T15:58:43+00:00 modules: panel_p60_mna_c07 msm 
+2026-10-15T15:58:43+00:00 gpu: gpu-initialized: 1 revision: 0 (7.3.0.1) 
+2026-10-15T15:58:43+00:00 failsafe disarmed
+2026-10-15T15:58:43+00:00 done
+=== rootfs ===
+/dev/sda42      2.0G  1.8G   76M   96% /
+=== xorg/desktop procs ===
+      1 xfce4-session
+      1 xfdesktop
+      1 xfwm4
+      1 Xorg
+=== EGL/freedreno ===
+EGL client extensions: EGL_EXT_device_base EGL_EXT_device_enumeration EGL_EXT_device_query EGL_EXT_platform_base EGL_KHR_client_get_all_proc_addresses EGL_EXT_client_extensions EGL_KHR_debug EGL_EXT_platform_device EGL_EXT_explicit_device EGL_EXT_platform_wayland EGL_KHR_platform_wayland EGL_EXT_platform_x11 EGL_KHR_platform_x11 EGL_EXT_platform_xcb EGL_MESA_platform_gbm EGL_KHR_platform_gbm EGL_MESA_platform_surfaceless
+EGL version: 1.5
+EGL vendor: Mesa Project
+EGL extensions: EGL_ANDROID_blob_cache EGL_ANDROID_native_fence_sync EGL_EXT_config_select_group EGL_EXT_create_context_robustness EGL_EXT_image_dma_buf_import EGL_EXT_image_dma_buf_import_modifiers EGL_EXT_query_reset_notification_strategy EGL_EXT_surface_compression EGL_IMG_context_priority EGL_KHR_cl_event2 EGL_
+libGLESv2 not present, using eglGetProcAddress: libGLESv2.so.2: cannot open shared object file: No such file or directory
+GL_VENDOR: freedreno
+GL_RENDERER: FD730
+GL_VERSION: OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.5
+GL_SHADING_LANGUAGE_VERSION: OpenGL ES GLSL ES 3.20
+GL_MAX_TEXTURE_SIZE: 16384
+EGL_PROBE_OK
+=== VERIFY_DONE ===

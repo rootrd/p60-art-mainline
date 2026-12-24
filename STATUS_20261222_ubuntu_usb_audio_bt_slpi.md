@@ -1,8 +1,10 @@
-# 2026-12-22 Ubuntu 24.04 当前状态（USB / 音频播放 / 蓝牙 / SLPI-SSC / 触控全屏均已打通）
+# 2026-12-22 Ubuntu 24.04 状态（USB / 音频 / 蓝牙 / SLPI-SSC / 触控 / 2026-12-24 GPU+DRM 更新）
 
 > 内核：`6.17.0-rc1-gc25f056e0c20-dirty #27`
-> 基线：simplefb + Xorg fbdev，1220x2700；`/dev/dri` 不存在
-> 所有改动均未修改 `/lib/modules.off`、`/etc/modprobe.d/p60-nodrm.conf`，未刷写启动分区。
+> 2026-12-24 起显示基线：**DRM/KMS + Adreno 730 GPU**（`/dev/dri/card0` + `renderD128`，Xorg modesetting + glamor FD730，DSI-1 1220x2700@120Hz）；此前 simplefb + Xorg fbdev 为历史基线
+> 未刷写启动分区；`/lib/modules.off` 与 `/etc/modprobe.d/p60-nodrm.conf` 保留，`/lib/modules` 仍无符号链接。
+
+> **2026-12-24 更新（GPU + DRM/KMS 打通并冷启动固化）**：`p60-display-up.service` 开机自动按 `p60gpuovl → p60nomodeset + p60dispfix`（含 GPU SMMU `iommu@3da0000` 启用）→ `msm.spp2.ko` → `panel-p60-mna-c07` 拉起；`DSI-1 connected/enabled/enabled`、`dpms=On`、`xrandr 1220x2700 120.00*+`、`/sys/kernel/debug/dri/0/gpu` `gpu-initialized: 1`、Xorg `glamor X acceleration enabled on FD730`、EGL `GL_VENDOR: freedreno` / `GL_RENDERER: FD730` / OpenGL ES 3.2 Mesa 25.2.8。sysrq 冷重启验收后 USB/WiFi/触控/音频/SLPI/蓝牙服务全部 active，USB + WiFi SSH 均可用。详见 **`P60_GPU_DRM_BRINGUP_2026-12-24.md`**。注意：有序 `systemctl reboot` 在 DRM 加载下仍可能卡住，用 `sync; echo b > /proc/sysrq-trigger` 或强启；`p60-ssh.sh` 自动全扫 `192.168.3.0/24` 应对 WiFi 动态 IP。
 
 > **2026-12-23 更新**：SLPI proximity 遮挡触发已验证（msg769 `raw_adc` 基线 ~541→遮挡 654–810→松开 453–509，`near_far` 仍 0），报告 `P60_SLPI_PROXIMITY_TRIGGER_2026-12-22.md`；蓝牙 HCI/扫描正常但外部不可见，排查显示扩展广播命令成功却无空中包，GPIO82 实为 SW_CTRL input（不可强制输出高），已排除 NVM/固件/电源轨/地址/WiFi 关联，详见 `P60_BLUETOOTH_RF_TX_INVESTIGATION_2026-12-23.md`。设备曾因 WiFi 卸载实验离线，恢复后需检查 WiFi/BT 服务并恢复原厂 firmware/NVM。
 
@@ -10,7 +12,7 @@
 
 | 子系统 | 状态 | 关键产物/证据 |
 |---|---|---|
-| 显示 | ✅ simplefb | `/dev/fb0`，无 `/dev/dri`；未加载 DRM/AUX |
+| 显示 | ✅ **DRM/KMS + Adreno 730 GPU**（2026-12-24） | `/dev/dri/card0` + `renderD128`；DSI-1 1220x2700@120 enabled/dpms On；`gpu-initialized: 1`；Xorg modesetting + glamor FD730；`p60-display-up.service` 自启（`ubuntu/drm-gpu/`，报告 `P60_GPU_DRM_BRINGUP_2026-12-24.md`）；旧 simplefb+fbdev 为历史基线 |
 | WiFi | ✅ ath11k + DHCP + SSH | `p60-wifi.service` |
 | USB data | ✅ USB2 RNDIS+ACM + SSH | `p60-usb-phy.service` + USB-only QMP（`typec → qmp-usbc → qmp-combo`），无 DRM 依赖；UDC `a600000.usb`，`usb0=192.168.42.1/24` |
 | 音频采集 | ✅ VA DMIC capture | `p60-audio-up.service`；声卡 `0 [SM8450HDK]`；`pcmC0D2c` 非零 PCM |

@@ -1,0 +1,14 @@
+/dts-v1/;
+/plugin/;
+
+&{/soc@0/gpu@3d00000} {
+	status = "okay";
+};
+
+&{/soc@0/gmu@3d6a000} {
+	status = "okay";
+};
+
+&{/soc@0/gpu@3d00000/zap-shader} {
+	firmware-name = "qcom/sm8450/a730_zap.mbn";
+};
