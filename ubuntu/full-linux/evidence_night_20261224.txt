@@ -95,3 +95,19 @@ GetActive=(false), no phoc error; SIGUSR1 wake restored bright=3284, grim rc=0 (
 Note: direct write of 0 is rewritten to 40 (~1%) within ~2s by desktop/backlight stack; near-black but not true 0.
 Launcher check: /usr/local/bin/plyra-preview-start.sh -> Godot preview-quantum PCK with --plyra-veil hash;
 /proc/<pid>/maps has 14 mappings of libplyra_veil.so/libaether_veil.so; MOBILE_SHELL_READY touch_first=true.
+
+== Improved p60-screen-idle.py (saved D-Bus prop + sysfs, shutdown restore) ==
+Test IDLE=10: idle sysfs=40 prop=0 (gsd-power follows sysfs); log saved_sysfs=3284 prop=80.
+SIGUSR1 wake: prop=80 sysfs=3284; test instance stopped before grim -> grim rc=0 (73KB).
+On SIGTERM (shutdown) daemon restores brightness before exit so systemd-backlight saves usable level.
+Startup: if gsd-power prop==0, restores last-good prop from ~/.local/state/p60-screen-idle.brightness (default 80).
+
+== systemctl poweroff test (22:48) ==
+Command: insmod p60failsafe.ko seconds=90; sync; systemd-run --on-active=3 systemctl poweroff.
+Log: "The system will power off now!"; reached poweroff.target; unmounted /data /home; systemd-shutdown
+Syncing filesystems/Sending SIGTERM; journal stopped. Device auto-restarted ~28s later (new boot id
+43fddd5e-64d0-46ea-902a-12f08555c4a7) instead of staying off; p60failsafe 90s did not fire.
+New boot automatically recovered: phosh active, all night modules loaded, p60-wifi inactive, p60-wifi-mods active,
+p60-bt-up active, wlp1s0 192.168.3.246/24, haptics/NFC/typec loaded; idle daemon writes backlight 40 w/o phoc errors.
+Likely causes: USB/charger-connected auto power-on, or UEFI PSCI SYSTEM_OFF implemented as reset.
+Morning retest: unplug USB then sync; systemctl poweroff; verify stay-off; power key boot.

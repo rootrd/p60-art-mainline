@@ -22,7 +22,7 @@
 | 蓝牙 RF TX | ❌ 未解决（见前序报告） | controller/hci0 正常，空口不可见；需外部设备/射频排查 |
 | SLPI proximity `near_far` | 🟡 raw ADC 已通，near_far 仍 0 | 前序报告；阈值配置待校准资料，未再冒险改配置 |
 | 相机 / Modem / GNSS / 指纹 | ❌ 主线缺口（未适配） | SM8450/P60 CAMSS、modem/IPA、GNSS、FPC 指纹均无主线驱动；列 blocked |
-| `systemctl poweroff` | ⏳ 待最终测试/明早电源键确认 | 有序 `systemctl reboot` 已多次通过，failsafe 可兜底 |
+| `systemctl poweroff` | ⚠️ 已测：有序关机完成但自动重启（未保持断电） | 22:48 测试：systemd 正常到达 `poweroff.target`、卸载 `/data` `/home`、`systemd-shutdown` 执行；约 30s 后设备自动重启（新 boot id `43fddd5e-…`），非卡死；怀疑 USB 在线充电触发自动开机或 UEFI PSCI SYSTEM_OFF 行为，明早拔 USB 复测 |
 
 ## 1. 冷启动验收与修复
 
@@ -43,7 +43,7 @@
 - 最终方案（`p60-screen-idle.py` 已重写）：
   - 不再调用 `ScreenSaver.SetActive(true)`，不触发 phoc DPMS；
   - 60s 无触摸时将 `/sys/class/backlight/p60-backlight/brightness` 写 0（p60 属 video 组，节点 `root:video 0664`；`dpms` 保持 On，DRM/Phosh 状态不动）；
-  - 收到 `p60thp` evdev 事件（或 `SIGUSR1` 测试信号）时恢复保存的亮度并尽力 `SetActive(false)`；
+  - 同时保存 gsd-power 的 D-Bus `Brightness` 属性（写 sysfs 0 后 gsd-power 会把属性同步成 0）；收到 `p60thp` evdev 事件（或 `SIGUSR1` 测试信号）时同时恢复 D-Bus 属性与 sysfs（属性 80 → sysfs 3284），并尽力 `SetActive(false)`；收到 SIGTERM（关机）且处于息屏时先恢复亮度再退出，避免 `systemd-backlight` 把 1% 存成下次开机亮度；启动时若发现属性为 0 则从 `~/.local/state/p60-screen-idle.brightness` 恢复上次非零亮度（默认 80）；
   - 另保留 p60 用户 dconf `org.gnome.settings-daemon.plugins.power idle-dim false`，避免 gsd-power 自动变暗干扰息屏/唤醒。
 - 验证：
   - `P60_IDLE_SECONDS=5` 加速测试与正常 60s 测试：`screen off after idle (saved=3284)`，brightness 降到 **40/4095（约 1%，实测直接写 0 后约 2s 会被桌面/背光栈回写到 40）**、`dpms=On`、无 phoc `power mode` 错误；该亮度接近黑屏但非完全 0，若明早觉得仍偏亮，下一步需查 40 写入者或修 phoc DPMS-off 竞态恢复 DCS 真关屏；
@@ -64,6 +64,15 @@
 - 设备节点：`/dev/i2c-0/1/2`、`1-005a`、`2-0028`、`0-0020`、`/dev/haptics`（`root:input 0660`）、`/sys/class/leds/vibrator`、`/sys/class/nfc/nfc0`、`/sys/class/typec/port0`。
 - 亮度 D-Bus 80→35→80：sysfs `3284→1459→3284`；音频 Sink 44/Source 45；WiFi 单 IP；`LANG=zh_CN.UTF-8`、`LANGUAGE=zh_CN:zh`；`idle-dim=false`；`p60-screen-idle active`。
 - 残余错误均为已知非阻塞：DT overlay memory leak 警告、缺少 `pam_lastlog.so`、BlueZ SAP/RFCOMM 权限/协议提示、PipeWire 探测未用 PCM 的通道错误。
+
+### 1.5 `systemctl poweroff` 实测（2026-12-24 22:48）
+
+- 操作：USB 连接 PC（RNDIS 在线）时 `insmod p60failsafe.ko seconds=90` 后 `systemd-run --on-active=3 --unit=p60-poweroff-test systemctl poweroff`。
+- 日志：`The system will power off now!` → 到达 `poweroff.target` → 卸载 `/data` `/home`、停止服务 → `systemd-shutdown[1]: Syncing filesystems... / Sending SIGTERM...`，随后 journal 停止；**系统在约 28 秒后自动重新启动**（新 boot id `43fddd5e-64d0-46ea-902a-12f08555c4a7`），期间 SSH 曾断开、USB RNDIS 短暂无响应，随后恢复；Phosh/模块在重启后自动恢复。p60failsafe 90s 未触发（关机流程 ~30s 内完成）。
+- 结论：**有序关机流程本身正常，不是此前担心的“关机卡死”**；但设备没有保持断电，而是重启。可能原因：
+  1. 供电在线（USB/充电器）时 PMIC/UEFI 关机后自动开机/充电启动；
+  2. Mu UEFI 的 PSCI SYSTEM_OFF 被实现为复位（需对照 vendor poweroff/PMIC 路径）。
+- 明早复测：拔掉 USB 线后执行 `sync; systemctl poweroff`，观察是否保持关机；若仍自动重启，再查 UEFI/PMIC 关机路径（保留 `p60failsafe` 兜底）。
 
 ## 2. AW86907 振动马达（已打通，物理手感明早确认）
 
@@ -190,7 +199,7 @@
 6. **充电/Type-C**：插 PD 充电器看 `cat /sys/class/typec/port0/power_role` / `power_operation_mode` 与充电功率；USB-C→DP 扩展坞看是否出画面（当前预计未配置完整）；USB3 线连 PC 看 `/sys/class/udc/a600000.usb/current_speed`。
 7. **Hall/磁吸保护套**：用磁铁靠近正面顶部/背面，读 PCA6416 line4/5 是否翻转（`gpio_read.py` 或后续 input 映射）。
 8. **Plyra quantum**：运行 `/usr/local/bin/plyra-preview-start.sh` 或桌面 Plyra；进入 设置→壁纸 选 **Aether Veil / Ink Tide**，确认量子动态背景、4–14 qubits 调节、切换流畅。
-9. **电源键/`systemctl poweroff`**：若今晚未测，明早先 `sync` 后运行 `systemctl poweroff` 验证干净关机，再用电源键开机；如出现关机卡住，记录串口/指示灯并保留 sysrq 兜底。
+9. **`systemctl poweroff`**：今晚 USB 在线测试结果为“有序关机后自动重启”；明早请**拔掉 USB 线**再 `sync; systemctl poweroff`，确认是否能保持断电，并用电源键重新开机。若仍自动重启，记录现象，下一步查 UEFI/PMIC poweroff 路径。
 10. **蓝牙**：用手机/PC 搜 `p60` 并尝试配对；当前预期仍搜不到（RF TX 问题需单独排查）。
 
 ## 9. 归档、回退与磁盘
