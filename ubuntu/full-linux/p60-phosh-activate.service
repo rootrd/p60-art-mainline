@@ -8,7 +8,7 @@ Before=graphical.target
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/usr/local/sbin/p60-activate-phosh-session.sh
-TimeoutStartSec=40
+TimeoutStartSec=75
 
 [Install]
 WantedBy=graphical.target

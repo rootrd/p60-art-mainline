@@ -1,0 +1,40 @@
+=== boot ===
+8ebfc142-ab60-43bb-9f82-c76064fed027
+2026-12-24T23:26:43+00:00
+up 1 minute
+=== activate log ===
+2026-12-24T23:25:12+00:00 p60 systemd[1]: Starting p60-phosh-activate.service - Activate P60 Phosh logind session after Phosh is up...
+2026-12-24T23:25:37+00:00 p60 p60-activate-phosh-session.sh[854]: p60-phosh-activate: phoc did not commit a plane (attempt 0); restarting phosh.service
+2026-12-24T23:26:05+00:00 p60 systemd[1]: Finished p60-phosh-activate.service - Activate P60 Phosh logind session after Phosh is up.
+=== phoc log ===
+2026-12-24T23:25:29+00:00 p60 capsh[1533]: Running compositor on wayland display 'wayland-0'
+2026-12-24T23:25:29+00:00 p60 phoc[1533]: Output 'DSI-1' added ('(null)'/'(null)'/'(null)'), 70mm x 156mm
+2026-12-24T23:25:37+00:00 p60 capsh[2089]: Running compositor on wayland display 'wayland-0'
+2026-12-24T23:25:37+00:00 p60 phoc[2089]: Output 'DSI-1' added ('(null)'/'(null)'/'(null)'), 70mm x 156mm
+2026-12-24T23:25:43+00:00 p60 capsh[2269]: Running compositor on wayland display 'wayland-0'
+2026-12-24T23:25:43+00:00 p60 phoc[2269]: Output 'DSI-1' added ('(null)'/'(null)'/'(null)'), 70mm x 156mm
+=== plane ===
+plane[41]: plane-0
+	crtc=crtc-0
+	fb=92
+		allocated by = phoc
+=== services ===
+phosh                    active
+p60-phosh-activate       active
+p60-display-up           active
+p60-wifi-mods            active
+p60-bt-up                active
+p60-audio-up             active
+NetworkManager           active
+sm.puri.Phosh.service                active
+p60-screen-idle                      active
+org.freedesktop.IBus.session.GNOME   active
+2269 /usr/bin/phoc -S -C /etc/phosh/phoc.ini -E bash -lc 'exec gnome-session --disable-acceleration-check --session=phosh '
+2421 /usr/bin/phosh-osk-stub --allow-replacement
+Type=wayland
+Active=yes
+State=active
+=== battery ===
+99% Charging
+=== ip ===
+wlp1s0           UP             192.168.3.251/24 

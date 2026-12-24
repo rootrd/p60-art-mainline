@@ -107,6 +107,15 @@
 - 处理：以 p60 用户设置 `sleep-inactive-ac-type='nothing'`、`sleep-inactive-battery-type='nothing'`、对应 timeout=0（dconf 持久化）。设置后 journal 无新 suspend 记录，主机 ping `192.168.3.248` 6/6 成功，电量 22%→23% `Charging`，Phosh/OSK/IBus/屏幕息屏服务均正常。
 - 保留 `p60-screen-idle` 60 秒背光息屏；若后续需要真正休眠省电，需先定位立即唤醒源（可能 rtc/触屏/USB/PMIC/蓝牙等）再重新启用。
 
+### 5.2 冷启动后看不到桌面：Phoc 首帧原子提交失败与自动恢复（2026-12-25 凌晨）
+
+- 现象：2026-12-24 15:42（boot `1677445b-…`）冷启动后 Phosh/OSK/IBus 服务全部 active、session `Active=yes`，但面板无桌面（黑屏/仅 fbcon），`grim` 截屏超时；`/sys/kernel/debug/dri/0/state` 显示 plane 仍为 `allocated by = [fbcon]`。journal 15:42:26 有 5 次 `phoc: connector DSI-1: Atomic commit failed: ??????` 和 `phosh: Failed to set gamma for DSI-1`，发生在 `p60-activate-phosh-session.sh` 执行 `loginctl activate`（15:42:27）之前；之后 phoc 不再重试。
+- 恢复/根因验证：`systemctl restart phosh.service` + 重新激活 session 后，新 phoc 正常接管 plane（`allocated by = phoc`），`grim` 截图成功；触屏唤醒日志正常（`wake by touch`）。推断：冷启动时 phoc 在 logind session/VT7 尚未 active 时做首次 modeset/atomic commit 失败，随后不会重试；第二次启动时 session 已 active 即成功。
+- 永久修复：`ubuntu/full-linux/p60-activate-phosh-session.sh`（设备 `/usr/local/sbin/p60-activate-phosh-session.sh`）在激活 session 后等待 2s，检查 `/sys/kernel/debug/dri/0/state` 是否包含 `allocated by = phoc`；若不是则自动 `systemctl restart phosh.service` 并重新等待 phosh/wayland、激活新 session（最多重试一次）。`p60-phosh-activate.service` `TimeoutStartSec` 40→75。
+- 冷启动实测（2026-12-25 00:25 本地 / 2026-12-24 23:25 UTC，boot `8ebfc142-ab60-43bb-9f82-c76064fed027`，WiFi IP `.251` 自动扫描）：脚本日志 `phoc did not commit a plane (attempt 0); restarting phosh.service`，最终 phoc 2269 接管 plane，Phosh session `Active=yes`，OSK/IBus/`p60-screen-idle` active，电池 99% Charging；截图 `ubuntu/full-linux/screenshot_coldboot_fixed_20261225.png` 显示中文应用网格。恢复过程约 28s（热重启清理 + systemd 5s 重启）；后续可考虑提前切 VT7 消除这 28s。
+- 证据：`ubuntu/full-linux/evidence_phoc_coldboot_recovery_20261225.txt`；恢复后手动截图 `screenshot_after_recover_20261225.png`。
+- 注意：屏幕 60 秒无操作后会自动背光息屏（属正常行为），轻触屏幕即可恢复亮度；若冷启动后触摸亮屏仍无画面，说明 Phoc 首帧失败，当前脚本会自动重启恢复。
+
 ## 6. 明早系统软件人工确认
 
 1. 打开文本编辑器/计算器/时钟/天气/图像查看器/NetSurf/设置/系统监视器/文件压缩器/字符/字体/磁盘/地图/文档查看器/Lollypop，确认中文名称与应用可启动；重点试 `设置` 的 Wi-Fi/蓝牙/显示/声音面板（`gnome-control-center` 首次启动会经 D-Bus 激活 accounts-daemon/colord 等）。
