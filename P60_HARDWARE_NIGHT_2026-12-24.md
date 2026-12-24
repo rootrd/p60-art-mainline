@@ -49,6 +49,7 @@
   - `P60_IDLE_SECONDS=5` 加速测试与正常 60s 测试：`screen off after idle (saved=3284)`，brightness 降到 **40/4095（约 1%，实测直接写 0 后约 2s 会被桌面/背光栈回写到 40）**、`dpms=On`、无 phoc `power mode` 错误；该亮度接近黑屏但非完全 0，若明早觉得仍偏亮，下一步需查 40 写入者或修 phoc DPMS-off 竞态恢复 DCS 真关屏；
   - `kill -USR1` 测试唤醒：brightness 恢复 3284，`dpms=On`，`grim` rc=0（72KB 截图）；真实触摸走同一 `wake()` 路径，明早手感确认；
   - 代价：息屏时面板仍保持扫描（不是 DCS sleep），省电略弱于原 DCS off，但牺牲少量待机功耗换取可靠息屏/唤醒；后续可再修 phoc 的 DPMS-off 竞态恢复 DCS 真关屏。
+  - 备注：手动快速 D-Bus 0↔80 调试时 phoc 曾打印 `connector DSI-1: Atomic commit failed`（其它驱动偶发 atomic 失败），但 grim rc=0、显示正常；正常 60s 息屏路径未再出现 `Failed to commit power mode change`。
 
 ### 1.3 WiFi 冷启动竞态（旧服务泄漏）
 
