@@ -119,7 +119,7 @@ free -m: total 10641 MiB, available ~9408 MiB
 | USB3 / Type-C PD / DP alt | ❌ 未做 | 当前 USB2 gadget/RNDIS/ACM 稳定基线 |
 | 有序 reboot/poweroff | ✅ reboot 已验证；poweroff 待测 | 2026-12-24 夜带 `p60failsafe.ko seconds=45` 兜底连续两次 `systemctl reboot` 成功（32s/26s，未触发 failsafe，journal 正常到 `reboot.target`）；此前卡死未复现。`systemctl poweroff` 留明早电源键验证后测；保留 sysrq b 兜底 |
 | Phosh WiFi 快捷开关 | ⚠️ 未整合 | 使用自定义 `p60-wifi.service`+wpa_supplicant；未装 NetworkManager，Phosh 顶栏无 WiFi 控制（WiFi/SSH 本身正常） |
-| 电源键 / 音量键 | ✅ 驱动/输入设备已启用（物理按键留明早） | 2026-12-24 夜：`p60keysovl.ko`（overlay 启用 pmk8350 pwrkey + PM8350 gpio6 gpio_keys vol_up）+ `qcom-pon.ko`（populate pwrkey）；`event1=gpio-keys KEY_VOLUMEUP`、`event2=pmic_pwrkey KEY_POWER`，冷启动自加载；明早实测按下/Phosh 电源菜单/长按关机 |
+| 电源键 / 音量键 | ✅ 已启用并用户实测正常 | `p60keysovl.ko`（overlay 启用 pmk8350 pwrkey + PM8350 gpio6 gpio_keys vol_up）+ `qcom-pon.ko`（populate pwrkey）；`event1=gpio-keys KEY_VOLUMEUP`、`event2=pmic_pwrkey KEY_POWER`，冷启动自加载；**用户实测电源键/音量上键、Phosh 电源菜单、息屏按键唤醒、长按关机/重启全部正常** |
 | 自动旋转 | ⚠️ 未适配 | SLPI 传感器未接 iio-sensor-proxy；靠触屏/Phosh UI 操作 |
 | 背光/息屏物理效果 | 🟡 需用户确认 | sysfs 与 DPMS/面板关屏链路已验证；明早可肉眼确认亮度变化与 60s 灭屏唤醒手感 |
 

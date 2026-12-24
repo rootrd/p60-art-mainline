@@ -28,7 +28,7 @@
   SM8450-HDK Headset Jack kbd event3
 /proc/modules: p60keysovl + qcom_pon 自动加载
 ```
-**物理按下验证留明早**：按电源键应能触发 Phosh 电源菜单/息屏唤醒；音量上键应出现 KEY_VOLUMEUP 事件；长按电源/关机行为待实测（见下节）。
+**物理按下验证（用户 2026-12-24 实测）**：电源键 / 音量上键实体按下、Phosh 电源菜单、息屏按键唤醒、长按关机/重启 **全部正常**。后续 `systemctl poweroff` 可结合电源键开机继续验证。
 
 ## 2. PM8350C RGB LED（LPG）已出现并可控
 
@@ -75,9 +75,9 @@
 
 ## 7. 明早 / 后续人工或物理确认
 
-1. 实测电源键/音量上键（输入事件、Phosh 电源菜单、息屏按键唤醒、长按关机/重启）。
+1. ✅ 实测电源键/音量上键（输入事件、Phosh 电源菜单、息屏按键唤醒、长按关机/重启）——用户确认全部正常。
 2. 确认 RGB LED 物理位置/颜色（`/sys/class/leds/p60-rgb` 设低亮度颜色）。
-3. 测试 `systemctl poweroff`（需电源键能开机）。
+3. 测试 `systemctl poweroff`（电源键开机已验证可用）。
 4. 触摸唤醒 60s 息屏体验（`p60-screen-idle.service`，已实测自动关屏与 `SetActive(false)` 唤醒链路）。
 5. 背光实际亮度手感、Phosh 亮度和屏幕关断效果。
 6. 其余硬件项按上表顺序推进（振动/闪光灯/NFC 可做；GNSS/相机/Modem blocked）。

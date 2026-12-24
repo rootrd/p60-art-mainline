@@ -13,8 +13,8 @@
 - 前置：Phosh 0.38 继续作稳定回退；**已安装 `mesa-vulkan-drivers 25.2.8` + `vulkan-tools`，`vulkaninfo --summary` 验证 Turnip Adreno (TM) 730 / Vulkan API 1.4.318 / DRIVER_ID_MESA_TURNIP（证据 `ubuntu/full-linux/evidence_vulkan_turnip_20261224.txt`）**；Godot 4.8 ARM64 二进制放 O:/data（不要放 C:）；Python 3.11+/`cc`/中文字体；`--quantum` 需 AetherLang SDK（`aethc` on PATH）；`--linux-apps` 需 Rust/Cargo + Wayland/Pixman/xkbcommon 开发库；`--pin` 需 OpenSSL 开发库；终端为 C PTY + libvterm。
 - 启动时机：**A（按键）及 1-5 剩余硬件/稳定性项全部完成后**；先跑 `python3 tools/mobile/preview.py --handheld`（`--no-terminal` 可跳过 `cc`），再逐步启用 `--quantum`/`--linux-apps`，最后评估作为 Phosh 替代会话接入。
 
-### A. 电源键 / 音量键（代码/驱动已于 2026-12-24 夜打通，物理按键实测留明早）
-- **2026-12-24 夜完成**：`p60keysovl.ko` 启用 `pon_pwrkey`（KEY_POWER）并添加 PM8350 gpio6 `gpio_keys/vol_up`（KEY_VOLUMEUP）；先加载 overlay 再加载 `qcom-pon.ko` 让 PON populate pwrkey；已写入开机脚本；冷启动后输入设备为 `event1 gpio-keys`、`event2 pmic_pwrkey`（能力位已核对）。**明早验证**：物理按键事件、Phosh 电源菜单、息屏唤醒、长按关机；`systemctl reboot` 已两次成功，`systemctl poweroff` 留明早测。
+### A. 电源键 / 音量键（✅ 2026-12-24 夜已打通并用户实测正常）
+- **2026-12-24 夜完成并实测**：`p60keysovl.ko` 启用 `pon_pwrkey`（KEY_POWER）并添加 PM8350 gpio6 `gpio_keys/vol_up`（KEY_VOLUMEUP）；先加载 overlay 再加载 `qcom-pon.ko` 让 PON populate pwrkey；已写入开机脚本；冷启动后输入设备为 `event1 gpio-keys`、`event2 pmic_pwrkey`。**用户实测电源键/音量上键、Phosh 电源菜单、息屏按键唤醒、长按关机/重启全部正常**；`systemctl reboot` 已两次成功，`systemctl poweroff` 可继续测。
 - 原始现状：`/proc/bus/input/devices` 只有 `p60thp`（event0）和 `Headset Jack`（event1），**无电源/音量键输入设备**。
 - 根因/线索：
   - 电源键：主线 `pmk8350.dtsi` 的 `pon_pwrkey` (`compatible="qcom,pmk8350-pwrkey"`, `linux,code=KEY_POWER`) 明确 `status = "disabled"`，P60 DTS 未 enable；驱动 `CONFIG_INPUT_PM8941_PWRKEY=y` 已内建，`/sys/bus/platform/drivers/pm8941-pwrkey` 已注册但无设备。vendor runtime FDT 的 pwrkey 有 `interrupts=<0 0x13 7 3>` + `pm8010-reset-gpios`。
