@@ -1,275 +1,160 @@
-# P60 Art GPU + DRM/KMS 打通与冷启动固化（2026-12-24）
+# P60 Art GPU + DRM/KMS 打通、物理屏显示修复与冷启动固化（2026-12-24）
 
 > 设备：Huawei P60 Art (`MNA-AL00A` / SM8475 / cape) Ubuntu 24.04
 > 内核：`6.17.0-rc1-gc25f056e0c20-dirty`
-> 目标：打通 Adreno 730 GPU + DRM/KMS（DPU/DSI/面板），并固化开机自启；**硬前提：USB、WiFi、触控、音频、SLPI、蓝牙控制器等其它硬件保持可用**。
-> 注：设备无 RTC，启动后时钟为假时间 `2026-10-15 15:58 UTC`；下文设备日志时间戳只用于同一启动内的相对顺序，uptime 为真实运行秒数。
+> 目标：打通 Adreno 730 GPU + DRM/KMS（DPU/DSI/CPHY/面板），让物理屏正常显示，并固化开机自启；**硬前提：USB、WiFi、触控、音频、SLPI、蓝牙控制器等其它硬件保持可用**。
+> 注：设备无 RTC，启动后时钟为假时间 `2026-10-15 15:58 UTC`；日志时间戳只用于同一启动内的相对顺序。
 
 ## 结论
 
-**GPU + DRM/KMS 已打通，并完成 sysrq 冷重启后的开机自启验收**：
+**GPU + DRM/KMS + 物理屏显示已全部打通，冷启动后 XFCE 桌面在物理屏上正常显示，无花屏/条纹。**
 
-- DRM/KMS：`/dev/dri/card0` + `/dev/dri/renderD128`；`card0-DSI-1/status=connected`、`enabled=enabled`、`dpms=On`；`xrandr` 显示 `DSI-1 connected 1220x2700+0+0`、`1220x2700 120.00*+`。
-- GPU：`/sys/kernel/debug/dri/0/gpu` 显示 `gpu-initialized: 1`、`revision: 0 (7.3.0.1)`；dmesg 显示 `bound 3d00000.gpu (ops a3xx_ops [msm])`、GMU 固件 `v4.0.7`、`Initialized msm 1.13.0 for ae01000.display-controller on minor 0`。
-- Xorg：使用 `modesetting` 驱动 `/dev/dri/card0`，`glamor X acceleration enabled on FD730`、`glamor initialized`；XFCE 会话（`xfce4-session`/`xfwm4`/`xfdesktop`）正常运行。
-- Mesa/EGL 直接探针：EGL 1.5 surfaceless 初始化成功，`GL_VENDOR: freedreno`、`GL_RENDERER: FD730`、`GL_VERSION: OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.5`、`GL_MAX_TEXTURE_SIZE: 16384`、`EGL_PROBE_OK`。
-- 持久化：`p60-display-up.service` 已 enabled；冷启动（`sync; echo b > /proc/sysrq-trigger`）后服务在 boot 约 18s 自动运行、约 42s 前完成（PID1 15:58:11 → 服务 15:58:29–15:58:43 → 验证时 uptime 296s）。
-- 基线服务全部保持 active：`p60-display-up`、`lightdm`、`p60-wifi`、`p60-bt-up`、`p60-usb-phy`、`p60-usb-gadget`、`p60-slpi-up`、`p60-touch`、`p60-audio-up`、`bluetooth`。
-- 双通道 SSH：USB `usb0=192.168.42.1/24` 与 WiFi `wlp1s0=192.168.3.202/24` 均实测可用。
-- rootfs：清理旧 journal 后 `2.0G` 中 `144M` 可用（93%），未新增镜像/刷写。
+- 物理屏：最终用户照片确认桌面完整显示、颜色正确、无竖条纹/花屏（`ubuntu/drm-gpu/evidence/final_physical_display_20261224.jpg`）；Xorg root 抓图见 `evidence/screen_20261224_final_xorg.png`。
+- DRM/KMS：`/dev/dri/card0` + `/dev/dri/renderD128`；`card0-DSI-1/status=connected`、`enabled=enabled`、`dpms=On`；1220x2700@120Hz。
+- GPU：`gpu-initialized: 1`、`revision: 0 (7.3.0.1)`；Mesa/EGL `GL_VENDOR: freedreno`、`GL_RENDERER: FD730`、`OpenGL ES 3.2 Mesa 25.2.8`。
+- Xorg/XFCE：modesetting + glamor FD730，XFCE 桌面正常渲染；启用 `SWCursor`（软件光标）。
+- 基线服务全部 active：`p60-display-up`、`lightdm`、`p60-wifi`、`p60-bt-up`、`p60-usb-phy`、`p60-usb-gadget`、`p60-slpi-up`、`p60-touch`、`p60-audio-up`、`bluetooth`。
+- 双通道 SSH：USB `usb0=192.168.42.1/24` 与 WiFi `wlp1s0=192.168.3.202/24` 可用；`p60-ssh.sh` 支持 USB → 缓存 WiFi → 全扫 `192.168.3.0/24`。
+- 设备 rootfs 清理 journal 后约 113M 可用（94%）。
 
-## 根因与修复
+## 修复总览
 
-之前“DRM 一加载就冻屏/掉 USB”“GPU 不初始化/绑定 -19”不是单点硬件问题，而是 4 个独立问题叠加：
+### A. 早期 DRM/GPU 绑定问题（上午阶段）
 
-### 1. overlay phandle 被动态分配段挤掉（DSI 找不到 panel）
+1. **overlay phandle 被动态分配段挤掉**：旧 overlay 写死 `remote-endpoint=0x1368`，被音频/SLPI/ADC overlay 占用后 DSI 绑定失败（`failed to bind ae94000.dsi: -19`）。修复：`p60dispfix.dts` 用 `__local_fixups__` 动态重定位 panel endpoint phandle 和 pinctrl phandle。
+2. **GPU SMMU `iommu@3da0000` 为 disabled**：GMU probe `-ENODEV`，Adreno 绑定失败。修复：`p60dispfix.dts` `fragment@7` 将该 IOMMU 置 `"okay"`。
+3. **GPU/GMU 必须在 msm 绑定 DRM master 之前启用**：`p60gpuovl.ko` 打开 `gpu@3d00000`、`gmu@3d6a000`、`zap-shader` firmware；加载顺序必须先 `p60gpuovl.ko` 再 msm。
+4. **fbdev Xorg 占 `/dev/fb0` 时热切 DRM 会冻屏**：脚本先停 lightdm、移走 `20-p60-fbdev.conf`，再加载 DRM/panel，最后启动 lightdm。
+5. **模块/固件细节**：全部用绝对路径 `insmod`（不要 modprobe）；保留 `/lib/modules` 无符号链接；加载 msm 前通过 `p60nomodeset.ko` 清 `video_nomodeset`；使用 P60 vendor-signed `a730_zap.mbn`、`a730_sqe.fw`、`gmu_gen70000.bin`。
 
-启动时音频/SLPI/ADC overlay 已占用 `0x5000xxxx` 段 phandle（如 panel endpoint 实际为 `0x50003239`），旧 `p60ovl_try3.ko` 把 `ports/port@1/endpoint/remote-endpoint` 写死为 `0x1368`，导致：
+### B. 物理屏花屏/条纹根因（晚间阶段）
 
-```
-msm_dpu ... failed to bind ae94000.dsi: -19
-panel-p60-mna-c07 ... attach failed: -ENODEV
-```
+早期 DRM/GPU/Xorg 已经正常（Xorg 抓图能看到完整桌面），但物理屏停在旧帧/随后显示花屏条纹。逐项拆分验证后确认是 **DSI/CPHY 链路与 DSC 配置/参数叠加问题**，最终全部修复：
 
-修复：新建 `p60dispfix.dts`（源码 `ubuntu/drm-gpu/p60dispfix.dts`，构建 `build_dispfix.sh`，产物 `ubuntu/drm-gpu/modules/p60dispfix.ko`，md5 `510316a19f6897f01ff171452491c8e4`）：
+1. **P60 是 2-lane CPHY，不是 4-lane**（vendor DTS `lane-0-state`/`lane-1-state` only，`lanes-per-sublink=2`）：
+   - overlay `data-lanes = <0 1>`；
+   - 面板驱动二进制补丁把 `dsi->lanes=4` 改为 `2`（`panel-p60-lanes2.ko`，md5 `dcf036e3e1fe89bd6870b38a8a1ef2a9`）。
+2. **PHY 逻辑→物理 lane 映射不能写死 4-lane identity**：`dsi_phy_7nm.c` 根据 DT `data-lanes` 生成 `LANE_CFG0/1`；P60 得到 `LANE_CFG0=0x21`、`LANE_CFG1=0x0`、`LANE_CTRL0=0x13`（BIT4 clock + lane0/1）。
+3. **SM8475 PHY v4.3.2（rev 0x25）CPHY LDO/rescode quirk**：V4_3 分支的 CPHY 默认值不工作；对 `REVISION_ID0 & 0xf0 == 0x20` 采用 `VREG_CTRL_0=0x45`、`VREG_CTRL_1=0x41`、rescode top/bot=0。修复后物理屏首次出现真实 DPU 输出内容。
+4. **10bpc DSC command-mode RGB888 链路时钟纠正**：`dsi_get_pclk_rate()` command mode 用 DSI format bpp（RGB888=24），不能用心 bpc*3=30（会欠频）。修复后 P60 链路时钟：
+   - `pclk=154,638,764 Hz`，`byteclk=115,979,073 Hz`，`bitclk=811,853,511 Hz`（CPHY bitclk=byteclk×7），与 vendor 目标 840MHz 同量级且带宽充足。
+5. **清除 DSI compression 残留上位 16 bit**：`DSI_CMD_COMPRESSION_MODE_CTRL` 全写而非 read-modify-write 保留 bootloader 残留；`CTRL2` 写 `slice_chunk_size`。P60 最终：`CTRL=0x00003921`（spp=2, eol=2, pkt_per_line=1）、`CTRL2=0x00000262`（610）。
+6. **★ 花屏/条纹最终根因：DSC RC 表 vendor 差异 `range_max_qp[0]=8`**：
+   - mainline `drm_dsc_setup_rc_params(dsc, DRM_DSC_1_1_PRE_SCR)` 的 10bpc/8bpp 表使用 VESA E-5 值 `range_max_qp[0]=4`；
+   - P60 面板 DDIC 使用 Qualcomm/Huawei vendor pre-SCR 表（DSC model 值 `range_max_qp[0]=8`，Huawei LCDKit 10bpc/8bpp 表同值）。该值不匹配会导致整体花屏：平色仍可识别但每个 slice 末尾出现竖条带，文字/图标等细节全糊。
+   - 最终在 `dsi_populate_dsc_params()` 中把 `dsc->rc_range_params[0].range_max_qp` 设为 `8`（编码器寄存器与发送给面板的 PPS 同步修改）。单改这一项后物理屏完全正常（用户确认“正常了”，最终照片见证据）。
+7. **排除项（A/B 实测无改善，最终不采用）**：
+   - `slices_per_pkt` 1 vs 2（vendor XML 为 2，最终保持 2）；
+   - `widebus` on vs off（最终保持默认 on）；
+   - 2:2:1（2 LM / 2 DSC） vs 1:1:1（1 LM / 1 DSC，单 DSC 编码 2 slice）：同样花屏，排除双 DSC 合并；
+   - `initial_lines` 3（Hardent 模型）vs 2（上游近似）：最终恢复上游公式（`ilines=2`）；
+   - 推测性写 DSI `STREAM1` 寄存器：已移除；
+   - 面板 reset/no-reset、skip-init：最终启用 reset 并正常初始化。
+   - `RGB101010` 格式：P60 vendor `mdss-dsi-bpp=24`（RGB888）；且 dispcc pclk0 分频表无 128.04MHz 对应档位，`clk_set_rate` 返回 -22，不作为最终方案。
+8. **面板 reset GPIO**：overlay 恢复 `reset-gpios = <0x94 0x59 0x01>`（TLMM phandle 0x94，GPIO89，active-low）；`p60dispfix.ko` 最终 md5 `4dffe991d72e318d04b88b6e9332a890`。正常执行硬复位 + 105 条 vendor init + PPS + compression mode。
+9. **Xorg 光标**：最终启用 `/etc/X11/xorg.conf.d/30-p60-swcursor.conf`（`Option "SWCursor" "true"`）；硬件 cursor plane 未单独复测（最终照片里软件光标箭头正常显示）。
 
-- 合并 mdss/dpu/dsi/phy/panel/data-lanes/gpio86 TE pinctrl；
-- 用 `__local_fixups__` 动态重定位 panel endpoint phandle 和 pinctrl phandle；
-- 注意 fragment@3 给 panel 的 `phandle = <0x1234>` 只是 overlay 本地占位，由 `__local_fixups__` 和 fragment@4 的 `remote-endpoint` 一起重定位；实际运行时 `panel_ep_phandle == dsi_remote == 0x50003239`。
+### C. 最终 DSC/DSI 参数状态
 
-### 2. live FDT 里 GPU SMMU `iommu@3da0000` 是 disabled（GMU probe -ENODEV）
-
-启动 FDT 的 `/soc@0/iommu@3da0000` 为 `status = "disabled"`，导致 Adreno GMU 内存探测时 `msm_iommu_new()` 返回 NULL：
-
-```
-adreno 3d00000.gpu ... failed to load adreno gpu
-msm_dpu ... failed to bind 3d00000.gpu: -19
-```
-
-修复：`p60dispfix.dts` 增加 `fragment@7` 将 `/soc@0/iommu@3da0000` 置为 `"okay"`。修复后 dmesg：
-
-```
-platform 3d6a000.gmu: Adding to iommu group 17
-msm_dpu ae01000.display-controller: bound 3d00000.gpu (ops a3xx_ops [msm])
-```
-
-### 3. GPU/GMU 必须在 msm 绑定 DRM master 之前启用
-
-`p60gpuovl.ko`（源码 `ubuntu/drm-gpu/p60gpuovl.c` / `p60gpu.dts`，md5 `772aeb3e354be5ecde114c91a88f00c3`）启用：
-
-- `/soc@0/gpu@3d00000` status okay
-- `/soc@0/gmu@3d6a000` status okay
-- `/soc@0/gpu@3d00000/zap-shader` `firmware-name = "qcom/sm8450/a730_zap.mbn"`
-
-若在 `msm` 之后才加载，DRM master 已经绑定完成，dmesg 会报 `no GPU device was found` 且没有 `/sys/kernel/debug/dri/0/gpu`。正确顺序是 **先 `p60gpuovl.ko`，再 `msm.spp2.ko`**。
-
-### 4. fbdev Xorg 占用 `/dev/fb0` 时热切 DRM 会冻屏
-
-必须先 `systemctl stop lightdm`，把 `/etc/X11/xorg.conf.d/20-p60-fbdev.conf` 移到 `/root/p60displaytry/xorgbak/`，再加载 DRM/panel，最后 `systemctl start lightdm`；不能在 fbdev Xorg 还占着 `/dev/fb0` 时 `systemctl restart lightdm`（会触发 `fb0: sys_imageblit: framebuffer is not in virtual address space` / Xorg FBIOPUT_VSCREENINFO 失败/卡死）。
-
-### 5. 模块版本与加载细节
-
-- 使用历史验证过的 `msm.spp2.ko`（`/root/p60displaytry/msm.spp2.ko`，md5 `e5ea0fc60e144194fcc7ba3a23998fe6`，含 P60 DSC 2-slice / DSI C-PHY / `dsc_slice_per_pkt=2` 修复与 `P60DSC2` 日志）。
-- 面板驱动 `/lib/modules.off/6.17.0-rc1-gc25f056e0c20-dirty/extra/p60drm/panel-p60-mna-c07.ko`，md5 `4e8bf2eb519b51a3a8312f7eb5b9a9cb`（含 0x51 背光最大亮度补丁），仓库备份在 `ubuntu/drm-gpu/modules/panel-p60-mna-c07.ko`。
-- 依赖模块从 `/lib/modules.off/.../extra/p60drm/` 显式 `insmod`：`backlight drm_mipi_dsi drm drm_exec drm_gpuvm gpu-sched drm_kms_helper drm_client_lib mdt_loader ocmem ubwc_config llcc-qcom cec drm_display_helper drm_dp_aux_bus dispcc-sm8450 gpucc-sm8450`。注意连字符文件名 `gpu-sched.ko` / `llcc-qcom.ko`。
-- **保持 `/lib/modules` 无符号链接**，不要用 `modprobe msm`（会依赖缺失/走错路径）；脚本全部绝对路径 `insmod`。
-- 加载 msm 前从 `/proc/kallsyms` 读出 `video_nomodeset` 地址并 `insmod /root/p60displaytry/p60nomodeset.ko addr=0x...`，清除 cmdline `nomodeset` 对模块模式设置的限制。
-- 启动 cmdline 保持原样（含 `nomodeset`），不需要改 bootloader/启动分区。
-- 固件 `/lib/firmware/qcom/sm8450/a730_zap.{mbn,mdt,b00,b01,b02,elf}` + `/lib/firmware/qcom/a730_sqe.fw` + `/lib/firmware/qcom/gmu_gen70000.bin` 已是 P60 vendor-signed；dmesg 显示 `loaded qcom/a730_sqe.fw`、`loaded qcom/gmu_gen70000.bin`、`Loaded GMU firmware v4.0.7`。
+- 拓扑：`2:2:1`（2 LM each 610x2700，2 DSC encoders DCE_0 subblock 0/1，1 INTF1）
+- `slice=610x12`、`slice_count=2`、`bpc=10`、`bpp=8`、`slice_chunk=610`、`spp=2`、`pkt_per_line=1`
+- `pic=1220x2700`、`initial_lines=2`、`mode=DSC_MODE_SPLIT_PANEL|DSC_MODE_MULTIPLEX (0x3)`
+- `DSI`：lanes=2、CPHY=1、format=RGB888、widebus=1、wide=1
+- 时钟：`pclk=154,638,764`、`byteclk=115,979,073`、`bitclk=811,853,511`
+- `DSC_CMN_MAIN_CNF=0x83`、`DSC_MAIN_CONF=0x101202da`、`DSC_CFG=0x00023001`、`DSC_MISC_SIZE=0x262`
+- PPS/RC：标准 pre-SCR 10bpc/8bpp，唯一 vendor 修正 `range_max_qp[0]=8`
 
 ## 设备固化方案
 
-设备端路径：
+设备端路径（最终）：
 
 | 路径 | 作用 |
 |---|---|
-| `/root/p60displaytry/drm_full_up.sh` | 完整拉起脚本（源文件；内容与 `ubuntu/drm-gpu/drm_full_up.sh` 一致） |
-| `/usr/local/sbin/p60-display-up.sh` | 由 `install_disp_service.sh` 复制上述脚本；旧脚本备份 `/opt/p60display-up.sh.pre_drmfix.bak` |
-| `/etc/systemd/system/p60-display-up.service` | oneshot + `RemainAfterExit=yes`，`After=multi-user.target network.target systemd-udev-settle.service`，`WantedBy=multi-user.target`，已 enabled |
-| `/root/p60displaytry/p60failsafe.ko` | `seconds=90` 看门狗：拉起期间若内核卡死则 `emergency_restart()`，成功结束时 `rmmod` 解除 |
-| `/root/p60displaytry/msm.spp2.ko` | 历史验证 msm（md5 e5ea…） |
-| `/root/p60displaytry/p60gpuovl.ko` / `p60dispfix.ko` / `p60nomodeset.ko` | GPU/display/SMMU overlay 与 nomodeset 清除模块 |
-| `/root/p60displaytry/xorgbak/20-p60-fbdev.conf` | 原 fbdev Xorg 配置备份（当前已从 `/etc/X11/xorg.conf.d/` 挪走） |
-| `/root/p60displaytry/verify_drm_gpu.sh` | 冷启动验收脚本 |
-| `/root/p60displaytry/egl_probe.py` | Mesa EGL/GLES freedreno 探针 |
+| `/root/p60displaytry/drm_full_up.sh` → `/usr/local/sbin/p60-display-up.sh` | 完整拉起脚本（md5 `fdd1e543a9e64f4883666d68bc84c4f5`，支持可选 `msm.params` 但当前文件不存在） |
+| `/etc/systemd/system/p60-display-up.service` | oneshot + `RemainAfterExit=yes`，开机自动运行 |
+| `/root/p60displaytry/p60failsafe.ko` | `seconds=90` 看门狗，拉起成功解除 |
+| `/root/p60displaytry/msm.fixed.ko` | 最终 msm.ko（31MB，md5 `d9b9b1335a9359af3a345a465eaf4b9a`，含全部 P60 显示修复） |
+| `/root/p60displaytry/msm.spp2.ko` | 历史备份（md5 `e5ea0fc60e144194fcc7ba3a23998fe6`） |
+| `/root/p60displaytry/p60dispfix.ko` | overlay：DSI/PHY/panel/reset GPIO89/TE/IOMMU（md5 `4dffe991d72e318d04b88b6e9332a890`） |
+| `/root/p60displaytry/p60gpuovl.ko` | GPU/GMU overlay（md5 `772aeb3e354be5ecde114c91a88f00c3`） |
+| `/root/p60displaytry/p60nomodeset.ko` | 清 `video_nomodeset`（md5 `d7577d178371e049eb8194990188d171`） |
+| `/root/p60displaytry/panel-p60-lanes2.ko` | 2-lane 面板驱动（md5 `dcf036e3e1fe89bd6870b38a8a1ef2a9`，脚本优先加载） |
+| `/lib/modules.off/.../extra/p60drm/panel-p60-mna-c07.ko` | 原始 4-lane 面板模块备份（md5 `4e8bf2eb519b51a3a8312f7eb5b9a9cb`） |
+| `/etc/X11/xorg.conf.d/30-p60-swcursor.conf` | Xorg SWCursor |
+| `/root/p60displaytry/xorgbak/20-p60-fbdev.conf` | 原 fbdev Xorg 配置备份 |
 
-`p60-display-up.sh` 启动流程：
-
-1. 若 `/dev/dri/card0` 已存在且 `msm` 已加载则直接退出；
-2. 把剩余 `20-p60-fbdev.conf` 移入 `xorgbak/`；
-3. `systemctl stop lightdm`，睡 2s；
-4. 挂 `p60failsafe.ko seconds=90`；
-5. 按依赖顺序 `insmod` DRM/时钟/辅助模块；
-6. `insmod p60gpuovl.ko`（启用 GPU/GMU，必须在 msm 前）；
-7. 从 `/proc/kallsyms` 取 `video_nomodeset` 地址 → `insmod p60nomodeset.ko addr=...` → `insmod p60dispfix.ko`（含 SMMU `iommu@3da0000` 启用）；
-8. `insmod msm.spp2.ko`；
-9. `insmod panel-p60-mna-c07.ko` 触发 DSI component attach 和 DRM master bind；
-10. `systemctl start lightdm`，记录 DSI/dri/gpu 状态，`rmmod p60failsafe` 解除看门狗。
-
-安装服务（已在本机执行过一次）：`sh /root/p60displaytry/install_disp_service.sh`。
+`p60-display-up.sh` 流程：停 lightdm → 挂 failsafe(90s) → 按序 insmod DRM/时钟依赖 → 启用 GPU/GMU overlay → 清 nomodeset → 加载 p60dispfix overlay → 加载 msm.fixed.ko → 加载 panel-p60-lanes2.ko → 启动 lightdm → 检查 DSI/dri/gpu → 解除 failsafe。
 
 ### 回退方法（保留可用）
 
 ```sh
 systemctl disable --now p60-display-up.service
 cp /root/p60displaytry/xorgbak/20-p60-fbdev.conf /etc/X11/xorg.conf.d/
-# 然后立即重启（sysrq b）或长按电源；服务禁用后不会自动加载 DRM，恢复 simplefb + Xorg fbdev 基线
+# 删除 /etc/X11/xorg.conf.d/30-p60-swcursor.conf（可选）
+# 然后 sysrq b 或长按电源；服务禁用后不会自动加载 DRM，恢复 simplefb + Xorg fbdev 基线
 ```
 
-## 冷启动验收证据（2026-12-24）
+## 最终验收证据（2026-12-24 晚）
 
-完整快照：`ubuntu/drm-gpu/evidence/gpu_drm_verify_20261224.log`（设备端 `verify_drm_gpu.sh` 于 uptime 296s 采集）。
+设备最终冷启动后：
 
-关键输出：
-
-```
-=== services ===
-p60-display-up         active
-lightdm                active
-p60-wifi               active
-p60-bt-up              active
-p60-usb-phy            active
-p60-usb-gadget         active
-p60-slpi-up            active
-p60-touch              active
-p60-audio-up           active
-bluetooth              active
-=== p60-display-up unit ===
-ExecMainStartTimestamp=Thu 2026-10-15 15:58:29 UTC
-ActiveState=active
-SubState=exited
-ActiveEnterTimestamp=Thu 2026-10-15 15:58:43 UTC
-=== /dev/dri ===
-crw-rw---- 1 root video  226,   0 ... card0
-crw-rw---- 1 root render 226, 128 ... renderD128
-=== DSI-1 ===
-card0-DSI-1/status=connected
-card0-DSI-1/enabled=enabled
-card0-DSI-1/dpms=On
-=== xrandr ===
-Screen 0: minimum 320 x 200, current 1220 x 2700, maximum 16383 x 16383
-DSI-1 connected 1220x2700+0+0 (normal left inverted right x axis y axis) 0mm x 0mm
-   1220x2700    120.00*+
-=== Xorg glamor ===
-[    28.434] (II) modeset(0): using drv /dev/dri/card0
-[    28.530] (II) modeset(0): glamor X acceleration enabled on FD730
-[    28.530] (II) modeset(0): glamor initialized
-[    28.530] (II) modeset(0): Modeline "1220x2700"x120.0  421.56  1220 1246 1248 1284  2700 2716 2720 2736 (328.3 kHz eP)
-[    28.530] (II) modeset(0): Output DSI-1 connected
-=== GPU debugfs ===
-gpu-initialized: 1
-revision: 0 (7.3.0.1)
-Xorg          1188 ... master y ...
-xfce4-session 1205 ...
-=== GPU IRQs ===
-226: 500 ... msm_mdss 0 Edge msm
-227: 167 ... msm_mdss 4 Edge dsi_isr
-228: 107 ... GICv3 332 Level gpu-irq
-230:   0 ... GICv3 337 Level gmu
-=== dmesg GPU/DRM ===
-platform 3d6a000.gmu: Adding to iommu group 17
-msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops [msm])
-adreno 3d00000.gpu: supply vdd not found, using dummy regulator
-adreno 3d00000.gpu: supply vddcx not found, using dummy regulator
-msm_dpu ae01000.display-controller: bound 3d00000.gpu (ops a3xx_ops [msm])
-dpu hardware revision:0x80050000
-[drm] Initialized msm 1.13.0 for ae01000.display-controller on minor 0
-loaded qcom/a730_sqe.fw ...
-loaded qcom/gmu_gen70000.bin ...
-[drm] Loaded GMU firmware v4.0.7
-msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
-=== EGL/freedreno ===
-EGL version: 1.5
-EGL vendor: Mesa Project
-GL_VENDOR: freedreno
-GL_RENDERER: FD730
-GL_VERSION: OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.5
-GL_SHADING_LANGUAGE_VERSION: OpenGL ES GLSL ES 3.20
-GL_MAX_TEXTURE_SIZE: 16384
-EGL_PROBE_OK
-=== network ===
-usb0             UP             192.168.42.1/24
-wlp1s0           UP             192.168.3.202/24
-```
-
-`/root/drm_full_up.log` 冷启动记录：
-
-```
-2026-10-15T15:58:29+00:00 begin
-2026-10-15T15:58:31+00:00 failsafe armed 90s
-2026-10-15T15:58:43+00:00 DSI enabled=enabled dpms=On
-2026-10-15T15:58:43+00:00 dri: by-path card0 renderD128
-2026-10-15T15:58:43+00:00 modules: panel_p60_mna_c07 msm
-2026-10-15T15:58:43+00:00 gpu: gpu-initialized: 1 revision: 0 (7.3.0.1)
-2026-10-15T15:58:43+00:00 failsafe disarmed
-2026-10-15T15:58:43+00:00 done
-```
-
-（设备端 `/root/drm_full_up.log` 行首日期是设备假时钟；PID1 起于 15:58:11，服务 15:58:29 开始，42s 内完成拉起。）
+- `/root/drm_full_up.log`：`msm` 从 `/root/p60displaytry/msm.fixed.ko` 加载、`panel` 从 `panel-p60-lanes2.ko` 加载、`DSI enabled=enabled dpms=On`、`dri: by-path card0 renderD128`、`gpu: gpu-initialized: 1 revision: 0 (7.3.0.1)`、`failsafe disarmed`、`done`。
+- 服务：`p60-display-up`、`lightdm`、`p60-usb-gadget`、`p60-wifi`、`p60-slpi-up`、`p60-touch`、`p60-audio-up` 全部 active。
+- CRTC：`crtc:89 width:1220 height:2700`，`mixer:0/1 width:610 height:2700`；primary plane XR24 1220x2700 pitch 5120。
+- dmesg：无 `P60*` 调试日志，无 DSI/underflow 错误。
+- 物理屏照片：`ubuntu/drm-gpu/evidence/final_physical_display_20261224.jpg`（桌面完整、顶部面板文字和底部 dock 清晰、无竖条/白线花屏）。
+- Xorg root 抓图：`ubuntu/drm-gpu/evidence/screen_20261224_final_xorg.png`（1220x2700 桌面）。
 
 ## 复现 / 验收命令
 
 设备上：
 
 ```sh
-# 安装服务（设备上已有 /root/p60displaytry/drm_full_up.sh 时）
-sh /root/p60displaytry/install_disp_service.sh
-
-# 立即重启（当前已知不会卡住的重启方式）
-sync; echo b > /proc/sysrq-trigger
-
-# 开机后验收
 sh /root/p60displaytry/verify_drm_gpu.sh
 python3 /root/p60displaytry/egl_probe.py
+sync; echo b > /proc/sysrq-trigger   # 冷重启
 ```
 
-电脑端（WSL）：
+电脑端（Git Bash/WSL，优先 USB，再缓存 WiFi，再全扫网段）：
 
 ```sh
-# USB 优先，随后缓存 WiFi IP，再全扫 192.168.3.0/24:22
-/mnt/o/agent-tmp/p60-touch-work/p60-ssh.sh "sh /root/p60displaytry/verify_drm_gpu.sh"
+bash /o/agent-tmp/p60-touch-work/p60-ssh.sh "sh /root/p60displaytry/verify_drm_gpu.sh"
 ```
 
-Xorg 会话下 SSH 里跑 `xrandr` 需要指定 Xauthority（root 默认无权限）：
+Xorg 会话下跑 `xrandr`：
 
 ```sh
-XAUTHORITY=/home/p60/.Xauthority DISPLAY=:0 xrandr
-# 或 XAUTHORITY=/var/run/lightdm/root/:0 DISPLAY=:0 xrandr
+XAUTHORITY=/var/run/lightdm/root/:0 DISPLAY=:0 xrandr
 ```
-
-## 关于“屏幕只显示开机日志”的核查（2026-12-24）
-
-用户拍照时屏幕停在 systemd/内核启动日志（最后一条为 `p60-x11vnc.service` failed）。核查结果：
-
-- 开机日志阶段屏幕在 `tty1`；`p60-display-up.service` 约 boot+18s 启动，DRM/GPU/DSI 约 boot+25–32s 完成初始化，Xorg 约 boot+28s 完成 modeset，之后切到 tty7 的 XFCE 桌面；从冷启动到桌面可见约 30–40s（设备无 RTC，日志时间戳为假时钟）。
-- 通过 `XGetImage` 直接抓取 X root 窗口得到完整 1220x2700 画面（顶部 XFCE 面板、底部 dock、XFCE“选择首选邮件阅读器”弹窗），截图存 `O:\agent-tmp\p60-touch-work\screen_20261224.png`；证明 Xorg/XFCE 正常渲染，不是桌面未加载。
-- 用 DRM `GETRESOURCES`/`GETCRTC` ioctl 查询（脚本 `drm_crtc_get.py`）：`crtc 89: fb_id=93 mode=1220x2700@120 clock=421563`，`crtc 90: fb_id=0 mode_valid=0`；`/sys/kernel/debug/dri/0/framebuffer` 中 fb 93 为 Xorg 分配的 1220x2700 fb（fb 91 为 `[fbcon]` msmdrmfb，fb 95 为 Xorg 512x512 cursor fb）。当前 CRTC 硬件扫描输出是 Xorg 的 fb 93，不是 fbcon。
-- 照片里的 `p60-x11vnc.service` 重复失败原因：`ExecStart=/usr/bin/x11vnc ...` 但设备上没有 `/usr/bin/x11vnc`（status 203/EXEC）；与桌面/GPU/DRM 无关。已执行 `systemctl disable p60-x11vnc.service`（unit 文件保留，需要 VNC 时安装 x11vnc 后重新 enable 即可），避免开机日志重复刷 FAILED。
-- 如果物理屏幕在桌面阶段仍停在旧日志，优先检查是否拍照时仍在启动窗口，或面板是否保持上一帧；可用 `verify_drm_gpu.sh` 与 `drm_crtc_get.py` 复核，必要时重新触发 Xorg 模式设置/重绘。
 
 ## 已知限制与后续
 
-- **有序关机/重启仍未验证**：此前 DRM/GPU 已加载状态下 `systemctl reboot` 曾卡在关机阶段（sshd 已停、USB RNDIS 仍可 ping、SSH 拒绝），需长按电源。今晚未再拿设备冒锁死风险复测；请继续使用 `echo b > /proc/sysrq-trigger` 或强启。后续可单独排查 msm/DSI 关机路径或加 shutdown quirk。
-- **GMU IRQ 计数为 0**：同一快照 `gpu-irq` 已 107 次、`gpu-initialized: 1` 且 freedreno 上下文正常；dmesg 有 `gcc-sm8450 ... sync_state() pending due to 3d6a000.gmu` 与 `sm8450-gpucc ... sync_state() pending due to 3d6a000.gmu`。目前不影响显示/GL，但后续低功耗/动态调频前需要再看。
-- **EGL 探针**：设备未安装 `libGLESv2.so.2`；`egl_probe.py` 已改为 `eglGetProcAddress` 回退，无需额外装包。探针使用 surfaceless EGL，没有做窗口系统渲染；Xorg glamor 与 freedreno ES 上下文已分别证明 2D/GL 路径。
-- **WiFi IP 每次重启变化**：`p60-ssh.sh` 已实现 USB `192.168.42.1` → 缓存 `wifi-ip.txt` → 全扫 `192.168.3.0/24` 回退，并写回新 IP；当前缓存 `192.168.3.202`。USB SSH 固定地址不受影响。
-- **设备假时钟**：无 RTC，boot 后时钟固定从 `2026-10-15 15:58` 附近开始，不要把日志时间当真实墙钟。
-- **蓝牙**：仍停在对外可见性 RF TX 侧，未在本次 GPU/DRM 工作中改动。
-- **rootfs 空间**：清理 journal 后 144M 可用（93%）；`/root/p60displaytry` 内仍有历史 `Image_00945.bin`/`BOOTAA64.v35.old` 等约 92MB，不要随意删；不要往设备塞大文件。
+- **有序关机/重启仍未验证**：DRM/GPU 已加载时 `systemctl reboot` 曾卡住；继续用 `echo b > /proc/sysrq-trigger` 或长按电源。后续单独排查 msm/DSI 关机路径。
+- **硬件 cursor plane 未单独复测**：最终使用 Xorg `SWCursor`；后续可去掉 `30-p60-swcursor.conf` 验证硬件光标。
+- **GMU IRQ 计数为 0**（`gpu-irq` 有计数、GPU 正常）；`sync_state() pending due to 3d6a000.gmu` 仍存在，低功耗/调频前需再看。
+- **EGL 探针**：设备无 `libGLESv2.so.2`，`egl_probe.py` 用 `eglGetProcAddress` 回退，surfaceless 验证；Xorg glamor 已验证窗口渲染。
+- **WiFi IP 每次重启变化**：`p60-ssh.sh` 自动扫 `192.168.3.0/24` 并缓存；缓存值 `192.168.3.202`。
+- **设备假时钟**：无 RTC，启动后从 `2026-10-15 15:58` 开始。
+- **蓝牙**：仍停在对外可见性 RF TX 侧，本次未改动。
+- **rootfs**：清理后 113M 可用（94%）；不要往设备塞大文件。
+- **UI 下一步**：GPU+DRM+触控+显示已具备条件，可开始移动桌面/UI（如 Phosh/Phoc 或其它 Wayland 手机 shell）；先以当前 XFCE 为稳定回退。
 
 ## 归档清单（仓库）
 
 - `P60_GPU_DRM_BRINGUP_2026-12-24.md`（本文件）
 - `ubuntu/drm-gpu/README.md`
 - `ubuntu/drm-gpu/drm_full_up.sh`
-- `ubuntu/drm-gpu/install_disp_service.sh`
-- `ubuntu/drm-gpu/p60-display-up.service`
+- `ubuntu/drm-gpu/install_disp_service.sh`, `p60-display-up.service`
 - `ubuntu/drm-gpu/p60dispfix.dts` / `p60dispfix.c` / `build_dispfix.sh`
 - `ubuntu/drm-gpu/p60gpuovl.c` / `p60gpu.dts`
 - `ubuntu/drm-gpu/p60failsafe.c` / `build_failsafe.sh`
-- `ubuntu/drm-gpu/egl_probe.py` / `verify_drm_gpu.sh` / `capture_x.py` / `drm_crtc_get.py`
-- `ubuntu/drm-gpu/p60-ssh.sh` / `wait_device.sh`
-- `ubuntu/drm-gpu/modules/`：`p60dispfix.ko`、`p60gpuovl.ko`、`p60nomodeset.ko`、`p60failsafe.ko`、`panel-p60-mna-c07.ko`（小模块备份；`msm.spp2.ko` 31MB 留在设备 `/root/p60displaytry/`，md5 `e5ea0fc60e144194fcc7ba3a23998fe6`）
+- `ubuntu/drm-gpu/30-p60-swcursor.conf`
+- `ubuntu/drm-gpu/egl_probe.py` / `verify_drm_gpu.sh` / `capture_x.py` / `drm_crtc_get.py` / `p60-ssh.sh`
+- `ubuntu/drm-gpu/modules/`：`p60dispfix.ko`、`p60gpuovl.ko`、`p60nomodeset.ko`、`p60failsafe.ko`、`panel-p60-mna-c07.ko`、`panel-p60-mna-c07-lanes2.ko`
+- `ubuntu/drm-gpu/msm-final-source/`：最终修改源码
+- `ubuntu/drm-gpu/p60-display-fixes.patch`：相对 liuqin 基线的显示修复补丁
 - `ubuntu/drm-gpu/evidence/gpu_drm_verify_20261224.log`
+- `ubuntu/drm-gpu/evidence/final_physical_display_20261224.jpg`
+- `ubuntu/drm-gpu/evidence/screen_20261224_final_xorg.png`
 
 相关历史报告：`P60_DRM_GPU_SPLIT_PLAN_2026-12-22.md`、`round49_display_120hz_lit_20261218.md`、`round55_night_gpu_adc_slpi_ui_20261218.md`。

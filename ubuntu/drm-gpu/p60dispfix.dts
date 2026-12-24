@@ -34,6 +34,8 @@
 			panel@0 {
 				compatible = "huawei,p60-mna-310-c07";
 				reg = <0x00>;
+				/* vendor dsi-panel-gpio-pins reset-gpio = 0x59 (89), active low */
+				reset-gpios = <0x94 0x59 0x01>;
 
 				port {
 					endpoint {
@@ -48,7 +50,8 @@
 		target-path = "/soc@0/display-subsystem@ae00000/dsi@ae94000/ports/port@1/endpoint";
 		__overlay__ {
 			remote-endpoint = <0x1234>;
-			data-lanes = <0x00 0x01 0x02 0x03>;
+			/* P60 vendor PanelLane0State=1, Lane1State=1, Lane2/3=0: 2 CPHY lanes */
+			data-lanes = <0x00 0x01>;
 		};
 	};
 

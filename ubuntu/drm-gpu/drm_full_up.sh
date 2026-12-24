@@ -8,6 +8,14 @@ LOG=/root/drm_full_up.log
 exec >"$LOG" 2>&1
 log() { echo "$(date -Is 2>/dev/null || date) $*"; }
 log "begin"
+if [ -f "${D}/skip_display_up" ]; then
+    log "skip_display_up marker present; exiting"
+    exit 0
+fi
+# Optional pre-msm (bootloader) register snapshot for comparison.
+if [ -f "$D/early_dump.py" ]; then
+    python3 "$D/early_dump.py" "$D/early_regs.txt" || true
+fi
 
 # Already up?
 if [ -e /dev/dri/card0 ] && grep -q '^msm ' /proc/modules; then
@@ -49,15 +57,23 @@ ADDR=$(awk '$3=="video_nomodeset"{print $1; exit}' /proc/kallsyms)
 insmod "$D/p60dispfix.ko" || log "p60dispfix failed"
 sleep 1
 
-# 4) Historical verified msm.ko (md5 e5ea0fc6..., supports P60 DSC/CPHY + Adreno/GMU).
+# 4) msm.ko: prefer experimental/fixed candidate if present, else historical verified msm.spp2.ko.
 if ! grep -q '^msm ' /proc/modules; then
-    insmod "$D/msm.spp2.ko" || log "msm load failed"
+    MSM="$D/msm.spp2.ko"
+    [ -f "$D/msm.fixed.ko" ] && MSM="$D/msm.fixed.ko"
+    MSM_EXTRA=""
+    [ -f "$D/msm.params" ] && MSM_EXTRA=$(cat "$D/msm.params")
+    log "loading msm from $MSM params=[$MSM_EXTRA]"
+    insmod "$MSM" $MSM_EXTRA || log "msm load failed"
 fi
 sleep 2
 
 # 5) Panel driver triggers DSI component attach -> DRM master bind (display + GPU).
 if ! grep -q '^panel_p60_mna_c07 ' /proc/modules; then
-    insmod "$M/panel-p60-mna-c07.ko" || log "panel load failed"
+    PANEL="$M/panel-p60-mna-c07.ko"
+    [ -f "$D/panel-p60-lanes2.ko" ] && PANEL="$D/panel-p60-lanes2.ko"
+    log "loading panel from $PANEL"
+    insmod "$PANEL" || log "panel load failed"
 fi
 sleep 3
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-export PATH=/root/Android/Sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH=/mnt/o/agent-tmp/p60-usb-split-build/scripts/dtc:/usr/lib/llvm-18/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 cd /mnt/o/agent-tmp/p60-touch-work/p60dispfix
 dtc -I dts -O dtb -o p60dispfix.dtbo p60dispfix.dts
 python3 - <<'PY'
