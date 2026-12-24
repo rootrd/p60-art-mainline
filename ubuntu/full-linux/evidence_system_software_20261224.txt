@@ -1,0 +1,39 @@
+P60 system software evidence (2026-12-24 23:15-23:31 local / 15:15-15:31 UTC, WiFi SSH 192.168.3.246)
+Battery during work: 24% Charging (usb_online=1); rootfs 142M free; /data 448G free.
+Host artifacts on O: only; base system moved: /root/p60displaytry -> /data/tools/p60-boot-modules,
+/opt/p60* -> /data/p60-opt/* (systemd ordering verified data.mount Before=local-fs.target and all
+9 referencing services After=local-fs.target; cold-boot re-verification recommended).
+
+== Input method / OSK ==
+Installed: ibus 1.5.29-2, ibus-libpinyin 1.15.7-1build2, ibus-gtk3/gtk4, libpinyin15/libpinyin-data/libpinyin-utils 2.8.1.
+IBus auto service: org.freedesktop.IBus.session.GNOME.service active; ibus list-engine shows libpinyin.
+phosh-osk-stub 0.38 does NOT use IBus bus: requires ('ibus','engine:lang') mapped to completers; default ('ibus','libpinyin')
+logs "ibus layout 'libpinyin' has no language - ignoring".
+Solution: p60-pinyin-pipe (C libpinyin ABI -> Zig cross-linked ARM64) + pipe completer.
+Input settings: sources=[('xkb','us'),('ibus','pipe:zh_CN')]; sm.puri.phosh.osk completion-mode=['manual'];
+Completers.Pipe.command='/usr/local/bin/p60-pinyin-pipe'; ~/.config/autostart/sm.puri.OSK0.desktop adds
+POS_DEBUG=force-completion to Exec.
+Tests: printf 'nihao\n' -> 你好/你/尼/呢/泥...; 'ni' -> 你/尼/呢...; 'zhongguo' -> 中国/中过/中/种...
+OSK debug run (temporary): "Using command '/usr/local/bin/p60-pinyin-pipe'"; "Adding osk for layout 'ibus:zh_CN'".
+OSK running PID with POS_DEBUG=force-completion; no layout warnings after restart.
+
+== Apps / locale ==
+Installed: gnome-calculator 1:46.3, gnome-clocks 46.0, gnome-weather 46.0, gnome-text-editor 46.3,
+eog 45.3, netsurf-gtk 3.11, language-pack-gnome-zh-hans 1:24.04+20260905, fonts-noto-color-emoji 2.047.
+/etc/default/locale: LANG=zh_CN.UTF-8, LANGUAGE=zh_CN:zh.
+Phosh app grid shows Chinese names (计算器/时钟/天气/图像查看器/文本编辑器/Plyra 移动预览); screenshot:
+ubuntu/full-linux/phosh_appgrid_chinese_20261224.png; gnome-calculator launched and shows Chinese "基本" UI:
+ubuntu/full-linux/gnome_calculator_zh_20261224.png.
+Added /usr/local/share/applications/plyra-preview.desktop -> /usr/local/bin/plyra-preview-start.sh.
+
+== Plyra full preview ==
+/data/plyra-mobile/build/preview-quantum-full/: PCK 7.6M, files=252, SHA-256
+0b2815af5d55afeace37b011eebef8fdd104852aa4b81a383779645e9675ba85
+Launcher flags: --plyra-handheld --plyra-pack ... --plyra-veil=090b4a8b... --plyra-pin=894d0b3d...
+Terminal helper test: human-readable JSON "ready" (shell /bin/bash), "screen" events, "exit" code 0.
+PIN helper test: valid 6-digit PIN+16B salt -> 32-byte PBKDF2-HMAC-SHA256 rc=0; bad PIN -> rc=2.
+Quantum test on new PCK: MOBILE_VEIL {"checks":84,"failures":[],"native":true}
+Launch: MOBILE_SHELL_READY touch_first=true; maps contain both native veil libs.
+Launcher order: preview-quantum-full -> preview-quantum-term -> preview-quantum -> preview.
+Not built: --linux-apps (no Rust/Smithay cross toolchain).
+For implementation/source scripts see ubuntu/night-20261224/system-software/.
