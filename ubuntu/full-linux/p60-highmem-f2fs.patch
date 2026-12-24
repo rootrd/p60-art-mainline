@@ -1,0 +1,109 @@
+diff --git a/drivers/firmware/efi/efi-init.c b/drivers/firmware/efi/efi-init.c
+index a00e07b85..6dfc7c825 100644
+--- a/drivers/firmware/efi/efi-init.c
++++ b/drivers/firmware/efi/efi-init.c
+@@ -207,6 +207,19 @@ static __init void reserve_regions(void)
+ 				memblock_reserve(paddr, size);
+ 		}
+ 	}
++
++	/*
++	 * Huawei P60 Art: the Mu UEFI memory map only describes ~650 MiB of
++	 * low RAM plus two high reserved windows; the actual 12 GiB layout is
++	 * described by the DT /memory node (high DRAM banks at
++	 * 0x800000000-0x839900000 and 0x840000000-0xa80000000).  Drop the
++	 * firmware high-memory descriptors and restore the DT high regions.
++	 */
++	if (of_flat_dt_is_compatible(of_get_flat_dt_root(), "huawei,p60-art")) {
++		pr_info("p60: restoring high DRAM ranges from DT /memory\n");
++		memblock_remove(0x100000000ULL, 0xf00000000ULL);
++		early_init_dt_add_memory_above(0x100000000ULL);
++	}
+ }
+ 
+ void __init efi_init(void)
+diff --git a/drivers/of/fdt.c b/drivers/of/fdt.c
+index 0edd63989..a15280a6a 100644
+--- a/drivers/of/fdt.c
++++ b/drivers/of/fdt.c
+@@ -1050,6 +1050,60 @@ int __init early_init_dt_scan_memory(void)
+ 	return found_memory;
+ }
+ 
++/*
++ * Add memory described by the DT /memory nodes that lies at or above @floor.
++ *
++ * Some UEFI firmware (notably the Mu/Silicium firmware on Huawei P60 Art)
++ * publishes an incomplete EFI memory map that omits the high DRAM banks even
++ * though the DT /memory node and the vendor firmware describe them.  Call this
++ * after the EFI memory map has been processed to restore those banks.
++ */
++void __init early_init_dt_add_memory_above(u64 floor)
++{
++	int node;
++	const void *fdt = initial_boot_params;
++
++	fdt_for_each_subnode(node, fdt, 0) {
++		const char *type = of_get_flat_dt_prop(node, "device_type", NULL);
++		const __be32 *reg, *endp;
++		int l;
++
++		if (type == NULL || strcmp(type, "memory") != 0)
++			continue;
++
++		if (!of_fdt_device_is_available(fdt, node))
++			continue;
++
++		reg = of_get_flat_dt_prop(node, "linux,usable-memory", &l);
++		if (reg == NULL)
++			reg = of_get_flat_dt_prop(node, "reg", &l);
++		if (reg == NULL)
++			continue;
++
++		endp = reg + (l / sizeof(__be32));
++
++		while ((endp - reg) >= (dt_root_addr_cells + dt_root_size_cells)) {
++			u64 base, size;
++
++			base = dt_mem_next_cell(dt_root_addr_cells, &reg);
++			size = dt_mem_next_cell(dt_root_size_cells, &reg);
++
++			if (size == 0 || base + size <= floor)
++				continue;
++
++			if (base < floor) {
++				size -= floor - base;
++				base = floor;
++			}
++
++			pr_info("memory: adding DT region 0x%llx-0x%llx\n",
++				(unsigned long long)base,
++				(unsigned long long)(base + size - 1));
++			early_init_dt_add_memory_arch(base, size);
++		}
++	}
++}
++
+ int __init early_init_dt_scan_chosen(char *cmdline)
+ {
+ 	int l, node;
+diff --git a/include/linux/of_fdt.h b/include/linux/of_fdt.h
+index b8d6c0c20..0c0ae0ecc 100644
+--- a/include/linux/of_fdt.h
++++ b/include/linux/of_fdt.h
+@@ -66,6 +66,7 @@ extern int early_init_dt_scan_chosen_stdout(void);
+ extern void early_init_fdt_scan_reserved_mem(void);
+ extern void early_init_fdt_reserve_self(void);
+ extern void early_init_dt_add_memory_arch(u64 base, u64 size);
++extern void early_init_dt_add_memory_above(u64 floor);
+ extern u64 dt_mem_next_cell(int s, const __be32 **cellp);
+ 
+ /* Early flat tree scan hooks */
+@@ -85,6 +86,7 @@ extern void unflatten_and_copy_device_tree(void);
+ extern void early_init_devtree(void *);
+ extern void early_get_first_memblock_info(void *, phys_addr_t *);
+ #else /* CONFIG_OF_EARLY_FLATTREE */
++static inline void early_init_dt_add_memory_above(u64 floor) {}
+ static inline void early_init_dt_check_for_usable_mem_range(void) {}
+ static inline int early_init_dt_scan_chosen_stdout(void) { return -ENODEV; }
+ static inline void early_init_fdt_scan_reserved_mem(void) {}

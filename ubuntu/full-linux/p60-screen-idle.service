@@ -1,0 +1,12 @@
+[Unit]
+Description=P60 Phosh 60s screen idle + touch wake
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/p60-screen-idle.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

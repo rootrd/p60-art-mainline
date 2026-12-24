@@ -1,0 +1,73 @@
+=== uname ===
+Linux p60 6.17.0-rc1-gc25f056e0c20-dirty #33 SMP PREEMPT Thu Dec 24 20:59:30 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+=== free ===
+               total        used        free      shared  buff/cache   available
+内存：         10641        1233        8708         524        1428        9408
+交换：             0           0           0
+=== meminfo ===
+MemTotal:       10896972 kB
+MemAvailable:    9634324 kB
+SwapTotal:             0 kB
+=== dmesg mem ===
+[    0.000000] efi: p60: restoring high DRAM ranges from DT /memory
+[    0.000000] OF: fdt: memory: adding DT region 0x800000000-0x8398fffff
+[    0.000000] OF: fdt: memory: adding DT region 0x900000000-0xa7fffffff
+[    0.000000] OF: fdt: memory: adding DT region 0x840000000-0x8ffffffff
+[    0.072046] Memory: 10849280K/11647232K available (18688K kernel code, 8590K rwdata, 12624K rodata, 6912K init, 1582K bss, 757172K reserved, 32768K cma-reserved)
+=== memblock high ===
+  27: 0x0000000800000000..0x00000008398fffff    0 NONE
+  28: 0x0000000840000000..0x0000000a7fffffff    0 NONE
+=== disk ===
+文件系统       类型  大小  已用  可用 已用% 挂载点
+/dev/sda42     ext4  2.0G  1.5G  321M   83% /
+/dev/sda43     ext4  454G  280M  450G    1% /data
+/dev/sda43     ext4  454G  280M  450G    1% /home
+NAME    SIZE FSTYPE LABEL   MOUNTPOINTS
+sda43 462.3G ext4   p60data /home
+                            /data
+=== fstab ===
+proc /proc proc defaults 0 0
+sysfs /sys sysfs defaults 0 0
+devpts /dev/pts devpts gid=5,mode=620 0 0
+tmpfs /tmp tmpfs defaults 0 0
+LABEL=p60data /data ext4 defaults,noatime 0 2
+/data/home /home none bind 0 0
+=== display log ===
+2026-10-15T15:58:12+00:00 begin
+2026-10-15T15:58:14+00:00 failsafe armed 90s
+2026-10-15T15:58:17+00:00 loading msm from /root/p60displaytry/msm.fixed.ko params=[]
+2026-10-15T15:58:19+00:00 loading panel from /root/p60displaytry/panel-p60-v41.ko
+2026-10-15T15:58:22+00:00 starting phosh.service (mobile UI)
+2026-10-15T15:58:28+00:00 DSI enabled=enabled dpms=On
+2026-10-15T15:58:28+00:00 dri: by-path card0 renderD128 
+2026-10-15T15:58:28+00:00 modules: panel_p60_mna_c07 msm 
+2026-10-15T15:58:29+00:00 gpu: gpu-initialized: 1 revision: 0 (7.3.0.1) 
+2026-10-15T15:58:29+00:00 failsafe disarmed
+2026-10-15T15:58:29+00:00 done
+=== backlight ===
+总计 0
+lrwxrwxrwx 1 root root 0 10月 15 15:58 p60-backlight -> ../../devices/platform/soc@0/ae00000.display-subsystem/ae94000.dsi/ae94000.dsi.0/backlight/p60-backlight
+4095
+4095
+=== services ===
+active inactive active active active active active active active active 
+=== phosh cfg ===
+[output:DSI-1]
+scale = 3
+[Service]
+ExecStart=
+ExecStart=/usr/libexec/phosh --unlocked
+[Unit]
+After=p60-display-up.service
+Wants=p60-display-up.service
+=== gsettings ===
+uint32 60
+false
+true
+=== hw audit ===
+p60-backlight
+no_camera_gnss_nfc
+adsp
+slpi
+
+2026年 12月 24日 星期四 13:05:32 UTC

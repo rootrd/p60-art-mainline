@@ -1,0 +1,14 @@
+[Unit]
+Description=P60 GPU+KMS display bring-up (gpuovl + dispfix + msm + panel + UI)
+After=local-fs.target network.target systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+Before=graphical.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/p60-display-up.sh
+TimeoutSec=120
+
+[Install]
+WantedBy=multi-user.target

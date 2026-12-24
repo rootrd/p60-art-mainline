@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=P60 screen timeout 60s
+Exec=/usr/local/sbin/p60-screen-timeout.sh
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

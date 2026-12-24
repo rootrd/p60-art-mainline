@@ -4,6 +4,8 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 
 ## ⚠️ 2026-12-24 最新状态（先看这个）
 
+**完整 Linux 里程碑（2026-12-24 晚，内核 `#33`）**：**12GB 内存解锁**（`MemTotal 10,896,972 kB` / 可用 ~9.4GiB；Mu UEFI 内存图不全，内核补丁恢复 vendor DT 高 10.1GiB）；**512GB 存储启用**（旧 HarmonyOS f2fs `sda43` 损坏且 mainline 不兼容，重建为 ext4 `p60data` 挂 `/data` 450GB 可用，`/home` bind 到 `/data/home`，rootfs 剩余 321MB）；**Phosh 0.38 移动桌面开机自启**（phoc scale=3，`--unlocked`，`lightdm` 已禁用但保留 XFCE 回退），触摸实机操作 Mobile Settings/Thunar 通过；**背光 `/sys/class/backlight/p60-backlight`**（DCS 0x51，0–4095）与**1 分钟息屏/触摸唤醒**（`p60-screen-idle.service` + 面板 DCS 0x28/0x10 真关屏）；`systemd-timesyncd` 已启用。详见 **[P60_FULL_LINUX_PHOSH_2026-12-24.md](P60_FULL_LINUX_PHOSH_2026-12-24.md)**。剩余硬件：**电源/音量实体按键未打通**（主线 `pmk8350 pwrkey` 被 disabled、vendor `gpio_keys/vol_up` 缺 DT 节点，已列入计划）、蓝牙 RF 可见性（需明早物理排查）、相机 CAMSS/Modem/GNSS/NFC/LED/振动/闪光灯（主线未适配）、USB3/PD、有序 reboot 卡顿；Phosh WiFi 快捷开关暂用自定义 `p60-wifi.service`（无 NetworkManager）。
+
 **GPU + DRM/KMS 已在当前 Ubuntu 打通并完成冷启动固化**：`p60-display-up.service` 开机自动按顺序加载 `p60gpuovl` → `p60nomodeset` + `p60dispfix`（含 GPU SMMU `iommu@3da0000` 启用）→ 历史 `msm.spp2.ko` → `panel-p60-mna-c07`；`/dev/dri/card0` + `renderD128`、DSI-1 1220x2700@120Hz（enabled/DPMS On）、`gpu-initialized: 1`、Xorg modesetting + `glamor X acceleration enabled on FD730`、EGL/GLES `GL_VENDOR: freedreno` / `GL_RENDERER: FD730` / OpenGL ES 3.2 Mesa 25.2.8 全部通过。冷启动后 USB、WiFi、触控、音频、SLPI、蓝牙控制器服务均保持 active，USB SSH + WiFi SSH 均在。详见 **[P60_GPU_DRM_BRINGUP_2026-12-24.md](P60_GPU_DRM_BRINGUP_2026-12-24.md)**。注意：有序 `systemctl reboot` 在 DRM 加载下仍可能卡住，请用 `sync; echo b > /proc/sysrq-trigger` 或强启；WiFi IP 每重启变化，`p60-ssh.sh` 自动全扫 `192.168.3.0/24`。
 
 **此前 2026-12-23 成果仍然有效**：SLPI proximity 遮挡触发已验证（msg769 `raw_adc` 基线 ~541 → 遮挡 654–810 → 松开 453–509；`near_far` 仍为 0）；蓝牙“可扫描但对外不可见”已收敛到射频发射侧（HCI 广播命令成功但空中无包），仍需 P60 射频前端/BDF 或硬件排查。详见 [P60_BLUETOOTH_RF_TX_INVESTIGATION_2026-12-23.md](P60_BLUETOOTH_RF_TX_INVESTIGATION_2026-12-23.md) 与 [P60_SLPI_PROXIMITY_TRIGGER_2026-12-22.md](P60_SLPI_PROXIMITY_TRIGGER_2026-12-22.md)。
@@ -23,6 +25,7 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 **下一目标建议见 [NEXT_TARGETS_20261222.md](NEXT_TARGETS_20261222.md)**：GPU/DRM 已打通；下一步可做有序关机/重启卡顿排查、蓝牙射频发射（可信设备配对仍需指定）、SLPI proximity `near_far` 阈值与长稳。
 
 完整当前状态见 **[STATUS_20261222_ubuntu_usb_audio_bt_slpi.md](STATUS_20261222_ubuntu_usb_audio_bt_slpi.md)**（2026-12-24 GPU/DRM 更新见其顶部说明）；本轮详细记录：
+- [P60_FULL_LINUX_PHOSH_2026-12-24.md](P60_FULL_LINUX_PHOSH_2026-12-24.md) — **12GB RAM 解锁、512GB `/data`、Phosh 移动桌面、背光/1 分钟息屏、剩余硬件盘点**（`ubuntu/full-linux/`）
 - [P60_GPU_DRM_BRINGUP_2026-12-24.md](P60_GPU_DRM_BRINGUP_2026-12-24.md) — **GPU + DRM/KMS 打通、phandle/SMMU/加载顺序修复、开机自启与冷启动验收**
 - [P60_TOUCH_FULL_GRID_FIX_2026-12-22.md](P60_TOUCH_FULL_GRID_FIX_2026-12-22.md) — 触控全屏 40×18 修复、9 点验收与冷启动固化
 - [P60_DRM_GPU_SPLIT_PLAN_2026-12-22.md](P60_DRM_GPU_SPLIT_PLAN_2026-12-22.md) — DRM/GPU 依赖拆分与逐项 bring-up 计划（阶段 0–7）

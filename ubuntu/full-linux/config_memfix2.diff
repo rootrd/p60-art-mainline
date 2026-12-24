@@ -1,0 +1,29 @@
+--- /mnt/o/agent-tmp/p60_workspace/live_config_20261224.txt	2026-12-24 20:33:04.657372200 +0800
++++ /mnt/o/agent-tmp/p60_workspace/memfix/config_memfix2.txt	2026-12-24 20:59:53.360356300 +0800
+@@ -10493,7 +10493,16 @@
+ # CONFIG_BTRFS_EXPERIMENTAL is not set
+ # CONFIG_BTRFS_FS_REF_VERIFY is not set
+ # CONFIG_NILFS2_FS is not set
+-# CONFIG_F2FS_FS is not set
++CONFIG_F2FS_FS=y
++CONFIG_F2FS_STAT_FS=y
++CONFIG_F2FS_FS_XATTR=y
++CONFIG_F2FS_FS_POSIX_ACL=y
++# CONFIG_F2FS_FS_SECURITY is not set
++# CONFIG_F2FS_CHECK_FS is not set
++# CONFIG_F2FS_FAULT_INJECTION is not set
++# CONFIG_F2FS_FS_COMPRESSION is not set
++CONFIG_F2FS_IOSTAT=y
++# CONFIG_F2FS_UNFAIR_RWSEM is not set
+ # CONFIG_BCACHEFS_FS is not set
+ CONFIG_FS_POSIX_ACL=y
+ CONFIG_EXPORTFS=y
+@@ -10729,7 +10738,7 @@
+ # CONFIG_NLS_MAC_TURKISH is not set
+ # CONFIG_NLS_UTF8 is not set
+ # CONFIG_DLM is not set
+-# CONFIG_UNICODE is not set
++CONFIG_UNICODE=y
+ CONFIG_IO_WQ=y
+ # end of File systems
+ 
