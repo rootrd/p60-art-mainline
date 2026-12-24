@@ -85,3 +85,13 @@ pmic_glink_altmode.ko 54edb2657c976df223e646526e9da96090e8ef375118e5ccee163ffb3c
 haptic feel; NFC tag scan; flash/RGB light position; physical touch wake; PD charger / USB-C DP adapter / USB3 cable;
 hall magnet; poweroff + power-key boot; Bluetooth RF TX pairing; SLPI near_far.
 Blocked mainline gaps: camera CAMSS, modem/IPA/GNSS, FPC fingerprint, STWLC88/AS7341 (no ACK/no driver).
+
+== Final backlight idle daemon verification (after deploy) ==
+Service: p60-screen-idle.service active; /usr/local/bin/p60-screen-idle.py mode=backlight.
+Accelerated 5s test: log "screen off after idle (saved=3284)"; brightness dropped (readback 40/4095 = 1%),
+dpms=On, GetActive=(false), no phoc power-mode error; SIGUSR1 wake restored brightness=3284, grim rc=0 (72KB).
+Normal 60s test on final boot: 14:47:08 "screen off after idle (saved=3284)", bright=40, dpms=On,
+GetActive=(false), no phoc error; SIGUSR1 wake restored bright=3284, grim rc=0 (71KB).
+Note: direct write of 0 is rewritten to 40 (~1%) within ~2s by desktop/backlight stack; near-black but not true 0.
+Launcher check: /usr/local/bin/plyra-preview-start.sh -> Godot preview-quantum PCK with --plyra-veil hash;
+/proc/<pid>/maps has 14 mappings of libplyra_veil.so/libaether_veil.so; MOBILE_SHELL_READY touch_first=true.

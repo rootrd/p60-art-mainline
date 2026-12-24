@@ -9,7 +9,7 @@
 | 项目 | 结果 | 关键证据 |
 |---|---|---|
 | Phosh 冷启动自动激活 | ✅ 已修复并连续冷启动通过 | 根因是旧 `phosh.service` `ExecStartPost` 在启动瞬间调用 `loginctl activate` 导致 phoc SIGHUP/scope 失败；改为独立 `p60-phosh-activate.service`，等 `phosh` 进程 + `wayland-0` 就绪后延迟 2s 激活；冷启动 session `Active=yes State=active` |
-| 息屏/唤醒 | ✅ 改为背光息屏方案，避开 phoc DPMS 竞态 | `p60-screen-idle.py` 不再调用 `ScreenSaver.SetActive(true)`，60s 后直接写背光 0（`dpms` 保持 On），触摸/测试信号立即恢复亮度；5s 加速测试 + `SIGUSR1` 唤醒恢复 3284 → sysfs/`grim` rc=0、无 phoc 错误；物理触摸唤醒待明早手感确认 |
+| 息屏/唤醒 | ✅ 改为背光最低亮度方案，避开 phoc DPMS 竞态 | `p60-screen-idle.py` 不再调用 `ScreenSaver.SetActive(true)`，60s 后直接写背光 0（实测约 2s 后停止在最低 1% = 40/4095，`dpms` 保持 On），触摸/测试信号立即恢复亮度；5s 加速测试 + `SIGUSR1` 唤醒恢复 3284 → sysfs/`grim` rc=0、无 phoc 错误；物理触摸唤醒待明早手感确认 |
 | WiFi 冷启动 | ✅ 修复两个开机竞态 | `p60-wifi-mods.sh` 兼容连字符模块名和并发加载；`p60-bt-up.service` 不再拉旧 `p60-wifi.service`；最终冷启动单一 IP `192.168.3.245/24`、无残留 `udhcpc`/旧 `wpa_supplicant` |
 | 亮度/音频 | ✅ 冷启动复验通过 | D-Bus Brightness 80→35→80，sysfs 3284→1459→3284；默认 Sink `Built-in Audio [vol:0.67]`，Source 正常 |
 | 振动马达 AW86907 | ✅ 驱动/固件/接口打通（物理手感明早确认） | i2c1 @0x5a，chip id 0x04 (AW86907)，f0≈1771–1785Hz，`aw8690_haptic.bin` checksum pass，`/dev/haptics` + `/sys/class/leds/vibrator`，`p60-vibrate 100 4` 播放完成 |
@@ -46,7 +46,7 @@
   - 收到 `p60thp` evdev 事件（或 `SIGUSR1` 测试信号）时恢复保存的亮度并尽力 `SetActive(false)`；
   - 另保留 p60 用户 dconf `org.gnome.settings-daemon.plugins.power idle-dim false`，避免 gsd-power 自动变暗干扰息屏/唤醒。
 - 验证：
-  - `P60_IDLE_SECONDS=5` 加速测试：`screen off after idle (saved=3284)`，brightness 下降（读回 40 或 0，远低于正常 3284）、`dpms=On`、无 phoc `power mode` 错误；
+  - `P60_IDLE_SECONDS=5` 加速测试与正常 60s 测试：`screen off after idle (saved=3284)`，brightness 降到 **40/4095（约 1%，实测直接写 0 后约 2s 会被桌面/背光栈回写到 40）**、`dpms=On`、无 phoc `power mode` 错误；该亮度接近黑屏但非完全 0，若明早觉得仍偏亮，下一步需查 40 写入者或修 phoc DPMS-off 竞态恢复 DCS 真关屏；
   - `kill -USR1` 测试唤醒：brightness 恢复 3284，`dpms=On`，`grim` rc=0（72KB 截图）；真实触摸走同一 `wake()` 路径，明早手感确认；
   - 代价：息屏时面板仍保持扫描（不是 DCS sleep），省电略弱于原 DCS off，但牺牲少量待机功耗换取可靠息屏/唤醒；后续可再修 phoc 的 DPMS-off 竞态恢复 DCS 真关屏。
 
