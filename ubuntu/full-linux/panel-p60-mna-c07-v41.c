@@ -12,6 +12,7 @@
  * panel and mainline's l3-42-02-0a DSC driver is command mode.
  */
 #include <linux/backlight.h>
+#include <video/mipi_display.h>
 #include <linux/delay.h>
 #include <linux/gpio/consumer.h>
 #include <linux/mod_devicetable.h>
@@ -235,10 +236,24 @@ static int p60_panel_bl_update_status(struct backlight_device *bl)
 {
 	struct p60_panel *ctx = bl_get_data(bl);
 	int brightness = backlight_get_brightness(bl);
+	int ret;
+	u8 payload[3] = {
+		MIPI_DCS_SET_DISPLAY_BRIGHTNESS,
+		brightness >> 8,
+		brightness & 0xff,
+	};
 
 	if (!ctx->prepared)
 		return 0;
-	return mipi_dsi_dcs_set_display_brightness(ctx->dsi, brightness);
+
+	/*
+	 * Panel DDIC expects the 12-bit DBV payload MSB-first (matching the
+	 * vendor AOD brightness commands 0x51 0x0f 0xfe / 0x01 0x55), while
+	 * mipi_dsi_dcs_set_display_brightness() sends LSB-first. Send the
+	 * vendor byte order explicitly.
+	 */
+	ret = mipi_dsi_dcs_write_buffer(ctx->dsi, payload, sizeof(payload));
+	return ret < 0 ? ret : 0;
 }
 
 static const struct backlight_ops p60_panel_bl_ops = {

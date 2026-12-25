@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Android (Waydroid)
+Comment=Run Android 13 apps on P60 Art
+Exec=waydroid show-full-ui
+Icon=phone
+Terminal=false
+Categories=System;Utility;

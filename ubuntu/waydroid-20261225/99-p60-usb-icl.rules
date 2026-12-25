@@ -1,0 +1,1 @@
+SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_NAME}=="qcom-battmgr-usb", RUN+="/usr/local/sbin/p60-usb-icl.sh"
