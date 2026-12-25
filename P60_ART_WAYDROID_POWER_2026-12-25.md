@@ -62,7 +62,7 @@
 
 ### 3.3 必需的宿主内核模块（Waydroid/Android netd）
 
-根分区原本没有 `/lib/modules`。已把模块放到 `/data/p60-system/modules/7.3.11/extra/`，`/usr/lib/modules` → `/data/p60-system/modules`，`/lib/modules/7.3.11` 可被 depmod/modprobe 识别；`/etc/modules-load.d/p60-waydroid.conf` 开机加载：
+根分区原本没有 `/lib/modules`。已把模块放到 `/data/p60-system/modules/7.3.11/extra/`，`/usr/lib/modules` → `/data/p60-system/modules`，`/lib/modules/7.3.11` 可被 depmod/modprobe 识别。**2026-12-25 更正**：早期 `systemd-modules-load.service` 在 `/data` 挂载前运行，`/etc/modules-load.d/p60-waydroid.conf` 开机加载不可靠；现已改为 `p60-waydroid-modules.service`（见 `P60_ART_MODEM_IPA_2026-12-25.md` 和 `ubuntu/modem-ipa-20261225/`），以下模块列表仍有效：
 
 - 容器：`bridge veth overlay`（依赖 `llc stp` 等）
 - iptables legacy（Ubuntu `iptables-legacy`/Android netd 使用，需要 `CONFIG_NETFILTER_XTABLES_LEGACY=y` 的 `x_tables.ko`）：`ip_tables iptable_filter iptable_nat iptable_mangle iptable_raw ip6_tables ip6table_filter ip6table_mangle ip6table_raw nf_conntrack nf_defrag_ipv4 nf_defrag_ipv6 nf_nat xt_nat xt_MASQUERADE xt_CHECKSUM xt_tcpudp xt_bpf xt_policy xt_mark`
