@@ -1,0 +1,13 @@
+[Unit]
+Description=P60 Art Waydroid host kernel modules (after /data mount)
+After=local-fs.target
+RequiresMountsFor=/data
+Before=waydroid-container.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/p60-waydroid-modules.sh
+
+[Install]
+WantedBy=multi-user.target

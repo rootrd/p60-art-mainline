@@ -1,0 +1,17 @@
+[Unit]
+Description=P60 Art IPA v5.1 + rmnet mobile data path bring-up
+After=local-fs.target p60-power-adc.service p60-modem.service
+RequiresMountsFor=/data
+Requires=p60-modem.service
+Wants=p60-power-adc.service
+Before=ModemManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/p60-ipa-up.sh
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

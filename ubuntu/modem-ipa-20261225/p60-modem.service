@@ -1,0 +1,16 @@
+[Unit]
+Description=P60 Art baseband modem bring-up (rmtfs_mem + MCFG + DT overlay + remoteproc)
+After=local-fs.target p60-power-adc.service
+RequiresMountsFor=/data
+Wants=p60-power-adc.service
+Before=ModemManager.service p60-ipa.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/p60-modem-up.sh
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
