@@ -1,0 +1,24 @@
+P60 Art Linux 7.3.11 upgrade port — build evidence (2026-12-25, stopped before 09:00)
+=============================================================================
+Source: kernel.org linux-7.3.11.tar.xz (155,635,300 B) extracted in WSL p60build at /root/linux-7.3.11-p60
+Config: config_7.3.11_p60.txt (derived from #33 config_memfix2.txt via olddefconfig; TOUCHSCREEN_FOCALTECH_FT3658U disabled)
+Patch: p60-7.3.11-port.patch (1582 lines, sha256 1d96abc941c29065364cef5cb68bad4777bc45afe15149fc675a02f3b4501475)
+DTB: sm8475-huawei-p60.dtb 111,425 B; embedded in Image once; "Using built-in P60 DTB" 1x; "p60: restoring high DRAM" 1x
+Image: arch/arm64/boot/Image 52,046,336 B
+  md5    5440d79945acc4ff81166332e4964ac7
+  sha256 60da644e45119aefd4011f812e8ba768031769f21cc0a40a5adf0e41acd6efde
+  Linux version 7.3.11 (root@DESKTOP-HO2HU19) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Dec 25 07:55:23 CST 2026
+Modules: make ARCH=arm64 LLVM=1 -j8 modules -> BUILD_MODULES_RC=0
+  1305 .ko files, vermagic "7.3.11 SMP preempt mod_unload aarch64"
+  drivers/gpu/drm/msm/msm.ko 33,868,744 B
+  drivers/gpu/drm/drm.ko 10,496,248 B
+  drivers/power/supply/qcom_battmgr.ko 327,720 B
+  drivers/clk/qcom/dispcc-sm8450.ko 337,296 B
+  sound/soc/qcom/qdsp6/snd-q6apm.ko 870,344 B; q6apm-dai.ko 380,000 B
+  net/qrtr/qrtr.ko 896,824 B
+  MISSING: drivers/gpu/drm/panel/panel-p60-mna-c07.ko (custom external panel driver not in tree)
+Fix found during build: qcom_battmgr.c needs #include <linux/of.h> for of_machine_is_compatible()
+Artifacts copied to O:
+  O:\agent-tmp\p60_imgs_out\Image_7.3.11_p60_test_20261225
+  O:\agent-tmp\p60_imgs_out\sm8475-huawei-p60_7.3.11_test_20261225.dtb
+NOT DONE: no boot/kexec test, no flash of /dev/sda8, no external module rebuild; phone still runs 6.17.0-rc1 #33.

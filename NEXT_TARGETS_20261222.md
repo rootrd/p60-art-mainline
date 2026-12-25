@@ -1,4 +1,7 @@
-# P60 下一阶段硬件目标清单（2026-12-24 晚更新）
+# P60 下一阶段硬件目标清单（2026-12-25 早更新）
+
+> **2026-12-25 早 内核升级评估（见 [P60_KERNEL_UPGRADE_20261225.md](P60_KERNEL_UPGRADE_20261225.md)）**：当前运行 6.17.0-rc1 liuqin 分支无更新版本；内核官网 mainline 7.4 / stable 7.3.11。已在 WSL 移植 P60 DTS/补丁到 **7.3.11** 并 **Image + 全部 1305 个 in-tree 模块编译通过**（Image sha256 `60da644e…`、含内嵌 DTB；`msm.ko`/`qcom_battmgr.ko` 等链接成功）。**尚未做启动/kexec 测试、未改 `/dev/sda8`，设备仍跑 #33**；下一步需重建 ~30+ 外置 P60 模块/overlay（panel/touch/WiFi/BT/SLPI/audio/NFC/typec/haptics）与 kexec 验证，之后再考虑 7.4。
+
 
 > **2026-12-24 深夜系统软件（见 [P60_SYSTEM_SOFTWARE_2026-12-24.md](P60_SYSTEM_SOFTWARE_2026-12-24.md)）**：补齐中文输入（IBus/libpinyin + 自编 libpinyin pipe completer 接入 Phosh OSK，`('ibus','pipe:zh_CN')`，`POS_DEBUG=force-completion`）、应用套件（计算器/时钟/天气/文本编辑器/图像查看器/NetSurf + 中文翻译包）、Plyra 桌面入口与 **preview-quantum-full**（quantum 84/84 + PTY 终端 helper + PBKDF2 PIN helper 均实测）、系统 locale；`/root/p60displaytry`、`/opt/p60*` 与 `/usr/share/{doc,man,ibus/dicts,presage}` 移至 `/data` 符号链接（2026-12-24 两次冷启动复验通过：IBus/OSK/screen-idle 自启、`pipe:zh_CN` 无警告、全部符号链接正常、Plyra PCK 哈希一致）。第二批系统工具/媒体应用已补：设置、系统监视器、文件压缩器、字符、字体、磁盘、地图、文档查看器、音乐播放器，并补齐中文 app grid 名称。剩余：`--linux-apps`（Rust/Smithay 交叉工具链）、日历（rootfs 空间不足）、软件商店（无 snap/packagekit 后端）、明早触摸验证中文 OSK 输入、应用启动、Plyra 终端/PIN。
 

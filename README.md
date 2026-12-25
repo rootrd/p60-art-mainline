@@ -2,6 +2,10 @@
 
 Private working archive: docs, patches, evidence, driver sources and small module binaries from the P60 Art mainline port (2026-12-15 → 2026-12-24).
 
+## 2026-12-25 早 内核升级评估
+
+**Linux 7.3.11 移植编译通过（未启动/未刷机）**：当前手机仍运行 6.17.0-rc1 `liuqin` 分支（无更新版）；内核官网最新为 mainline 7.4 / stable 7.3.11。已在 WSL 将 P60 DTS 与关键补丁移植到 **7.3.11**，`Image`（52,046,336 B，sha256 `60da644e…`，内嵌 P60 DTB）和 **全部 1305 个 in-tree 模块**（vermagic `7.3.11`，含 `msm.ko`、`qcom_battmgr.ko`、q6apm 等）编译链接通过；补充修复了 7.3 下 `qcom_battmgr.c` 缺少 `<linux/of.h>` 的编译错误。**尚未做 kexec/启动测试，未写 `/dev/sda8`，设备保持 #33 稳定运行**；下一步需重建外置 P60 模块/overlay（panel/touch/WiFi/BT/SLPI/audio/NFC/typec/haptics）并安全启动验证。补丁/脚本/日志见 `ubuntu/kernel-upgrade-20261225/`，完整评估见 **[P60_KERNEL_UPGRADE_20261225.md](P60_KERNEL_UPGRADE_20261225.md)**。
+
 ## ⚠️ 2026-12-24 最新状态（先看这个）
 
 **2026-12-24 通宵续推（冷启动修复 + 剩余硬件 + Plyra --quantum）**：
