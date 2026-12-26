@@ -130,3 +130,12 @@ GNSS direct: NMEA traces and in-progress report present; indoors 0 satellites / 
 flash LEDs: white:flash-0 white:flash-1; Fcitx5 + org.fcitx.Fcitx5.VirtualKeyboard active
 Note: ModemManager 1.24.2 logs non-fatal 10s NMEA trace setup timeout (signal ordering race); p60-gps-nmea pre-sets NMEA types=all at boot.
 No artifacts written to C:; staging/evidence on O:\agent-tmp\p60-fixes-20261226\ and device /opt/p60-libqmi.
+
+=== 2026-12-26 16:50 INTERMITTENT MODEM CRASH OBSERVED (1 of 4 boots)
+dmesg: modemd crash at MM power-on: mcpm_resrc_modem_offline.c:1345 offline pll back to run state failed (MSS_OFFLINE_CLK_CNTRL 0xc) timeout 100 usec -> crash #1; recovery loop ipa_hwp_init.c:433 ipa_hwp_init_rsp_timer_cb didn't rx HWP ind (crash #2..#17 every ~5s) -> no modem/LTE until reboot.
+=== 2026-12-26 16:53 FINAL GOOD COLD BOOT (after reboot)
+uptime 0 min; sys_failed=0 user_failed=0; all p60 services active
+portal color-scheme v u 1; Android ui_night_mode=2 / Night mode: yes
+qrtr0:connected:CMCC 移动数据; qmapmux0.0 ping 223.5.5.5 1/1 0% loss ~48ms
+p60-gps-nmea log set NMEA types=all try 0; qmicli get nmea types = all
+touch poll_ms=6 TOUCH sumw=0; MediaStore 3 Screenshots

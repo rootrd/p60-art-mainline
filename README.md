@@ -30,6 +30,7 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 - **深色模式持久化**：`xdg-desktop-portal` 冷启动早于 `denial-portal` 导致回退 gtk；新增用户 drop-in `10-p60-after-denial.conf`（After/Wants denial-portal.service）。冷启动 `color-scheme = 1`、Android `ui_night_mode=2`、`Night mode: yes`。
 - **GPS/GNSS 打通**：SM8450 GNSS 要求 QMI LOC Register Events 携带 AFW 客户端 TLV；基于 upstream libqmi 1.39.1 打补丁（`src/p60-libqmi-gnss/`，含 codegen 自动 AFW 三 TLV + qmicli start+follow 合并），部署 `/opt/p60-libqmi` + `/usr/local/libexec/qmi-proxy` + ModemManager drop-in；开机 `p60-gps-nmea.service` 预置 NMEA types=all。安装 GeoClue 2.8.2；Denial portal 自动注册为 GeoClue agent，客户端测试可返回位置（室内为 GeoIP 回退 23.13,113.27 ±25km），`mmcli` 可见 GPS NMEA；室内 0 卫星，真实 GNSS fix 待室外实测。NetworkManager WWAN 状态置 true 后冷启动自动 LTE + 移动数据 ping 通。
 - **相机（已调查未出图）**：确认 P60 Art 传感器 IMX888/IMX858/OV64B/IMX688 均无 mainline 7.3.11 驱动；7.3.11 有 CSID680/VFE680 代码但缺 SM8450 CAMSS 资源表、CSI2 PHY 驱动与 `CONFIG_SM_CAMCC_8450`，上游 Waipio CAMSS 系列尚未合入；已提取厂商 dtbo/vendor_dlkm camera.ko/ODM sensor 模块到 `O:\agent-tmp\p60-fixes-20261226\` 并归档分析。详见重建报告第 8 节与 `arch-2026-12-26/gps/README.md`。
+- **已知偶发**：一次冷启动（观察 1/4 次）出现 modem 上电固件崩溃（`mcpm_modem_offline` → `ipa_hwp_init` 循环），重启后恢复；后续可考虑给 ModemManager 上电加延迟或重置 IPA。详见报告 8.7 节。
 
 ## 2026-12-26 夜：视频音频修复 / Denial GLES / Waydroid 安卓软件 / 强震动
 

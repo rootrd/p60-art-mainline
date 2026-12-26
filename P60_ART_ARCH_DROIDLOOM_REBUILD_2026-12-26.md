@@ -290,3 +290,8 @@ Arch 的 WirePlumber 0.5.21 不再读取旧 `main.lua.d/51-p60-alsa.lua`（日�
 - 蜂窝：`qrtr0:connected:CMCC 移动数据`，LTE/中国移动/home/attached，`qmapmux0.0` IPv4 `10.79.19.64/25` + IPv6，ping 通。
 - GPS：`p60-gps-nmea` 启动日志 `set NMEA types=all on try 0`；qmicli 读取 NMEA types 为 all；GeoClue 激活并注册 Denial agent，客户端返回 GeoIP 回退位置；真实 GNSS fix 待室外验证。
 - 其他：MediaStore 3 张截屏可查；`white:flash-0/1` 存在；Fcitx5 / Denial `org.fcitx.Fcitx5.VirtualKeyboard` 正常；所有新构建/暂存/证据仍在 O 盘 `O:\agent-tmp\p60-fixes-20261226\` 及设备 `/opt/p60-libqmi`，无 C 盘写入。
+
+#### 8.7 观察到的偶发 modem 崩溃（已知问题，待持续观察）
+
+- 2026-12-26 16:50 的一次冷启动中，ModemManager 在 `disabled -> enabling` / power on 时 modem 固件报 `mcpm_resrc_modem_offline.c:1345 ... offline pll back to run state failed (MSS_OFFLINE_CLK_CNTRL 0xc) ... timeout: 100 usec`（crash #1），随后恢复阶段持续 `ipa_hwp_init.c:433 ... ipa_hwp_init_rsp_timer_cb: didnt rx any ind frm HWP`（crash #2–#17，每 ~5s 一次），导致无 modem/LTE。
+- 重启后 16:53 冷启动恢复正常：`qrtr0:connected:CMCC 移动数据` 在开机约 28s 自动连接，无 crash，`ping -I qmapmux0.0` 通；所有服务/深色模式/触控/图库/GPS 服务复验通过。该问题发生 1/4 次冷启动，判断为 SM8450 modem/IPA 固件在开机上电时序下的偶发崩溃；如复现可尝试重启（或后续给 ModemManager 上电加延迟 / 重置 IPA 驱动）。
