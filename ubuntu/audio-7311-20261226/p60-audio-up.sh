@@ -118,14 +118,19 @@ while [ "$i" -lt 20 ]; do
 done
 load q6apm_lpass_dais "$MOD/q6apm-lpass-dais.ko" || exit 1
 
-load snd_soc_lpass_macro_common "$SNDMOD/snd-soc-lpass-macro-common.ko" || exit 1
-load snd_soc_lpass_va_macro "$SNDMOD/snd-soc-lpass-va-macro.ko" || exit 1
-load p60vaovl "$SND/p60vaovl.ko" || exit 1
+# Load the LPI pinctrl drivers and apply all VA-macro DT fixups BEFORE
+# enabling the codec node.  p60vaovl sets codec@33f0000 status="okay",
+# which triggers va_macro probe immediately; qcom,dmic-sample-rate and
+# pinctrl-0 must already be present at that point or the driver falls back
+# to the wrong DMIC divider and never applies the DMIC pin configuration.
 load pinctrl_lpass_lpi "$SNDMOD/pinctrl-lpass-lpi.ko" || exit 1
 load pinctrl_sm8450_lpass_lpi "$SNDMOD/pinctrl-sm8450-lpass-lpi.ko" || exit 1
 load p60vaovl2 "$SND/p60vaovl2.ko" || exit 1
 load p60vaovl3 "$SND/p60vaovl3.ko" || exit 1
 load p60vaovl4 "$SND/p60vaovl4.ko" || exit 1
+load snd_soc_lpass_macro_common "$SNDMOD/snd-soc-lpass-macro-common.ko" || exit 1
+load snd_soc_lpass_va_macro "$SNDMOD/snd-soc-lpass-va-macro.ko" || exit 1
+load p60vaovl "$SND/p60vaovl.ko" || exit 1
 
 load snd_soc_tfa9872 "$SND/snd-soc-tfa9872.ko" || exit 1
 load soundwire_bus "$SNDMOD/soundwire-bus.ko" || exit 1
@@ -142,14 +147,14 @@ if ! grep -q "SM8450HDK" /proc/asound/cards 2>/dev/null; then
     exit 1
 fi
 
-# P60 DMIC and TFA9874/Senary MI2S (LPI I2S2) pin functions.
+# TFA9874/Senary MI2S (LPI I2S2) pin functions.  DMIC pins are owned and
+# configured by the VA macro pinctrl state above and must not be remuxed.
 if [ ! -d /sys/kernel/debug/pinctrl ]; then
     mount -t debugfs none /sys/kernel/debug 2>/dev/null || true
 fi
 P=/sys/kernel/debug/pinctrl/3440000.pinctrl/pinmux-select
 if [ -w "$P" ]; then
-    for x in "gpio6 dmic1_clk" "gpio7 dmic1_data" "gpio8 dmic2_clk" "gpio9 dmic2_data" \
-             "gpio10 i2s2_clk" "gpio11 i2s2_ws" "gpio15 i2s2_data" "gpio16 i2s2_data"; do
+    for x in "gpio10 i2s2_clk" "gpio11 i2s2_ws" "gpio15 i2s2_data" "gpio16 i2s2_data"; do
         echo "$x" > "$P" && log "pinmux $x ok" || log "pinmux $x failed"
     done
 else

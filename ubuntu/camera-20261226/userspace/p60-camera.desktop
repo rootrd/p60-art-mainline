@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=P60 Camera
+Comment=IMX858 camera viewer and snapshot tool
+Exec=p60-camera
+Icon=camera-photo
+Terminal=false
+Categories=Graphics;Photography;

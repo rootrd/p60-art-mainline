@@ -1,0 +1,11 @@
+/dts-v1/;
+/plugin/;
+/ {
+    fragment@0 {
+        target-path = "/soc@0/codec@33f0000";
+        __overlay__ {
+            qcom,dmic-sample-rate = <2400000>;
+            vdd-micb-supply = <0x107>;
+        };
+    };
+};

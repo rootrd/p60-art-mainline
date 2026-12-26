@@ -1,0 +1,573 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Huawei P60 Art (MNA-AL00A), SM8475/cape.
+ *
+ * Firstboot board: memory, framebuffer, UFS cache logging and the USB2
+ * eUSB2 path. Display, touch and the PMIC GLINK/Type-C stack are
+ * deliberately left out for now; they are added one gate at a time.
+ *
+ * v27: drop the TLMM wakeup-parent link so the pinctrl device does not
+ * defer on the PDC wakeup domain during early boot.
+ * v32: enable QUPv3 wrapper 0 and its GPI DMA so i2c5 (which hosts the
+ * NXP eUSB2 repeater) can probe. Without its disabled parent, the repeater
+ * never registers and the USB HS PHY defers, so DWC3 never creates a UDC.
+ */
+/dts-v1/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/media/video-interfaces.h>
+#include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+
+#include "sm8475.dtsi"
+#include "pm8350.dtsi"
+#include "pm8350b.dtsi"
+#include "pm8350c.dtsi"
+#include "pm8450.dtsi"
+#include "pmk8350.dtsi"
+#include "pmr735a.dtsi"
+#include "p60-memory.dtsi"
+#include "p60-reg.dtsi"
+
+/ {
+	model = "Huawei P60 Art (MNA-AL00)";
+	compatible = "huawei,p60-art", "qcom,sm8475";
+
+	vph_pwr: vph-pwr-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "vph_pwr";
+		regulator-min-microvolt = <3700000>;
+		regulator-max-microvolt = <3700000>;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	chosen {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		/*
+		 * The P60 DTB is linked into the arm64 EFI stub itself, because
+		 * the Mu UEFI firmware only exposes a generic SM8475 FDT via its
+		 * EFI configuration table and does not pass our board DTB.
+		 * CONFIG_CMDLINE_FORCE supplies the same command line at runtime;
+		 * earlycon must be simplefb because there is no accessible debug
+		 * UART.
+		 */
+		bootargs = "earlycon=simplefb console=tty0 loglevel=7 consoleblank=0 fbcon=font:TER16x32 nomodeset clk_ignore_unused pd_ignore_unused rootwait panic=0 keep_bootcon nokaslr efi=debug";
+
+		framebuffer@b8000000 {
+			compatible = "simple-framebuffer";
+			reg = <0x0 0xb8000000 0x0 0x2b00000>;
+			width = <1220>;
+			height = <2700>;
+			stride = <4880>;
+			format = "a8r8g8b8";
+		};
+	};
+};
+
+/*
+ * USB-C SBU switch is intentionally absent in this firstboot DTB.
+ * The eUSB2 repeater (vendor reg 0x43; the vendor node name says @4f) is
+ * the only repeater with board-specific params, reset GPIO and pinctrl.
+ */
+&i2c5 {
+	clock-frequency = <100000>;
+	status = "okay";
+
+	nxp_eusb2_repeater: eusb2-repeater@43 {
+		compatible = "nxp,eusb2-repeater";
+		reg = <0x43>;
+		/* vdd3 uses P60 l2; its constraint is widened in p60-reg.dtsi. */
+		vdd18-supply = <&vreg_s10b_1p8>;
+		vdd3-supply = <&vreg_l2b_3p07>;
+		reset-gpios = <&pm8350c_gpios 7 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&eusb2_reset_default>;
+		#phy-cells = <0>;
+
+		/* Exactly the vendor P60 sequence, not liuqin's. */
+		qcom,param-override-seq = <0x40 0x06 0x22 0x07 0x64 0x08>;
+	};
+};
+
+/*
+ * v32: i2c5 lives under QUPv3 wrapper 0. The base sm8450.dtsi leaves that
+ * wrapper and its GPI DMA disabled, so enabling only i2c5 was not enough:
+ * the bus and the NXP eUSB2 repeater never probed. Enable these two SoC
+ * nodes only; every other QUP serial engine remains disabled.
+ */
+&qupv3_id_0 {
+	status = "okay";
+};
+
+&gpi_dma0 {
+	status = "okay";
+};
+
+&pm8350c_gpios {
+	eusb2_reset_default: eusb2-reset-state {
+		pins = "gpio7";
+		function = PMIC_GPIO_FUNC_NORMAL;
+		power-source = <1>;
+		input-enable;
+		output-enable;
+		bias-disable;
+		qcom,drive-strength = <PMIC_GPIO_STRENGTH_MED>;
+	};
+};
+
+&tlmm {
+	/* v27: avoid waiting for the PDC wakeup domain during early boot. */
+	/delete-property/ wakeup-parent;
+
+	/* v30: the P60 cape reserves these GPIOs for the trusted VM. */
+	qcom,gpios-reserved = <28 29 30 31 36 37 38 39>;
+
+	usb3_phy_portselect_default: usb3-phy-portselect-default {
+		pins = "gpio91";
+		function = "usb_phy";
+		bias-disable;
+		drive-strength = <2>;
+	};
+};
+
+/* Peripheral-only firstboot: no PMIC GLINK/UCSI and no Type-C role switch. */
+&usb_1 {
+	dr_mode = "peripheral";
+	status = "okay";
+};
+
+&usb_1_hsphy {
+	vdd-supply = <&vreg_l5b_0p88>;
+	vdda12-supply = <&vreg_l10c_1p2>;
+	phys = <&nxp_eusb2_repeater>;
+	status = "okay";
+};
+
+&usb_1_qmpphy {
+	compatible = "qcom,sm8475-qmp-usb3-dp-phy", "qcom,sm8450-qmp-usb3-dp-phy";
+	pinctrl-names = "default";
+	pinctrl-0 = <&usb3_phy_portselect_default>;
+	vdda-phy-supply = <&vreg_l10c_1p2>;
+	vdda-pll-supply = <&vreg_l1b_0p91>;
+	status = "okay";
+};
+
+&ufs_mem_hc {
+	reset-gpios = <&tlmm 210 GPIO_ACTIVE_LOW>;
+	vcc-supply = <&vreg_l7b_2p5>;
+	vcc-max-microamp = <1100000>;
+	vccq-supply = <&vreg_l9b_1p2>;
+	vccq-max-microamp = <1200000>;
+	status = "okay";
+};
+
+&ufs_mem_phy {
+	vdda-phy-supply = <&vreg_l5b_0p88>;
+	vdda-pll-supply = <&vreg_l10c_1p2>;
+	status = "okay";
+};
+
+
+/* Camera subsystem: appended after all existing nodes to preserve phandle numbering for P60 overlay modules. */
+&soc {
+camss: isp@acb7000 {
+		phandle = <0x800>;
+			compatible = "qcom,sm8450-camss";
+
+			reg = <0x0 0x0acb7000 0x0 0x0d00>,
+			      <0x0 0x0acb9000 0x0 0x0d00>,
+			      <0x0 0x0acbb000 0x0 0x0d00>,
+			      <0x0 0x0acc6000 0x0 0x0a00>,
+			      <0x0 0x0acca000 0x0 0x0a00>,
+			      <0x0 0x0acb6000 0x0 0x1000>,
+			      <0x0 0x0ace4000 0x0 0x2000>,
+			      <0x0 0x0ace6000 0x0 0x2000>,
+			      <0x0 0x0ace8000 0x0 0x2000>,
+			      <0x0 0x0acea000 0x0 0x2000>,
+			      <0x0 0x0acec000 0x0 0x2000>,
+			      <0x0 0x0acee000 0x0 0x2000>,
+			      <0x0 0x0ac62000 0x0 0xf000>,
+			      <0x0 0x0ac71000 0x0 0xf000>,
+			      <0x0 0x0ac80000 0x0 0xf000>,
+			      /* vfe_lite windows follow the sm8550 layout: csid_lite + 0x1000 */
+			      <0x0 0x0acc7000 0x0 0x1800>,
+			      <0x0 0x0accb000 0x0 0x1800>;
+			reg-names = "csid0",
+				    "csid1",
+				    "csid2",
+				    "csid_lite0",
+				    "csid_lite1",
+				    "csid_wrapper",
+				    "csiphy0",
+				    "csiphy1",
+				    "csiphy2",
+				    "csiphy3",
+				    "csiphy4",
+				    "csiphy5",
+				    "vfe0",
+				    "vfe1",
+				    "vfe2",
+				    "vfe_lite0",
+				    "vfe_lite1";
+
+			clocks = <&camcc CAM_CC_CAMNOC_AXI_CLK>,
+				 <&camcc CAM_CC_CPAS_AHB_CLK>,
+				 <&camcc CAM_CC_CPAS_FAST_AHB_CLK>,
+				 <&camcc CAM_CC_CPAS_IFE_LITE_CLK>,
+				 <&camcc CAM_CC_CPAS_IFE_0_CLK>,
+				 <&camcc CAM_CC_CPAS_IFE_1_CLK>,
+				 <&camcc CAM_CC_CPAS_IFE_2_CLK>,
+				 <&camcc CAM_CC_CSID_CLK>,
+				 <&camcc CAM_CC_CSIPHY0_CLK>,
+				 <&camcc CAM_CC_CSI0PHYTIMER_CLK>,
+				 <&camcc CAM_CC_CSIPHY1_CLK>,
+				 <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
+				 <&camcc CAM_CC_CSIPHY2_CLK>,
+				 <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
+				 <&camcc CAM_CC_CSIPHY3_CLK>,
+				 <&camcc CAM_CC_CSI3PHYTIMER_CLK>,
+				 <&camcc CAM_CC_CSIPHY4_CLK>,
+				 <&camcc CAM_CC_CSI4PHYTIMER_CLK>,
+				 <&camcc CAM_CC_CSIPHY5_CLK>,
+				 <&camcc CAM_CC_CSI5PHYTIMER_CLK>,
+				 <&camcc CAM_CC_CSID_CSIPHY_RX_CLK>,
+				 <&gcc GCC_CAMERA_HF_AXI_CLK>,
+				 <&camcc CAM_CC_IFE_0_CLK>,
+				 <&camcc CAM_CC_IFE_0_FAST_AHB_CLK>,
+				 <&camcc CAM_CC_IFE_1_CLK>,
+				 <&camcc CAM_CC_IFE_1_FAST_AHB_CLK>,
+				 <&camcc CAM_CC_IFE_2_CLK>,
+				 <&camcc CAM_CC_IFE_2_FAST_AHB_CLK>,
+				 <&camcc CAM_CC_IFE_LITE_CLK>,
+				 <&camcc CAM_CC_IFE_LITE_AHB_CLK>,
+				 <&camcc CAM_CC_IFE_LITE_CPHY_RX_CLK>,
+				 <&camcc CAM_CC_IFE_LITE_CSID_CLK>,
+				 <&gcc GCC_CAMERA_SF_AXI_CLK>,
+				 <&camcc CAM_CC_CAMNOC_AXI_CLK>,
+				 <&camcc CAM_CC_CAMNOC_AXI_CLK>,
+				 <&camcc CAM_CC_CORE_AHB_CLK>,
+				 <&camcc CAM_CC_QDSS_DEBUG_XO_CLK>;
+			clock-names = "camnoc_axi",
+				      "cpas_ahb",
+				      "cpas_fast_ahb_clk",
+				      "cpas_ife_lite",
+				      "cpas_vfe0",
+				      "cpas_vfe1",
+				      "cpas_vfe2",
+				      "csid",
+				      "csiphy0",
+				      "csiphy0_timer",
+				      "csiphy1",
+				      "csiphy1_timer",
+				      "csiphy2",
+				      "csiphy2_timer",
+				      "csiphy3",
+				      "csiphy3_timer",
+				      "csiphy4",
+				      "csiphy4_timer",
+				      "csiphy5",
+				      "csiphy5_timer",
+				      "csiphy_rx",
+				      "gcc_axi_hf",
+				      "vfe0",
+				      "vfe0_fast_ahb",
+				      "vfe1",
+				      "vfe1_fast_ahb",
+				      "vfe2",
+				      "vfe2_fast_ahb",
+				      "vfe_lite",
+				      "vfe_lite_ahb",
+				      "vfe_lite_cphy_rx",
+				      "vfe_lite_csid",
+				      "gcc_axi_sf",
+				      "camnoc_rt_axi",
+				      "camnoc_nrt_axi",
+				      "core_ahb",
+				      "qdss_debug_xo";
+
+			interrupts = <GIC_SPI 464 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 466 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 640 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 468 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 359 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 477 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 478 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 479 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 448 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 122 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 89 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 465 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 467 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 641 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 469 IRQ_TYPE_EDGE_RISING>,
+				     <GIC_SPI 360 IRQ_TYPE_EDGE_RISING>;
+			interrupt-names = "csid0",
+					  "csid1",
+					  "csid2",
+					  "csid_lite0",
+					  "csid_lite1",
+					  "csiphy0",
+					  "csiphy1",
+					  "csiphy2",
+					  "csiphy3",
+					  "csiphy4",
+					  "csiphy5",
+					  "vfe0",
+					  "vfe1",
+					  "vfe2",
+					  "vfe_lite0",
+					  "vfe_lite1";
+
+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
+					 &config_noc SLAVE_CAMERA_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
+					<&mmss_noc MASTER_CAMNOC_HF QCOM_ICC_TAG_ALWAYS
+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
+			interconnect-names = "ahb",
+					     "hf_0_mnoc";
+
+			iommus = <&apps_smmu 0x800 0x460>;
+
+			power-domains = <&camcc IFE_0_GDSC>,
+					<&camcc IFE_1_GDSC>,
+					<&camcc IFE_2_GDSC>,
+					<&camcc TITAN_TOP_GDSC>;
+			power-domain-names = "ife0",
+					     "ife1",
+					     "ife2",
+					     "top";
+
+			status = "okay";
+			vdda-phy-supply = <&vreg_l5b_0p88>;
+			vdda-pll-supply = <&vreg_l10c_1p2>;
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@0 {
+					reg = <0>;
+				};
+
+				port@1 {
+					reg = <1>;
+				};
+
+				port@2 {
+					reg = <2>;
+
+					csiphy2_ep: endpoint {
+						phandle = <0x831>;
+						data-lanes = <0 1>;
+						bus-type = <MEDIA_BUS_TYPE_CSI2_CPHY>;
+						remote-endpoint = <&imx858_ep>;
+					};
+				};
+
+				port@3 {
+					reg = <3>;
+				};
+
+				port@4 {
+					reg = <4>;
+				};
+
+				port@5 {
+					reg = <5>;
+				};
+			};
+		};
+};
+
+
+/* ---- P60 Art camera sensor bring-up: IMX858 ultrawide (c918dyb) on CCI1 master0 / CSIPHY0 ---- */
+&apps_rsc {
+	regulators-p60j {
+		compatible = "qcom,pm8010-rpmh-regulators";
+		qcom,pmic-id = "j";
+
+		vdd-l1-l2-supply = <&vph_pwr>;
+		vdd-l3-l4-supply = <&vph_pwr>;
+		vdd-l5-supply = <&vph_pwr>;
+		vdd-l6-supply = <&vph_pwr>;
+		vdd-l7-supply = <&vph_pwr>;
+
+		vreg_l1j_1p144: ldo1 {
+			phandle = <0x810>;
+			regulator-name = "pm8010j_l1";
+			regulator-min-microvolt = <1144000>;
+			regulator-max-microvolt = <1144000>;
+		};
+
+		vreg_l2j_1p14: ldo2 {
+			phandle = <0x811>;
+			regulator-name = "pm8010j_l2";
+			regulator-min-microvolt = <1104000>;
+			regulator-max-microvolt = <1104000>;
+			regulator-boot-on;
+		};
+
+		vreg_l3j_1p8: ldo3 {
+			phandle = <0x812>;
+			regulator-name = "pm8010j_l3";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+		};
+
+		vreg_l4j_1p8: ldo4 {
+			phandle = <0x813>;
+			regulator-name = "pm8010j_l4";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+		};
+
+		vreg_l5j_3p2: ldo5 {
+			phandle = <0x814>;
+			regulator-name = "pm8010j_l5";
+			regulator-min-microvolt = <3200000>;
+			regulator-max-microvolt = <3200000>;
+		};
+
+		vreg_l6j_2p85: ldo6 {
+			phandle = <0x815>;
+			regulator-name = "pm8010j_l6";
+			regulator-min-microvolt = <2848000>;
+			regulator-max-microvolt = <2848000>;
+			regulator-boot-on;
+		};
+
+		vreg_l7j_3p2: ldo7 {
+			phandle = <0x816>;
+			regulator-name = "pm8010j_l7";
+			regulator-min-microvolt = <3200000>;
+			regulator-max-microvolt = <3200000>;
+		};
+	};
+};
+
+
+&i2c1 {
+	status = "okay";
+
+	et5907: camera-pmic@35 {
+		compatible = "etek,et5907";
+		reg = <0x35>;
+		phandle = <0x850>;
+		reset-gpios = <&tlmm 73 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&cam_et5907_default>;
+
+		regulators {
+			et07_ldo2: et07_ldo2 {
+				phandle = <0x851>;
+				regulator-name = "et07_ldo2";
+				regulator-min-microvolt = <1200000>;
+				regulator-max-microvolt = <1200000>;
+			};
+
+			et07_ldo3: et07_ldo3 {
+				phandle = <0x852>;
+				regulator-name = "et07_ldo3";
+				regulator-min-microvolt = <3200000>;
+				regulator-max-microvolt = <3200000>;
+			};
+
+			et07_ldo4: et07_ldo4 {
+				phandle = <0x853>;
+				regulator-name = "et07_ldo4";
+				regulator-min-microvolt = <3200000>;
+				regulator-max-microvolt = <3200000>;
+			};
+
+			et07_ldo5: et07_ldo5 {
+				phandle = <0x854>;
+				regulator-name = "et07_ldo5";
+				vin-supply = <&vreg_s3e_2p2>;
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+			};
+		};
+	};
+};
+
+&tlmm {
+	phandle = <0x95>;
+
+	cam_et5907_default: cam-et5907-default-state {
+		phandle = <0x855>;
+		pins = "gpio73";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	cam_mclk2_default: cam-mclk2-default-state {
+		phandle = <0x803>;
+		pins = "gpio102";
+		function = "cam_mclk";
+		drive-strength = <6>;
+		bias-disable;
+	};
+
+	cam_mclk3_default: cam-mclk3-default-state {
+		phandle = <0x805>;
+		pins = "gpio103";
+		function = "cam_mclk";
+		drive-strength = <6>;
+		bias-disable;
+	};
+};
+
+&cci0 {
+	status = "okay";
+};
+
+&cci1 {
+	phandle = <0x802>;
+	status = "okay";
+};
+
+&cci1_i2c0 {
+	phandle = <0x804>;
+	clock-frequency = <1000000>;
+};
+
+&cci0_i2c1 {
+	phandle = <0x806>;
+	clock-frequency = <1000000>;
+
+	imx858: camera@1a {
+		compatible = "sony,imx858";
+		reg = <0x1a>;
+
+		clocks = <&camcc CAM_CC_MCLK3_CLK>;
+		assigned-clocks = <&camcc CAM_CC_MCLK3_CLK>;
+		assigned-clock-rates = <24000000>;
+
+		reset-gpios = <&tlmm 93 GPIO_ACTIVE_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&cam_mclk3_default>;
+
+		vana-supply = <&vreg_l6j_2p85>;
+		vana2-supply = <&vreg_l4j_1p8>;
+		vif-supply = <&et07_ldo5>;
+		vdig-supply = <&et07_ldo2>;
+		vaf-supply = <&et07_ldo4>;
+
+		orientation = <1>;
+		rotation = <0>;
+
+		port {
+			imx858_ep: endpoint {
+				phandle = <0x830>;
+				bus-type = <MEDIA_BUS_TYPE_CSI2_CPHY>;
+				data-lanes = <1 2>;
+				link-frequencies = /bits/ 64 <1234290000>;
+				remote-endpoint = <&csiphy2_ep>;
+			};
+		};
+	};
+};

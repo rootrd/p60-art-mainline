@@ -127,6 +127,7 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 - ❌ SSC sensor userspace, Camera CAMSS — pending/limited by mainline support
 
 ## Key docs
+- `P60_ART_CAMERA_AUDIO_2026-12-26.md` — **2026-12-26 最新**：CAMSS/IMX858 首颗相机模组打通（C-PHY 带宽自动选档、CSID680/VFE680 修复、GTK3 相机与抓图、冷启动自动加载）；录音无声/单声道修复（DMIC 2.4MHz 分频、pinctrl/overlay 顺序、DEC1+MUX1 立体声）；底部扬声器双 SmartPA（TFA9874+AW88261）根因定位
 - `P60_ART_ARCH_DROIDLOOM_REBUILD_2026-12-26.md` — **2026-12-26 最新**：Arch Linux ARM 干净重建（32GiB root + 423GiB data + 2GiB swap）、最终 7.3.11 #14 内核（策略路由/EROFS/DMA-BUF heaps，去 XFRM）、Denial + seatd + VT7 冷启动修复、WirePlumber 0.5 音频、DroidLoom Android 17 + F-Droid 安装验证
 - `P60_ART_MOBILE_ADAPTERS_2026-12-26.md` — **2026-12-26**：Denial Mobile 自用适配层（`p60-hapticd` AW86907 触感、`p60-steinerd` SLPI 旋转/光感/距感、`gnome-calls`/`chatty` 安装与启动验证）
 - `P60_ART_DENIAL_BROWSER_2026-12-26.md` — 2026-12-26：桌面由 Phosh 切换为 Denial Mobile（Ubuntu 24.04 ARM64 官方包，`DENIAL_SHELL_PROFILE=mobile`，开机自启验证）；修复 Epiphany/WebKitGTK 视频缺 GStreamer 解码器与 h264parse

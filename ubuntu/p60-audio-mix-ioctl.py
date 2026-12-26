@@ -69,8 +69,10 @@ def enum_name(fd, name, item):
 def main():
     fd = os.open(CTL_PATH, os.O_RDWR)
     try:
-        # Mixer switches required for VA DMIC0 capture.
-        for name in ("MultiMedia3 Mixer VA_CODEC_DMA_TX_0", "VA_AIF1_CAP Mixer DEC0"):
+        # Mixer switches required for stereo VA DMIC0/DMIC1 capture.
+        for name in ("MultiMedia3 Mixer VA_CODEC_DMA_TX_0",
+                     "VA_AIF1_CAP Mixer DEC0",
+                     "VA_AIF1_CAP Mixer DEC1"):
             typ, count, items, cur_item, idb = elem_info(fd, name)
             old = elem_read(fd, idb, typ, count)
             new = [1] * count
@@ -78,16 +80,17 @@ def main():
             now = elem_read(fd, idb, typ, count)
             print(f"{name}: type={typ} count={count} old={old} new={now}")
 
-        name = "VA DMIC MUX0"
-        typ, count, items, cur_item, idb = elem_info(fd, name)
-        old = elem_read(fd, idb, typ, count)
-        names = [enum_name(fd, name, i) for i in range(items)]
-        print(f"{name}: type={typ} count={count} items={items} old={old} names={names}")
-        if typ != TYPE_ENUMERATED or items <= 1:
-            raise SystemExit("VA DMIC MUX0 enum unexpected")
-        elem_write(fd, idb, typ, [1])
-        now = elem_read(fd, idb, typ, count)
-        print(f"{name}: new={now} ({names[1]})")
+        for name, want in (("VA DMIC MUX0", "DMIC0"), ("VA DMIC MUX1", "DMIC1")):
+            typ, count, items, cur_item, idb = elem_info(fd, name)
+            old = elem_read(fd, idb, typ, count)
+            names = [enum_name(fd, name, i) for i in range(items)]
+            print(f"{name}: type={typ} count={count} items={items} old={old} names={names}")
+            if typ != TYPE_ENUMERATED or want not in names:
+                continue
+            item = names.index(want)
+            elem_write(fd, idb, typ, [item] * count)
+            now = elem_read(fd, idb, typ, count)
+            print(f"{name}: new={now} ({want})")
 
         # Playback route: Senary MI2S (TFA9874) from MultiMedia1.
         name = "SENARY_MI2S_RX Audio Mixer MultiMedia1"
