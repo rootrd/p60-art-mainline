@@ -1,0 +1,70 @@
+{
+  "description": "华为 P60 Art (MNA-AL00A / MNA-AL00, SM8475) Ubuntu 24.04 Phosh + Waydroid Android 13 + Linux 7.3.11 #11 完整安装镜像 (2026-12-26)",
+  "build_date": "2026-12-26",
+  "kernel": "7.3.11 #11 SMP PREEMPT Fri Dec 25 23:06:23 CST 2026 (Image md5 be3d31b2cc12955938c8d56e41fbb5f4)",
+  "disk_size": 510799118336,
+  "partitions": {
+    "cache": {
+      "gpt_number": 8,
+      "offset": 150994944,
+      "size": 109051904,
+      "offset_mib": 144,
+      "size_mib": 104,
+      "label": "P60EFI",
+      "note": "FAT boot payload: EFI/BOOT/BOOTAA64.EFI + P60.DTB + MANIFEST.TXT"
+    },
+    "rootfs": {
+      "gpt_number": 42,
+      "offset": 12238979072,
+      "size": 2147483648,
+      "offset_mib": 11672,
+      "size_mib": 2048,
+      "label": "p60root",
+      "note": "ext4 root filesystem, mounted by initramfs via LABEL=p60root"
+    },
+    "data": {
+      "gpt_number": 43,
+      "offset": 14386462720,
+      "size": 496412635136,
+      "offset_mib": 13720,
+      "size_mib": 473415.98,
+      "label": "p60data",
+      "note": "ext4 /data image initially 8 GiB; first boot p60-data-grow.service expands it online to the full partition (~462 GiB)"
+    }
+  },
+  "images": {
+    "cache": {
+      "file": "images/cache_p60art.img.gz",
+      "gz_size": 46090737,
+      "gz_sha256": "eee877d557db685f935dcea65e4726b9f8472418f6883a296c966d28f49ad785",
+      "raw_size": 109051904,
+      "raw_sha256": "0fc29300ac40a16b8a9a676a9f34b9d4a1d48acdf2213f68bb9143ecb4ae3d34",
+      "first4m": "4c86c5ed4ff3a0ac9e76e1a41a7fddf8b632a1704c657cfc60afcad67c44d8ce",
+      "last4m": "84a5b4856d4c257cdf2eff63daee6701188da1e05912aeb6558be84258d8d8b7"
+    },
+    "rootfs": {
+      "file": "images/rootfs_p60root.img.gz",
+      "gz_size": 635018089,
+      "gz_sha256": "560ff4db5749633506e76869775f9eefcb5cf95d3f7f080395ca181495c7c4f6",
+      "raw_size": 2147483648,
+      "raw_sha256": "b307f0a0b839fb043642ce9f968aaf96b29a22c90f0d79486bbfc22eef01d26c",
+      "first4m": "43f5db9ca6820da398a85f9815e1371e06ffe01a28ca8decb8742304c259f860",
+      "last4m": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8"
+    },
+    "data": {
+      "file": "images/data_p60data.img.gz",
+      "gz_size": 2048910200,
+      "gz_sha256": "fa6dc5ac1254250fd095f43631b57a23847691e59bfea235307100c4e625857f",
+      "raw_size": 8589934592,
+      "raw_sha256": "a335c72997a2e1fc8afa46db492ac33f4fbf35f262597a60d3f696808cf2c400",
+      "first4m": "a2517c7b8933e497ccc161a7e80de48afa31b1bf1cdb8f51699a66004eca8c49",
+      "last4m": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8"
+    }
+  },
+  "notes": [
+    "未包含任何 WiFi 密码/NetworkManager 连接配置；首次开机需自行连接 WiFi。",
+    "默认账号：root 密码 p60；桌面用户 p60 密码 p60；安装后请立即修改。",
+    "Waydroid/Android 13 镜像、Modem/MPSS 固件、modem_pr/mcfg、IPA v5.1 固件和驱动均已包含。",
+    "不含 SIM 卡；插卡后 ModemManager 自动初始化，无 SIM 时 modem 会显示 sim-missing。"
+  ]
+}

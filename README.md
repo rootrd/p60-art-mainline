@@ -87,7 +87,8 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 - ❌ SSC sensor userspace, Camera CAMSS — pending/limited by mainline support
 
 ## Key docs
-- `P60_ART_MODEM_IPA_2026-12-25.md` — **2026-12-25 最新**：基带 MPSS/QMI 激活（rmtfs_mem + MCFG + overlay）、SM8450 IPA v5.1/rmnet、ModemManager、全硬件核对与待测项
+- `P60_ART_INSTALLER_2026-12-26.md` — **2026-12-26 最新**：完整安装包/一键刷入教程（镜像位于 `O:\P60Art-Install-20261226\`，含解锁/备份/免责声明、校验值与恢复方法；仓库保存脚本/教程）
+- `P60_ART_MODEM_IPA_2026-12-25.md` — 2026-12-25：基带 MPSS/QMI 激活（rmtfs_mem + MCFG + overlay）、SM8450 IPA v5.1/rmnet、ModemManager、全硬件核对与待测项
 - `P60_ART_WAYDROID_POWER_2026-12-25.md` — 2026-12-25：Waydroid Android 13（binder/PSI/32bit compat）、充电/耗电调教、振动原厂参数、rootfs 扩容与软件安装
 - `STATUS_20261222_ubuntu_usb_audio_bt_slpi.md` — 2026-12-22 当前状态（USB/音频/蓝牙/SLPI/触控固化）
 - `NEXT_TARGETS_20261222.md` — 下一阶段硬件目标与推荐顺序
