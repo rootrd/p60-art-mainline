@@ -207,3 +207,31 @@ Arch 的 WirePlumber 0.5.21 不再读取旧 `main.lua.d/51-p60-alsa.lua`（日�
 - 为编译 tqftpserv 在设备安装 `gcc 16.1.1`、`make`（约 260MB 装到 root，root 余约 18GB）；pacman mirrorlist 因 HTTPS 伪 IP/证书问题临时改为 `http://mi.us.mirror.archlinuxarm.org/$arch/$repo`（备份 `/etc/pacman.d/mirrorlist.bak_before_fcitx`）。
 - 最终冷启动：`systemctl --failed` 0；`denial / droidloomd / seatd / ModemManager / NetworkManager / p60-fcitx5 / p60-sim-session / p60-touch / tqftpserv / rmtfs / qrtr-ns` 全部 active；DroidLoom `Android is ready`；Denial 环境含 `FD_MESA_DEBUG=noubwc` 与 `DENIAL_SETTINGS_BINARY=/usr/local/bin/denial-settings-p60`；闪光灯 `white:flash-0/1` 权限 `root:video 664`。
 - 本次所有构建/暂存/证据均在 O 盘 `O:\agent-tmp\p60-fixes-20261226\`、`O:\agent-tmp\tqftpserv-src`、`O:\agent-tmp\qrtr-src`、`O:\agent-tmp\ModemManager-src` 及设备本地，没有向 C 盘写构建产物。
+
+### 7. 2026-12-26 16:00 用户追加反馈
+
+#### 7.1 “关于手机还是 33GB” → 修正包装路径
+
+- 根因：Denial shell 直接启动 `/usr/lib/denial-apps/settings`，忽略 `DENIAL_SETTINGS_BINARY` 包装；原进程没有 `LD_PRELOAD`，所以仍显示 33GB。
+- 修复：把原二进制改名为 `/usr/lib/denial-apps/settings.real`，在原路径放置 shim 包装 `/usr/lib/denial-apps/settings`（`LD_PRELOAD=/usr/lib/p60-storage-shim.so exec settings.real`）；`/usr/bin/denial-settings` 符号链接和 desktop Exec 都会经过包装。`/usr/local/bin/denial-settings-p60` 仍保留并改为 exec `.real`；新增 pacman hook `90-p60-settings-wrapper.hook` + `/usr/local/sbin/p60-settings-wrapper-fix.sh`，以后升级 `denial` 包后自动恢复包装（脚本在 repo `src/p60-storage-shim/`）。
+- 验证：重新启动 Settings 后 `/proc/<pid>/maps` 中确认映射 `/usr/lib/p60-storage-shim.so`；`df` preload 仍返回 510,799,118,336 B。用户需重新打开设置→关于手机查看（旧的 Settings 进程已被结束）。
+
+#### 7.2 截屏在安卓看不到 + 没有图库
+
+- 根因 1：Denial 截屏保存到 `~/Pictures/Screenshots`（3 张已有），而 XDG 中文目录 `~/图片` 被 DroidLoom `share_user_folders` bind 到 Android `/data/media/0/Pictures`；`Pictures` 与 `图片` 不是同一目录，Android 看不到截屏。
+- 修复 1：把已有截屏移到 `/home/p60/图片/Screenshots/`，并将 `/home/p60/Pictures` 改为指向 `图片` 的符号链接（`~/Pictures/Screenshots` 直接落入 Android 共享目录）。
+- 根因 2：DroidLoom 的 compat 配置移除了 AOSP `Gallery2`（以及 `messaging`），原生 Denial Gallery 应用未安装；内置 Google Photos 在无 GApps 环境下不可用，用户没有图库。
+- 修复 2：下载并安装 **Fossify Gallery 1.14.3**（APK 在 `O:\agent-tmp\p60-fixes-20261226\gallery-52-foss-arm64-v8a-release.apk`，sha256 `9fd3e3ba6843825728872cc9e7ca236450fb207c69fe7423b7aeb83dca42da67`），`droidloomctl install` 成功，应用列表中文名“图库”（`org.fossify.gallery/org.fossify.gallery.activities.SplashActivity.Green`），已启动验证窗口创建。
+- 根因 3（更深层）：Android `dumpsys mount` 显示 `emulated;0 state=UNMOUNTABLE`；vold logcat 报 `Failed to open /dev/fuse: No such device` / `Failed to mount emulated fuse volume`，因此 MediaStore 查询报 `Volume external_primary not found`，任何图库/文件管理器都看不到共享目录。内核虽然 `CONFIG_FUSE_FS=m`，但设备没有安装/加载 `fuse.ko`。
+- 修复 3：用 7.3.11 内核树重新构建 `fuse.ko`（md5 `bc1de0c44bf99ecabbe4c7771dce0b0d`，存 `arch-2026-12-26/fuse-7.3.11.ko`），安装 `/usr/lib/modules/7.3.11/extra/fuse.ko` 并 `depmod -a`；新增 `p60-fuse.service`（`After=local-fs.target`、`Before=droidloomd.service`，`modprobe fuse`）+ `droidloomd.service.d/10-p60-fuse.conf`（`Wants/After=p60-fuse.service`）。加载后 `/dev/fuse` 出现，重启 DroidLoom 后 `sm list-volumes all` = `emulated;0 mounted`；`adb shell content query --uri content://media/external/images/media` 已列出 3 张 Screenshot（`/storage/emulated/0/Pictures/Screenshots/...`），图库现在能看到截屏；已用 ADB 给 `org.fossify.gallery` 授予 `READ_MEDIA_IMAGES`（及其他媒体权限）。
+
+#### 7.3 为什么设置没有移动网络、没有拨号/短信
+
+- Denial Settings 的“移动网络”页读取 system bus 上的 Phonewave `dmail` 服务（`org.dmail.Modem1`、`org.dmail.Location1` 等）；当前只装了 `denial 0.7.12-1` 核心包，`/usr/lib/denial-apps/` 只有 `settings` 和 `polkit`，没有 `dmail`，所以该页不出现/不可用。
+- 拨号/短信/通讯录是 `denial-apps` 仓库的 `phone` 应用（`org.denialwm.Calls`），依赖 Phonewave `dmail` 的 `Voice1`/`Messages1`；该仓库是独立 Cargo 工作区，手机安装走 Phonewave 的 `denial-apps` recipe，并未打包进 Arch `denial` 仓库（`denial.files` 中无 phone/gallery/camera 条目）。DroidLoom 明确“不做 telephony”，其 Android 侧也已移除 AOSP messaging。
+- 当前蜂窝能力由 ModemManager + NetworkManager 提供（已注册 LTE、自动移动数据、已验证 ICMP/TCP）；若需 Denial 原生电话 UI，下一步需要移植 Phonewave `dmail`（Rust，自己实现 QMI/QRTR，不经 libqmi/ModemManager；需要为 P60 写 `/etc/dmail/device.toml`，参考 `phonewave/devices/aston/...`，并处理与现有 p60-modem/rmnet/IPA/rmtfs/tqftpserv 的衔接），并编译安装 denial-apps 的 `phone`/`gallery`/`camera` 等 GPUI 应用。这是独立较大工程，尚不能直接 `pacman -S` 获得。
+
+#### 7.4 GPS / 相机现状
+
+- GPS：内核配置有 `CONFIG_GNSS=m` 但无 `/dev/gnss*`、无 `/sys/class/gnss`；modem QMI LOC 服务可访问：`--loc-get-operation-mode` = standalone、`--loc-get-engine-lock` = all、`--loc-set-operation-mode=standalone`/`--loc-start`/`--loc-stop` 成功、`--loc-get-nmea-types` = none；但注册定位事件（`--loc-get-position-report`、`--loc-get-gnss-sv-info`、`--loc-follow-nmea`）都返回 QMI `InvalidArgument (48)`，无法拿到 GNSS/NMEA。后续可走：修改/替换 QMI LOC 事件注册 TLV（或旧版 libqmi 协议）、或使用 Phonewave dmail 的 Location1 实现，再接入 GeoClue/steinerd；尚无定位输出。
+- 相机：当前 mainline 7.3.11 P60 无 `/dev/video*`，DTS 未启用 CAMSS/CCI/相机传感器/供电时钟，`denial-apps` 的 Camera 应用也未编译安装；需要完整 CAMSS+CCI+传感器（OV64B40/GC02M1/前置等）+libcamera 适配，属于较大内核移植工作，当前未开始。

@@ -1,0 +1,13 @@
+[Unit]
+Description=P60 Art load FUSE for DroidLoom Android emulated storage
+DefaultDependencies=no
+After=local-fs.target systemd-modules-load.service
+Before=droidloomd.service
+
+[Service]
+Type=oneshot
+ExecStart=/sbin/modprobe fuse
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

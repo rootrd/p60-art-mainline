@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = denial
+
+[Action]
+Description = Reapply P60 storage shim wrapper for Denial Settings
+When = PostTransaction
+Exec = /usr/local/sbin/p60-settings-wrapper-fix.sh
