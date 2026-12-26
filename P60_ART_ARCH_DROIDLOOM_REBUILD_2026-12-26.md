@@ -127,3 +127,32 @@ Arch 的 WirePlumber 0.5.21 不再读取旧 `main.lua.d/51-p60-alsa.lua`（日�
 
 - 刷回上一版内核：在运行系统中挂载 cache（vfat，需经 loop 因 4Kn 扇区；`L=$(losetup -j /dev/sda8 | head -1 | cut -d: -f1)`），把 `/root/p60-boot-backup/BOOTAA64.EFI.7311-12`（#12）写入 `EFI/BOOT/BOOTAA64.EFI`，`sync` 后重启。若系统无法启动可从小米/高通急救环境或 UEFI 磁盘模式（用户已手动验证：磁盘模式会暴露 UFS 为 USB 大容量设备，Windows 可见 Disk 4 全部 44 个分区）离线写入 cache 分区（GPT #8，offset 150,994,944，size 109,051,904），但除非必要不要改动其他分区。
 - 6.17 回退文件仍在 `/data/kexec/cache_backup_617/`。
+
+## 后续修复（2026-12-26 15:00 左右，用户反馈）
+
+### 1. Denial 设置滑动黑块 → 线性扫描输出
+
+- `grim` 连续抓 29 帧滑动画面（`O:\agent-tmp\p60-rebuild-20261226\contact.png`）纯黑占比 0，说明黑块只发生在物理 KMS 扫描输出层（`XR30 Qcom_compressed` UBWC 缓冲），不在合成器截图里。
+- 在 `/etc/denial/session.conf` 添加 `export FD_MESA_DEBUG=noubwc`（备份 `.bak_before_noubwc`）并重启 Denial；日志确认输出池改为 `DrmFourcc(XR30), modifier: Linear`。用户反馈黑块“少了”；如仍偶发可再试 `DENIAL_COMPOSER_CATCH_UP=redraw` 或 `DENIAL_PLANES=off`。
+
+### 2. 触控不跟手 / 没有 120Hz 感觉 → 高频轮询驱动 v47
+
+- 根因：`p60-touch-up.sh` 以 `poll_ms=20` 加载 v46 驱动，且 v46 用 250Hz jiffy 的 `schedule_delayed_work`；实际触摸采样间隔约 24 ms（≈42Hz），远低于 120Hz 屏幕。
+- 新驱动 `src/p60thp_v47/p60thp_input.c`（模块 `/opt/p60touch/p60thp_input.ko`，备份 `.v46_bak`）：改用 kthread + `ktime`/`usleep_range` 高精度周期轮询（目标默认 8ms，可调 1..1000ms），移除每帧变化坐标的 `dev_info` 刷日志开销。
+- `/usr/local/sbin/p60-touch-up.sh` 改为 `poll_ms=6`；实测轮询周期约 6.7 ms（≈149Hz），Denial 触摸审计 p50≈7.5ms、delivery p50≈0.1ms（原来的 24ms/42Hz）。
+- 启动脚本备份：`/usr/local/sbin/p60-touch-up.sh.bak_before_120hz`。
+
+### 3. 闪光灯不工作 → udev 权限
+
+- Denial 的 flashlight 系统控制会直接写 `/sys/class/leds/white:flash-0..3/brightness`，失败才回退 logind `SetBrightness("leds", ...)`；原 sysfs 为 root:root 0644，p60 写入 EACCES，logind 也因策略/权限失败。
+- 新增 `/etc/udev/rules.d/99-p60-flashlight.rules`（`white:flash-*` brightness `chgrp video` + `chmod 664`），已手动应用并验证 p60 可写、驱动 `flash_fault` 为空；重启后由 udev 自动生效。
+
+### 4. 移动版终端
+
+- 安装 `gnome-console 51.0-1`（命令 `kgx`，Denial 应用列表中文名“控制台”），已验证在 Denial 下启动窗口 `org.gnome.Console` 正常聚焦/绘制。
+- 另外已安装 `vulkan-tools`；`vulkaninfo --summary`：`Turnip Adreno (TM) 730` / `turnip Mesa driver` / Mesa 26.3.3-arch1.1（Vulkan 1.4.363）；GPU debugfs `gpu-initialized:1`、`rbbm-status:0`、无 GPU/DRM fault。
+
+### 5. 磁盘容量说明（Denial 设置显示“共 33.5 GB”）
+
+- 物理 UFS 475.7GiB（512GB 标称）分区：sda1–41 厂商/安卓保护分区约 11.4GiB（均未动）；sda42 swap 2GiB；sda43 ext4 `p60root` 32GiB（Settings 的 `apps/settings/src/about.rs` 硬编码 `storage("/")`，因此“关于手机/存储”只显示根分区 33.5GB）；sda44 ext4 `p60data` **430.3GiB（df 423G，当前仅用 403M，余 418G）** 挂载在 `/data`。
+- `/home/p60`（323M）与 `/var/lib/droidloom`（1.4G）目前仍在根分区；如需主目录/安卓数据使用大盘，可后续 bind 到 `/data`（需短暂停止 Denial/DroidLoom 或在 reboot 阶段迁移）。

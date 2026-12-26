@@ -1,0 +1,2 @@
+# P60 flashlight: allow p60 user (video group) to toggle white:flash-* brightness.
+SUBSYSTEM=="leds", KERNEL=="white:flash-*", ACTION=="add|change", RUN+="/bin/chgrp video /sys/class/leds/%k/brightness", RUN+="/bin/chmod 664 /sys/class/leds/%k/brightness"
