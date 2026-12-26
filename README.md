@@ -1,6 +1,15 @@
 # P60 Art (MNA-AL00A / SM8475) — mainline Linux full-driver bring-up
 
-Private working archive: docs, patches, evidence, driver sources and small module binaries from the P60 Art mainline port (2026-12-15 → 2026-12-24).
+Private working archive: docs, patches, evidence, driver sources and small module binaries from the P60 Art mainline port (2026-12-15 → 2026-12-26).
+
+## 2026-12-26 夜：视频音频修复 / Denial GLES / Waydroid 安卓软件 / 强震动
+
+- **Epiphany 视频无声根因修复**：7.3.11 下 `q6apm-lpass-dais` 在 probe 时读取 `dai@93` 的 bclk/mclk，原加载顺序使 `bclk=NULL`；且 `sc8280xp_be_hw_params_fixup()` 缺 SENARY 特判，BE 变成 S16_LE（BCLK 1.536 MHz）而非 TFA9874 所需 S32_LE（3.072 MHz）。已调整 `/usr/local/sbin/p60-audio-up.sh` 加载顺序并重编 7.3.11 `snd-soc-sc8280xp.ko`（SENARY 强制 S32_LE，sha256 `45d8f154…`）。重启后 BCLK 3.072 MHz 已启用；VA DMIC0 回采 1 kHz 主峰 161.5（底噪 1.6），Epiphany 测试视频 440 Hz 音轨扬声器可回采。文件见 `ubuntu/audio-7311-20261226/`。
+- **Denial Settings 滑动黑屏调查/缓解**：用自写 raw-Wayland 虚拟指针滚轮 + 临时 `p60virtouch.ko` 触摸注入，逐帧 `grim` 未抓到黑帧，dmesg 无 DRM/GPU fault、背光稳定；按 Adreno/Turnip Stagecraft 已知问题（#435/#455）在 `/etc/denial/session.conf` 加 `DENIAL_NO_VULKAN=1` 切 GLES 并验证 Settings 正常（待用户实测确认）。临时自动化协议开关已关闭，测试模块已卸载。
+- **Waydroid 安卓软件**：`/home/p60/.config/autostart/waydroid-session.desktop` 已配置 session 自启；`waydroid show-full-ui` 与单独应用窗口（实测 F-Droid 独立窗口）正常；安装方式=F-Droid/Aurora Store 或 `waydroid app install *.apk`。
+- **震动加强**：`p60-hapticd.py` 非零强度固定 amp=1（gain 0x80），短模板时长 `max(45, min(120, ms*2))`；实测 `effect_id=4501, gain=0x80, duration=45`；仓库适配层已同步。
+- **蓝牙**：`qca/wcnhp*.bin` 缺失时驱动回退 `hpbtfw21.tlv`/`hpnv21g.bin` 成功，`hci0 UP RUNNING PSCAN ISCAN`、BlueZ powered。
+- 完整报告见 **[P60_ART_AUDIO_ANDROID_DENIAL_2026-12-26.md](P60_ART_AUDIO_ANDROID_DENIAL_2026-12-26.md)**。
 
 ## 2026-12-25 早 内核升级评估
 

@@ -52,20 +52,17 @@ _next_id = [0]
 
 
 def intensity_to_amp(intensity):
-    """P60 aw869xx vendor encoding: amp 1 is maximum, larger is weaker."""
+    """P60 aw869xx vendor encoding: amp 1 is maximum (gain 0x80).
+
+    Denial's touch templates are short and low-intensity; the AW86907 speaker
+    feels weak at lower amps, so always use the maximum gain for nonzero
+    haptic requests.
+    """
     try:
         v = float(intensity)
     except Exception:
         v = 0.3
-    if v >= 0.8:
-        return 1
-    if v >= 0.5:
-        return 2
-    if v >= 0.25:
-        return 3
-    if v >= 0.12:
-        return 5
-    return 7
+    return 1 if v > 0.01 else 0
 
 
 def write_one(ms, intensity):
@@ -79,7 +76,8 @@ def write_one(ms, intensity):
     amp = intensity_to_amp(inten)
     # The AW86907 long-vibrate encoding requires type > 2999, i.e. at least
     # 30 ms; shorter Denial tap patterns fall into the missing RTP branch.
-    ms = max(30, ms)
+    # Stretch short taps to 45 ms for a more noticeable feel.
+    ms = max(45, min(120, ms * 2))
     code = str(ms * 100 + amp)
     try:
         fd = os.open(HAPTIC_DEV, os.O_WRONLY)

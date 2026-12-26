@@ -1,0 +1,66 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target-path = "/soc@0/geniqup@9c0000/i2c@994000";
+        __overlay__ {
+            tfa9874: speaker-amp@34 {
+                compatible = "nxp,tfa9874";
+                reg = <0x34>;
+                #sound-dai-cells = <0>;
+            };
+        };
+    };
+
+    fragment@2 {
+        target-path = "/soc@0/remoteproc@3000000/glink-edge/gpr/service@1/bedais";
+        __overlay__ {
+            dai@93 {
+                reg = <0x93>;
+                clocks = <0xb0 0x0e 0x01>;
+                clock-names = "bclk";
+            };
+        };
+    };
+
+    fragment@1 {
+        target-path = "/";
+        __overlay__ {
+            p60-snd {
+                compatible = "qcom,sm8450-sndcard";
+                model = "SM8450-HDK";
+                audio-routing = "VA DMIC0", "vdd-micb",
+                                "VA DMIC1", "vdd-micb",
+                                "VA DMIC2", "vdd-micb",
+                                "VA DMIC3", "vdd-micb";
+
+                va-dai-link {
+                    link-name = "VA Capture";
+                    cpu {
+                        sound-dai = <0x50002002 0x6e>;
+                    };
+                    codec {
+                        sound-dai = <0xb1 0x0>;
+                    };
+                    platform {
+                        sound-dai = <0x50002001>;
+                    };
+                };
+
+                spk-dai-link {
+                    link-name = "Senary MI2S Playback";
+                    cpu {
+                        sound-dai = <0x50002002 0x93>;
+                    };
+                    codec {
+                        sound-dai = <&tfa9874>;
+                    };
+                    platform {
+                        sound-dai = <0x50002001>;
+                    };
+                };
+            };
+        };
+    };
+};

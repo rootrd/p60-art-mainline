@@ -4,11 +4,12 @@
 set -u
 export PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/sbin:/usr/local/bin
 LOG=/var/log/p60-audio-up.log
-AUD=/opt/p60audio
-SND=/opt/p60snd
-MOD=$AUD/modules
-SNDMOD=$SND/modules
-WIFIMOD=/opt/p60wifi/modules
+R=$(uname -r)
+AUD=/opt/p60audio; [ -d "$AUD/$R" ] && AUD="$AUD/$R"
+SND=/opt/p60snd; [ -d "$SND/$R" ] && SND="$SND/$R"
+MOD=/opt/p60audio/modules; [ -d "$MOD/$R" ] && MOD="$MOD/$R"
+SNDMOD=/opt/p60snd/modules; [ -d "$SNDMOD/$R" ] && SNDMOD="$SNDMOD/$R"
+WIFIMOD=/opt/p60wifi/modules; [ -d "$WIFIMOD/$R" ] && WIFIMOD="$WIFIMOD/$R"
 
 log() { printf '%s p60-audio: %s\n' "$(date -Is 2>/dev/null || date)" "$*"; }
 exec >>"$LOG" 2>&1
@@ -85,7 +86,6 @@ load snd_pcm_dmaengine "$MOD/snd-pcm-dmaengine.ko" || exit 1
 load snd_soc_core "$MOD/snd-soc-core.ko" || exit 1
 load snd_q6apm "$MOD/snd-q6apm.ko" || exit 1
 load q6apm_dai "$MOD/q6apm-dai.ko" || exit 1
-load q6apm_lpass_dais "$MOD/q6apm-lpass-dais.ko" || exit 1
 load q6prm "$MOD/q6prm.ko" || exit 1
 load q6prm_clocks "$MOD/q6prm-clocks.ko" || exit 1
 load qcom_pd_mapper "$AUD/qcom_pd_mapper.ko" || exit 1
@@ -105,6 +105,19 @@ if [ ! -e /sys/bus/aprbus/devices/gprsvc:service:2:1 ] || \
 fi
 log "APR services ready"
 
+# 7.3.11 q6apm-lpass-dais looks up mi2s mclk/bclk from its DT children only at
+# probe time. Apply the phandle helper and card overlay (which creates dai@93
+# with its bclk clock) and wait for the q6prm clock provider before probing it.
+load p60addphandle "$SND/p60addphandle.ko" || exit 1
+load p60audioout "$SND/p60audioout.ko" || exit 1
+i=0
+while [ "$i" -lt 20 ]; do
+    ls /sys/bus/platform/drivers/q6prm-lpass-clock/*clock-controller >/dev/null 2>&1 && break
+    i=$((i + 1))
+    sleep 1
+done
+load q6apm_lpass_dais "$MOD/q6apm-lpass-dais.ko" || exit 1
+
 load snd_soc_lpass_macro_common "$SNDMOD/snd-soc-lpass-macro-common.ko" || exit 1
 load snd_soc_lpass_va_macro "$SNDMOD/snd-soc-lpass-va-macro.ko" || exit 1
 load p60vaovl "$SND/p60vaovl.ko" || exit 1
@@ -114,15 +127,11 @@ load p60vaovl2 "$SND/p60vaovl2.ko" || exit 1
 load p60vaovl3 "$SND/p60vaovl3.ko" || exit 1
 load p60vaovl4 "$SND/p60vaovl4.ko" || exit 1
 
+load snd_soc_tfa9872 "$SND/snd-soc-tfa9872.ko" || exit 1
 load soundwire_bus "$SNDMOD/soundwire-bus.ko" || exit 1
 load snd_soc_qcom_common "$SNDMOD/snd-soc-qcom-common.ko" || exit 1
 load snd_soc_qcom_sdw "$SNDMOD/snd-soc-qcom-sdw.ko" || exit 1
 load snd_soc_sc8280xp "$SNDMOD/snd-soc-sc8280xp.ko" || exit 1
-# TFA9874 codec driver must be loaded before the overlay creates its i2c client.
-load snd_soc_tfa9872 "$SND/snd-soc-tfa9872.ko" || exit 1
-load p60addphandle "$SND/p60addphandle.ko" || exit 1
-# New card overlay: VA capture + TFA9874/Senary MI2S playback link + i2c node.
-load p60audioout "$SND/p60audioout.ko" || exit 1
 
 if ! wait_path /dev/snd/pcmC0D2c 15; then
     log "capture PCM device did not appear"
