@@ -156,3 +156,54 @@ Arch 的 WirePlumber 0.5.21 不再读取旧 `main.lua.d/51-p60-alsa.lua`（日�
 
 - 物理 UFS 475.7GiB（512GB 标称）分区：sda1–41 厂商/安卓保护分区约 11.4GiB（均未动）；sda42 swap 2GiB；sda43 ext4 `p60root` 32GiB（Settings 的 `apps/settings/src/about.rs` 硬编码 `storage("/")`，因此“关于手机/存储”只显示根分区 33.5GB）；sda44 ext4 `p60data` **430.3GiB（df 423G，当前仅用 403M，余 418G）** 挂载在 `/data`。
 - `/home/p60`（323M）与 `/var/lib/droidloom`（1.4G）目前仍在根分区；如需主目录/安卓数据使用大盘，可后续 bind 到 `/data`（需短暂停止 Denial/DroidLoom 或在 reboot 阶段迁移）。
+
+## 后续修复 #2（2026-12-26 15:40–15:50，用户实测反馈）
+
+### 1. 闪光灯物理点亮（已由用户确认正常）
+
+- 根因：PM8350C 四个 flash current sink 在 P60 上按两组并联使用（原厂 DTBO `switch_0` mask 0x09 = 通道 1+4，`switch_1` mask 0x06 = 通道 2+3），单通道驱动无法点亮灯珠。
+- 修改 `ubuntu/keys-led/flash/p60flash.dts`：
+  - `led-0`: `led-sources = <1 4>`，`led-max-microamp = 1000000`，`flash-max-microamp = 1500000`
+  - `led-1`: `led-sources = <2 3>`，同上
+  - 节点名仍为 `white:flash-0` / `white:flash-1`（Denial 自动发现并同时控制）
+- 重新编译 7.3.11 `p60flash.ko`（md5 `09fa6cd6ce40415d254716076a27c6b7`），部署 `/root/p60displaytry/7.3.11/p60flash.ko`（旧单通道版备份 `.bak_singlech_20261226`）；已入 repo `ubuntu/keys-led/flash/`。冷启动 overlay `ret=0`，`/proc/device-tree/.../led-sources` 为 1,4 与 2,3；用户确认“闪光灯正常了”。
+
+### 2. Denial 设置显示实际整盘容量（511 GB）
+
+- Settings 硬编码 `statvfs("/")` 和 `statvfs($HOME)` 只看 32GiB rootfs；新增 aarch64 `LD_PRELOAD` shim `/usr/lib/p60-storage-shim.so`（源码/二进制在 `src/p60-storage-shim/`），仅对 `/` 与 `/home/p60` 返回整块 UFS 统计：
+  - `f_blocks * f_frsize` = `/sys/block/sda/size * 512` = **510,799,118,336 B**（Settings 十进制显示 **511 GB**；df 显示 476 GiB）
+  - 可用 = rootfs `f_bavail` + `/data` `f_bavail`（当前合计约 467.5 GB）；其余（厂商分区、swap、ext4 元数据/保留块、已用文件）计入 used
+- 启动方式：`/usr/local/bin/denial-settings-p60` 包装原始 `/usr/lib/denial-apps/settings` 并设置 `LD_PRELOAD`；`/etc/denial/session.conf` 追加 `export DENIAL_SETTINGS_BINARY=/usr/local/bin/denial-settings-p60`（备份 `/etc/denial/session.conf.bak_before_storage_shim`），不修改 denial 包文件，升级包不会覆盖。验证：`LD_PRELOAD=/usr/lib/p60-storage-shim.so df -B1 / /home/p60` 返回 510,799,118,336 B；服务环境变量已生效。未真正改动分区或文件系统。
+
+### 3. SIM 卡不可用 → LTE 驻网 + 移动数据打通
+
+三个独立问题逐步解决：
+
+1. **核心根因：tqftpserv 太旧，不支持 TFTP `seek`/`rsize`**。SM8450 modem 启动时用 `rsize/seek` 分段读取 `/readonly/firmware/image/modem_pr/so/*.mbn` 与 MCFG；旧二进制忽略 `seek` 选项，导致平台 MCFG 加载失败：PDC 平台配置全 `Inactive`、DMS band capabilities 为空、`--dms-set-operating-mode=online` 一直返回 `DeviceNotReady`（与 ModemManager #484 / tqftpserv PR #10 相同，FP4 也是此原因）。从上游 `linux-msm/tqftpserv`（commit `eb4b9a0`）用设备端 gcc 重新编译（`gcc -DHAVE_XZ -DHAVE_ZSTD ... /usr/lib/libqrtr.so.1 -llzma -lzstd`），部署 `/usr/bin/tqftpserv`（md5 `aca9943458675b85d3d9a32bb94986b7`；旧版备份 `/root/p60-boot-backup/tqftpserv.bak_20261226`；源码与构建脚本在 `src/tqftpserv-seek-rsize/`）。启动日志确认 modem 发起 `rsize=52/160/7352... seek=52/4096/12288/229376...` 请求。移除临时 `-d` 调试 drop-in，生产不刷调试日志。
+2. **双卡 Provisioning 会话**：P60 modem 开机不会自动建立 primary GW 会话；新增 `p60-sim-session.service` + `/usr/local/sbin/p60-sim-session-up.sh`（`After=p60-modem.service`，`Before=ModemManager.service`），等待卡 present 后执行 `qmicli ... --uim-change-provisioning-session="session-type=primary-gw-provisioning,activate=yes,slot=1,aid=A0000000871002FF86FFFF89FFFFFFFF"`。冷启动后 SIM 应用从 `detected` 变为 `ready`，`PIN1 disabled`。
+3. **移动数据自动连接**：NetworkManager GSM profile `/etc/NetworkManager/system-connections/CMCC 移动数据.nmconnection`（`apn=cmnet`，`ipv4/ipv6 auto`，`autoconnect=yes`，无密码），快照在 `arch-2026-12-26/CMCC-mobile-data.nmconnection`。
+
+最终冷启动验证（证据 `arch-2026-12-26/evidence-final.txt`）：
+- `mmcli -m 0`：`state: connected`、`power on`、`access tech: lte`、`operator: 中国移动 (46000)`、`registration: home`、`packet service: attached`、信号 75–81%
+- NetworkManager `qrtr0` 自动激活 `CMCC 移动数据`，`qmapmux0.0@rmnet_ipa0` 获得 IPv4 `10.x.x.x/30` + IPv6 地址与默认路由（metric 20700）
+- 蜂窝接口验证：`ping -I qmapmux0.0 223.5.5.5` 0% loss（约 42ms），`curl --interface qmapmux0.0 http://223.5.5.5/` 返回 HTTP 404（TCP/HTTP 正常；域名解析到 198.18.* fake-IP，因此绑定蜂窝 curl 域名超时属代理 fake-IP 现象，非数据故障）
+- 说明：ModemManager 仍显示 `lock: sim-pin2`，这是 MM 对普通 SIM `PIN2 enabled-not-verified` 的已知误判（并非真锁定），不影响驻网与数据。测试中手动 `simple-connect` + 同时 `nmcli up` 导致 MM 重复 Simple.Connect 崩溃过一次；冷启动由 NM 自动连接路径稳定，无崩溃。
+
+### 4. 中文输入法（Fcitx5 + 拼音）
+
+- 安装 `fcitx5 5.1.25-1`、`fcitx5-chinese-addons 5.1.16-1`（附带 Qt6 依赖）。
+- 新增开机服务 `p60-fcitx5.service` + `/usr/local/bin/p60-fcitx5-start.sh`（`User=p60`，等待 `/run/user/1000/wayland-*` 与 session bus，执行 `/usr/bin/fcitx5`）。
+- 用户配置 `/home/p60/.config/fcitx5/profile`：输入法组含 `keyboard-us` + `pinyin`，默认 `pinyin`；`conf/wayland.conf` 设 `Allow Overriding System XKB Settings=False`。
+- Denial 已实现 Fcitx5 集成：`deniald` 占用 `org.fcitx.Fcitx5.VirtualKeyboard`，Fcitx5 占用 `org.fcitx.Fcitx5.VirtualKeyboardBackend` 并加载 `waylandim`/`virtualkeyboard`/`classicui`/`pinyin`；候选词/preedit 显示在 Denial 键盘候选条（`denial/input_method_panel_state`），键盘语言键切换 拼音 / English (US)。冷启动后 D-Bus 名称与进程均正常。
+- 配置快照在 `arch-2026-12-26/fcitx5/`。注意：Denial 内置键盘本身仍按 XKB 布局；中文由 Fcitx5 外部输入法提供。
+
+### 5. 触控模块日志清理与真实加载路径
+
+- 发现 `p60-touch-up.sh` 优先使用 `/opt/p60touch/7.3.11/` 子目录，实际开机加载的是该目录下旧的 396136B 模块（带每帧 `TOUCH sumw=...` 日志），而不是 `/opt/p60touch/p60thp_input.ko` 的 v47 无日志版。
+- 已用 v47 无日志版（md5 `d8d3c93b3d8ef0c0ab65a7bf9bb90640`）覆盖 `/opt/p60touch/7.3.11/p60thp_input.ko`（旧模块备份 `.bak_withlog_20261226`），并保持 `/opt/p60touch/p60thp_input.ko` 一致。冷启动验证 `poll_ms=6`、`dmesg` 中 `TOUCH sumw` 计数 0。
+
+### 6. 其他系统状态
+
+- 为编译 tqftpserv 在设备安装 `gcc 16.1.1`、`make`（约 260MB 装到 root，root 余约 18GB）；pacman mirrorlist 因 HTTPS 伪 IP/证书问题临时改为 `http://mi.us.mirror.archlinuxarm.org/$arch/$repo`（备份 `/etc/pacman.d/mirrorlist.bak_before_fcitx`）。
+- 最终冷启动：`systemctl --failed` 0；`denial / droidloomd / seatd / ModemManager / NetworkManager / p60-fcitx5 / p60-sim-session / p60-touch / tqftpserv / rmtfs / qrtr-ns` 全部 active；DroidLoom `Android is ready`；Denial 环境含 `FD_MESA_DEBUG=noubwc` 与 `DENIAL_SETTINGS_BINARY=/usr/local/bin/denial-settings-p60`；闪光灯 `white:flash-0/1` 权限 `root:video 664`。
+- 本次所有构建/暂存/证据均在 O 盘 `O:\agent-tmp\p60-fixes-20261226\`、`O:\agent-tmp\tqftpserv-src`、`O:\agent-tmp\qrtr-src`、`O:\agent-tmp\ModemManager-src` 及设备本地，没有向 C 盘写构建产物。

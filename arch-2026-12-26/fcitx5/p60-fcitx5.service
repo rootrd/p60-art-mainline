@@ -1,0 +1,16 @@
+[Unit]
+Description=P60 Art Fcitx5 Chinese input method for Denial Mobile
+After=denial.service
+Wants=denial.service
+
+[Service]
+Type=simple
+User=p60
+Group=p60
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+ExecStart=/usr/local/bin/p60-fcitx5-start.sh
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=P60 Art SIM primary GW provisioning session binding
+After=p60-modem.service qrtr-ns.service
+Before=ModemManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/p60-sim-session-up.sh
+TimeoutStartSec=45
+
+[Install]
+WantedBy=multi-user.target

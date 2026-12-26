@@ -1,0 +1,17 @@
+[connection]
+id=CMCC 移动数据
+uuid=8774a303-380a-4da8-94fc-ed6fbd465487
+type=gsm
+interface-name=qrtr0
+
+[gsm]
+apn=cmnet
+
+[ipv4]
+method=auto
+
+[ipv6]
+addr-gen-mode=default
+method=auto
+
+[proxy]

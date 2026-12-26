@@ -1,0 +1,112 @@
+===SYSTEM
+ 15:47:08 up 6 min,  2 users,  load average: 0.30, 0.66, 0.39
+Linux p60-art 7.3.11 #14 SMP PREEMPT Sat Dec 26 14:08:17 CST 2026 aarch64 GNU/Linux
+===SERVICES
+denial=active droidloomd=active seatd=active ModemManager=active NetworkManager=active p60-fcitx5=active p60-sim-session=active p60-touch=active tqftpserv=active rmtfs=active qrtr-ns=active 
+===MODEM
+    /org/freedesktop/ModemManager1/Modem/0 [QUALCOMM INCORPORATED] 0
+           |      firmware revision: MPSS.DE.1.0.c13-00092-WAIPIO_GENNNR_PACK-1.28156.2.30499.2  1  [Apr 24 2023 09:00:00]
+           |                  state: [32mconnected[0m
+           |            power state: on
+           |            access tech: lte
+           |         signal quality: 81% (cached)
+           |            operator id: 46000
+           |          operator name: 中国移动
+           |           registration: home
+           |   packet service state: attached
+           |    initial bearer path: /org/freedesktop/ModemManager1/Bearer/0
+           | initial bearer ip type: ipv4v6
+===DATA
+qmapmux0.0@rmnet_ipa0 UNKNOWN        10.75.11.85/30 2409:8931:2036:873:45c6:40c2:aa2b:39cc/64 
+default via 192.168.100.1 dev wlp1s0 proto dhcp src 192.168.100.133 metric 600 
+default via 10.75.11.86 dev qmapmux0.0 proto static metric 20700 
+10.75.11.84/30 dev qmapmux0.0 proto kernel scope link src 10.75.11.85 metric 700 
+10.177.0.0/30 dev dlh1000 proto kernel scope link src 10.177.0.1 
+192.168.42.0/24 dev usb0 proto kernel scope link src 192.168.42.1 
+192.168.100.0/24 dev wlp1s0 proto kernel scope link src 192.168.100.133 metric 600 
+
+--- 223.5.5.5 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 41.362/42.802/44.242/1.440 ms
+===TQFTPSERV_EVIDENCE
+Dec 26 15:40:59 p60-art tqftpserv[1198]: read request for /readwrite/ota_firewall/ruleset (mode: octet, rsize: 0, seek: -1) from 0:32
+Dec 26 15:40:59 p60-art tqftpserv[1198]: read request for /readonly/firmware/image/modem_pr/so/822_0_5dc.mbn (mode: octet, rsize: 0, seek: -1) from 0:33
+Dec 26 15:40:59 p60-art tqftpserv[1198]: read request for /readwrite/ota_firewall/ruleset (mode: octet, rsize: 0, seek: -1) from 0:34
+Dec 26 15:40:59 p60-art tqftpserv[1198]: read request for /readonly/firmware/image/modem_pr/so/822_0_5dc.mbn (mode: octet, rsize: 52, seek: -1) from 0:36
+Dec 26 15:40:59 p60-art tqftpserv[1198]: read request for /readonly/firmware/image/modem_pr/so/822_0_5dc.mbn (mode: octet, rsize: 160, seek: 52) from 0:39
+Dec 26 15:40:59 p60-art tqftpserv[1198]: read request for /readonly/firmware/image/modem_pr/so/822_0_5dc.mbn (mode: octet, rsize: 7352, seek: 4096) from 0:40
+Dec 26 15:40:59 p60-art tqftpserv[1198]: read request for /readonly/firmware/image/modem_pr/so/822_0_5dc.mbn (mode: octet, rsize: 4096, seek: -1) from 0:41
+Dec 26 15:40:59 p60-art tqftpserv[1198]: read request for /readonly/firmware/image/modem_pr/so/822_0_5dc.mbn (mode: octet, rsize: 213691, seek: 12288) from 0:42
+Dec 26 15:40:59 p60-art tqftpserv[1198]: read request for /readonly/firmware/image/modem_pr/so/822_0_5dc.mbn (mode: octet, rsize: 209116, seek: 229376) from 0:43
+Dec 26 15:41:09 p60-art tqftpserv[1198]: read request for /readwrite/mcfg.tmp (mode: octet, rsize: 0, seek: -1) from 0:97
+Dec 26 15:41:09 p60-art tqftpserv[1198]: read request for /readwrite/mcfg.tmp (mode: octet, rsize: 0, seek: -1) from 0:100
+Dec 26 15:41:09 p60-art tqftpserv[1198]: read request for /readonly/firmware/image/modem_pr/mcfg/configs/mcfg_hw/mbn_hw.dig (mode: octet, rsize: 0, seek: -1) from 0:102
+Dec 26 15:41:09 p60-art tqftpserv[1198]: read request for /readonly/firmware/image/modem_pr/mcfg/configs/mcfg_hw/mbn_hw.dig (mode: octet, rsize: 32, seek: -1) from 0:103
+Dec 26 15:41:09 p60-art tqftpserv[1198]: read request for /readonly/firmware/image/modem_pr/mcfg/configs/mcfg_sw/mbn_sw.dig (mode: octet, rsize: 0, seek: -1) from 0:104
+Dec 26 15:41:09 p60-art tqftpserv[1198]: read request for /readonly/firmware/image/modem_pr/mcfg/configs/mcfg_sw/mbn_sw.dig (mode: octet, rsize: 32, seek: -1) from 0:105
+===TOUCH
+6
+0
+===FLASH
+white:flash-0
+white:flash-1
+-rw-rw-r-- 1 root video 4096 Dec 26 15:40 /sys/class/leds/white:flash-0/brightness
+-rw-rw-r-- 1 root video 4096 Dec 26 15:40 /sys/class/leds/white:flash-1/brightness
+led-0 sources=0 0 0 1 0 0 0 4
+led-1 sources=0 0 0 2 0 0 0 3
+===FCITX
+p60         1686       1  0 15:41 ?        00:00:00 /usr/bin/fcitx5
+:1.10                                       1686 fcitx5          p60  :1.10         p60-fcitx5.service -       -
+:1.11                                       1686 fcitx5          p60  :1.11         p60-fcitx5.service -       -
+:1.12                                       1686 fcitx5          p60  :1.12         p60-fcitx5.service -       -
+:1.9                                        1686 fcitx5          p60  :1.9          p60-fcitx5.service -       -
+org.fcitx.Fcitx-0                           1686 fcitx5          p60  :1.10         p60-fcitx5.service -       -
+org.fcitx.Fcitx5                            1686 fcitx5          p60  :1.9          p60-fcitx5.service -       -
+org.fcitx.Fcitx5.VirtualKeyboard            1765 deniald         p60  :1.16         session-4.scope    4       -
+org.fcitx.Fcitx5.VirtualKeyboardBackend     1686 fcitx5          p60  :1.9          p60-fcitx5.service -       -
+===STORAGE
+Filesystem        1B-blocks        Used    Available Use% Mounted on
+/dev/sda43     510799118336 43327225856 467471892480   9% /
+/dev/sda43     510799118336 43327225856 467471892480   9% /
+/dev/sda44     453650903040   421928960 448591671296   1% /data
+#!/bin/sh
+export LD_PRELOAD="/usr/lib/p60-storage-shim.so${LD_PRELOAD:+:$LD_PRELOAD}"
+exec /usr/lib/denial-apps/settings "$@"
+96:export FD_MESA_DEBUG=noubwc
+99:export DENIAL_SETTINGS_BINARY=/usr/local/bin/denial-settings-p60
+===NM_PROFILE
+connection.id:                          CMCC 移动数据
+connection.autoconnect:                 yes
+gsm.apn:                                "cmnet"
+ipv4.method:                            auto
+ipv6.method:                            auto
+[connection]
+id=CMCC 移动数据
+uuid=8774a303-380a-4da8-94fc-ed6fbd465487
+type=gsm
+interface-name=qrtr0
+
+[gsm]
+apn=cmnet
+
+[ipv4]
+method=auto
+
+[ipv6]
+addr-gen-mode=default
+method=auto
+
+[proxy]
+===SIMLOG
+		Application state: 'detected'
+		PIN1 state: 'not-initialized'
+	Card state: 'error: unknown (11)'
+=== 2026-12-26T15:40:59+08:00 p60 sim session up ===
+card present on try 4
+[qrtr://0] Successfully changed provisioning session
+bind rc=0
+	Primary GW:   slot '1', application '1'
+	Card state: 'present'
+		Application state: 'detected'
+		PIN1 state: 'not-initialized'
+	Card state: 'error: unknown (11)'

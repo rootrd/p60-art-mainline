@@ -1,5 +1,15 @@
 /dts-v1/;
 
+/*
+ * P60 Art (MNA-AL00A) PM8350C flash/torch LED controller.
+ *
+ * Vendor DTBO groups the four PM8350C current sinks as two physical LEDs:
+ *   switch_0 led-mask 0x09 -> channels 1 + 4 (bits 0 and 3)
+ *   switch_1 led-mask 0x06 -> channels 2 + 3 (bits 1 and 2)
+ * A single channel alone does not light the ganged LED; each LED entry must
+ * list both of its led-sources so the mainline leds-qcom-flash driver enables
+ * and balances both channels together (same scheme as Fairphone 5).
+ */
 / {
 	fragment@0 {
 		target-path = "/soc@0/spmi@c400000/pmic@2";
@@ -13,8 +23,8 @@
 				led-0 {
 					function = "flash";
 					color = <0x00>;
-					led-sources = <0x01>;
-					led-max-microamp = <0x7a120>;
+					led-sources = <0x01 0x04>;
+					led-max-microamp = <0xf4240>;
 					flash-max-microamp = <0x16e360>;
 					flash-max-timeout-us = <0x138800>;
 					function-enumerator = <0x00>;
@@ -23,31 +33,11 @@
 				led-1 {
 					function = "flash";
 					color = <0x00>;
-					led-sources = <0x02>;
-					led-max-microamp = <0x7a120>;
+					led-sources = <0x02 0x03>;
+					led-max-microamp = <0xf4240>;
 					flash-max-microamp = <0x16e360>;
 					flash-max-timeout-us = <0x138800>;
 					function-enumerator = <0x01>;
-				};
-
-				led-2 {
-					function = "flash";
-					color = <0x00>;
-					led-sources = <0x03>;
-					led-max-microamp = <0x7a120>;
-					flash-max-microamp = <0x16e360>;
-					flash-max-timeout-us = <0x138800>;
-					function-enumerator = <0x02>;
-				};
-
-				led-3 {
-					function = "flash";
-					color = <0x00>;
-					led-sources = <0x04>;
-					led-max-microamp = <0x7a120>;
-					flash-max-microamp = <0x16e360>;
-					flash-max-timeout-us = <0x138800>;
-					function-enumerator = <0x03>;
 				};
 			};
 		};

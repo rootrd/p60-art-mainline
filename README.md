@@ -13,6 +13,15 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 - **验证**：冷启动 `systemctl --failed` 空；Wi-Fi `192.168.3.5`、USB `192.168.42.1`、DroidLoom veth `10.177.0.1/30`；显示/触屏/震动/背光/Wi-Fi/BT/ModemManager/SLPI/IPA/qrtr/音频全部 active；`/data/kexec/cache_backup_617/` 保留 6.17 回退。
 - 完整报告见 **[P60_ART_ARCH_DROIDLOOM_REBUILD_2026-12-26.md](P60_ART_ARCH_DROIDLOOM_REBUILD_2026-12-26.md)**，配置快照见 `arch-2026-12-26/`；构建产物与旧系统备份位于 `O:\agent-tmp\p60-rebuild-20261226\`。
 
+## 2026-12-26 15:50 后续修复：闪光灯并联通道 / 整盘容量显示 / SIM LTE 数据 / Fcitx5 中文输入
+
+- **闪光灯物理点亮**：原厂 PM8350C 四通道实际按两组并联（`led-sources = <1 4>`、`<2 3>`）；重编 `p60flash.ko`（md5 `09fa6cd6…`）后 `white:flash-0/1` 正常点亮，用户已确认。
+- **Settings 显示实际 511GB**：`src/p60-storage-shim/`（aarch64 LD_PRELOAD 拦截 `/`、`/home/p60` 的 `statvfs`）返回整块 UFS 510,799,118,336 B，可用量合计 root+`/data`；通过 `/usr/local/bin/denial-settings-p60` + `DENIAL_SETTINGS_BINARY` 注入，不改包文件。
+- **SIM/LTE/移动数据打通**：根因是旧 `tqftpserv` 不支持 TFTP `seek/rsize`，导致 MCFG 平台配置加载失败、modem `DeviceNotReady`；已换用上游最新版（源码/二进制在 `src/tqftpserv-seek-rsize/`，md5 `aca99434…`）。新增 `p60-sim-session.service` 在每次开机绑定 primary GW 会话（slot1/app1），并配置 NetworkManager `CMCC 移动数据`（APN `cmnet`，自动连接）。冷启动后 `mmcli`：`state: connected` / `lte` / `中国移动` / `registration: home` / `packet service: attached`；`qmapmux0.0` 自动拿到 IPv4/IPv6 并验证 `ping -I qmapmux0.0 223.5.5.5` 0% 丢包。
+- **中文输入法**：安装 `fcitx5 + fcitx5-chinese-addons`，新增 `p60-fcitx5.service`（等待 Denial Wayland socket，运行用户 p60）；默认输入法 `pinyin` + `keyboard-us`，Denial 已接管 `org.fcitx.Fcitx5.VirtualKeyboard`，候选条与语言键可用。配置见 `arch-2026-12-26/fcitx5/`。
+- **触控无刷日志 v47 生效**：`p60-touch-up.sh` 优先加载 `/opt/p60touch/7.3.11/`，已把该目录旧带日志模块替换为无日志 v47（md5 `d8d3c93b…`），冷启动 `poll_ms=6` 且 `TOUCH sumw` 日志为 0。
+- 冷启动复验：`systemctl --failed` 0；Denial/DroidLoom(Android ready)/ModemManager/NetworkManager/Fcitx5/全部 p60 服务 active。详细记录追加在重建报告“后续修复 #2”。
+
 ## 2026-12-26 夜：视频音频修复 / Denial GLES / Waydroid 安卓软件 / 强震动
 
 - **Epiphany 视频无声根因修复**：7.3.11 下 `q6apm-lpass-dais` 在 probe 时读取 `dai@93` 的 bclk/mclk，原加载顺序使 `bclk=NULL`；且 `sc8280xp_be_hw_params_fixup()` 缺 SENARY 特判，BE 变成 S16_LE（BCLK 1.536 MHz）而非 TFA9874 所需 S32_LE（3.072 MHz）。已调整 `/usr/local/sbin/p60-audio-up.sh` 加载顺序并重编 7.3.11 `snd-soc-sc8280xp.ko`（SENARY 强制 S32_LE，sha256 `45d8f154…`）。重启后 BCLK 3.072 MHz 已启用；VA DMIC0 回采 1 kHz 主峰 161.5（底噪 1.6），Epiphany 测试视频 440 Hz 音轨扬声器可回采。文件见 `ubuntu/audio-7311-20261226/`。
