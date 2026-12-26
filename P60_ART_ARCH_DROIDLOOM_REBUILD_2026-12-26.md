@@ -1,0 +1,129 @@
+# P60 Art（MNA-AL00A / SM8475）Arch Linux ARM 干净重建 + Denial Mobile + DroidLoom（2026-12-26）
+
+## 结论
+
+已按用户确认的方案 A 完成整机重建：**丢弃旧 Ubuntu 24.04 根分区，改用 Arch Linux ARM aarch64 + Denial Mobile 0.7.12 + DroidLoom 0.1.0-74（Android 17）**，保留全部已验证的 P60 7.3.11 驱动/固件/覆盖层。分区已扩大，冷启动验证通过：
+
+- 根分区 32GiB ext4 `LABEL=p60root`（`/dev/sda43`，余约 21GiB）
+- 数据分区 423GiB ext4 `LABEL=p60data`（`/dev/sda44`，挂 `/data`，余约 418GiB）
+- 旧 2GiB 根分区改为 2GiB swap `LABEL=p60swap`（`/dev/sda42`，自动启用）
+- 启动缓存分区 104MiB FAT（`/dev/sda8`，`LABEL=P60EFI`）保持不动结构，仅替换 `EFI/BOOT/BOOTAA64.EFI` 为最终内核，`P60.DTB` 未改
+- 内核：Linux **7.3.11 #14**（2026-12-26 14:08:17 CST，52,857,344 B，md5 `761aeb7523a29f1fc51458ec0442cc1a`）
+- 冷启动后 `systemctl --failed` 为空；Denial、seatd、Wi-Fi、蓝牙、ModemManager、音频、SLPI、震动、显示服务全部 active
+- DroidLoom Doctor：**READY（0 blockers）**（仅剩非阻塞 WARN：host LSM 仅 capability）
+- DroidLoom Android：`Android is ready`，netd 稳定运行，应用目录含 Files / Settings / F-Droid
+- F-Droid 已通过 `droidloomctl install` 安装成功（验证 APK 安装链路可用）
+
+## 最终分区表（on-disk GPT）
+
+| GPT # | 起点(4K 扇区) | 大小 | 文件系统/标签 | 用途 |
+|---|---|---|---|---|
+| 42 | 2,988,032 | 2GiB | swap `p60swap` | 原 Ubuntu 根分区，重建后转为 swap |
+| 43 | 3,512,320 | 32GiB | ext4 `p60root` | Arch Linux ARM 根分区 |
+| 44 | 11,900,928 | 112,805,883 扇区（≈423GiB 数据/430.3GiB 容量） | ext4 `p60data` | `/data`（固件备份、kexec 备份、DroidLoom 共享存储） |
+
+启动流程不变：UEFI 从 cache FAT 启动 `EFI/BOOT/BOOTAA64.EFI` → 内嵌 initramfs v11 按 `LABEL=p60root` 挂载新根分区，`switch_root /newroot /sbin/init` → systemd。
+
+## 内核与模块
+
+### 最终配置变更（相对可用的 #12 nftables 内核）
+
+新增：
+- `CONFIG_NF_TABLES=y`（#12 已有）
+- 策略路由（netd RouteController 必需）：`CONFIG_IP_ADVANCED_ROUTER=y`、`CONFIG_IP_MULTIPLE_TABLES=y`、`CONFIG_IPV6_MULTIPLE_TABLES=y`、`CONFIG_IPV6_SUBTREES=y`、`CONFIG_FIB_RULES=y`
+- `CONFIG_NF_CONNTRACK_MARK=y`、`CONFIG_NF_CONNTRACK_ZONES=y`
+- EROFS 内置：`CONFIG_EROFS_FS=y`（LZ4 0PADDING；XATTR/POSIX_ACL/SECURITY/BACKED_BY_FILE/ZIP）
+- DMA-BUF heaps：`CONFIG_DMABUF_HEAPS=y`、`CONFIG_DMABUF_HEAPS_SYSTEM=y`、`CONFIG_DMABUF_HEAPS_CMA=y`
+
+### 重要踩坑：不要开启 CONFIG_XFRM_USER
+
+中间版本 #13 曾启用 `CONFIG_XFRM_USER=y`，结果启动后约 10 秒内核崩溃/卡死（USB gadget 掉线、显示 failsafe 反复重启）。根因：
+- `CONFIG_XFRM` 会改变 `struct sock` 与 `struct net`（`netns_xfrm`）布局；
+- 本机大量 P60 外置模块（msm/display、Wi-Fi、蓝牙、音频等）是按旧配置编译的，不匹配新布局，加载即崩。
+
+最终 #14 已关闭 XFRM，只保留 DroidLoom 所需的策略路由等选项；并确认现有外置模块不直接使用 `net_generic()` 或受 `IP_MULTIPLE_TABLES` 影响的 netns 字段，冷启动稳定。
+
+### 模块与文件
+
+- 在 `/root/linux-7.3.11-p60`（WSL `p60build`）用 LLVM 18 编译 Image；`Image` 备份：`/root/p60-boot-backup/Image_7311_final`、`/data/kexec/Image_7311_final`
+- 同步重建 netfilter/nft 模块并安装到 `/usr/lib/modules/7.3.11/extra/nft/`（24 个，含 `nft_ct`/`nft_nat`/`nft_masq`/`nft_redir`/`nft_compat`/`nft_synproxy`/`nf_conntrack`/`nf_nat`/`x_tables` 等），`depmod -a 7.3.11` 通过
+- EROFS 已内置，移除 `/usr/lib/modules/7.3.11/extra/fs/erofs.ko`
+- 自定义 P60 模块目录未动：`/opt/p60*`（含补回的 `/opt/p60-modules-7.3.11`）、`/root/p60displaytry`、`/root/p60power`、`/usr/lib/modules.off/7.3.11/extra/p60drm`
+- 备份内核（cache 旧镜像）：`#11`（md5 `be3d31b2cc12955938c8d56e41fbb5f4`）、`#12`（md5 `5091085f1392dd0405374cfd750d6472`）、#13 routing 镜像均在 `/root/p60-boot-backup/` 与 `/data/kexec/`
+- 6.17 回退备份已恢复到 `/data/kexec/cache_backup_617/`（含旧 BOOTAA64.EFI/P60.DTB/MANIFEST）
+
+## Arch 系统配置
+
+- 主机名 `p60-art`；`/etc/machine-info`：P60 Art；时区 Asia/Shanghai；locale `zh_CN.UTF-8`（同时生成 en_US.UTF-8）
+- 用户 `p60`（UID 1000，组 wheel/video/render/input/audio/storage/tty/dialout/seat），root 与 p60 密码均为 `p60`；`sudo` 对 wheel 开放
+- SSH：`sshd` 开启，drop-in `/etc/ssh/sshd_config.d/10-p60.conf` 允许 root/密码登录
+- 网络：NetworkManager（`plugins=keyfile`、`dns=default`、WiFi 扫描 MAC 固定关闭）；USB gadget `usb0` 由 `p60-usb-gadget.sh` 配置 `192.168.42.1/24`；Wi-Fi `wlp1s0` 固定 MAC/配置 `p60wifi.nmconnection` 自动连接 `192.168.3.5/24`（凭据仅保存在设备 `/etc/NetworkManager/system-connections/p60wifi.nmconnection` 与 `/opt/p60wifi/wpa_supplicant.conf`，未入库）。systemd-networkd/resolved 已禁用
+- `/etc/fstab`：`p60data→/data`、tmpfs `/tmp`、`p60swap`（见 `arch-2026-12-26/etc-fstab`）
+- 驱动/服务：原 P60 自建 systemd 单元全部恢复并启用（power-adc、usb-phy、usb-gadget、display-up、touch、wifi-mods、bt-up、audio-up、slpi-up、modem、ipa、hapticd、steinerd、denial、qrtr-ns、tqftpserv、rmtfs、droidloomd、NetworkManager、bluetooth、ModemManager、upower、sshd、timesyncd 等）
+- 安装应用：Epiphany 51.3 + GStreamer good/bad/libav + Noto CJK 字体 + foot 终端 + gnome-keyring + xdg-user-dirs + nftables + strace 等（共 528 包）
+- 桌面：Denial Mobile 0.7.12（`/etc/denial/session.conf` 设 `DENIAL_SHELL_PROFILE=mobile`、`DENIAL_NO_VULKAN=1`），包内 Flutter 引擎/droidloom 适配器（`p60-hapticd`/`p60-steinerd` D-Bus）保留
+
+### 关键修复：Denial 冷启动失败（DRM 权限）
+
+现象：冷启动后 `deniald` 报 `Failed to open device: Permission denied`。分层原因与最终方案：
+1. VT7 不是 active VT 时 logind 不给 seat 权限 → 新增 `p60-vt7.service`（在 logind 启动后 `sleep 1; chvt 7`，并在 `denial.service` drop-in 中 `After/Wants=p60-vt7`）
+2. 自定义 `msm.fixed.ko` 由 `p60-display-up.service` 加载后才创建 `/dev/dri/card0`；在 systemd 263 上，若 `seatd.service`/`systemd-logind` 在 card0 出现前启动，其 `DeviceAllow=char-drm` 设备策略未覆盖 card0，open 返回 EPERM。修复：
+   - `seatd.service.d/10-p60-runtime.conf`：`ReadWritePaths=/run`（Arch seatd 单元自带 ProtectSystem=strict，否则 `/run/seatd.sock` 创建失败）
+   - `seatd.service.d/20-after-display.conf`：`After=p60-display-up.service`
+   - `denial.service.d/30-p60-seatd.conf`：`Environment=LIBSEAT_BACKEND=seatd`，`Wants/After=seatd.service`
+   - `p60` 加入 `seat` 组（`systemd-sysusers` 创建）
+冷启动实测：Denial 在 ~26s 自动 active（deniald + Xwayland 运行），不再需要手动重启。
+
+### 关键修复：WirePlumber 0.5 音频
+
+Arch 的 WirePlumber 0.5.21 不再读取旧 `main.lua.d/51-p60-alsa.lua`（日志报 Old configuration file detected）。已移植为 `wireplumber.conf.d/51-p60-alsa.conf`（匹配 `device.name = "alsa_card.platform-p60-snd"`，关闭 ACP/UCM，启用 soft-mixer/ignore-dB）。验证 `wpctl status`：Sink「内置音频」+ Source「内置音频 (MultiMedia3 Capture)」，Web 播放流目标为 SM8450-HDK playback；`/proc/asound/cards` 为 `SM8450HDK`。
+
+## DroidLoom（Android 17）
+
+- 安装：`droidloom-base 0.1.0-49`、`droidloom-gui 0.1.0-74`、`droidloom-image/image/runtime 0.1.0-74`
+- 首次配置：chroot 内以 `PKEXEC_UID` 不适用，直接运行 `/usr/lib/droidloom/droidloom-package-helper setup --uid 1000`，生成 `/etc/droidloom/cell.json`、`runtime.env`、`package-state.json` 与 `/etc/polkit-1/rules.d/49-droidloom.rules`；GPU 自动选中 `ae01000.display-controller (msm_dpu, /dev/dri/renderD128)`、`graphics_backend=drm`
+- 系统服务 `droidloomd.service` 与用户服务 `droidloom.service` 均启用；Denial 启动后自动拉起 Android cell
+- Doctor 修复内容：
+  - `CONFIG_NF_TABLES=y`（解决 blocker）
+  - `CONFIG_IP_ADVANCED_ROUTER/IP_MULTIPLE_TABLES/IPV6_MULTIPLE_TABLES`（解决 netd `RouteController` EOPNOTSUPP 崩溃）
+  - `CONFIG_EROFS_FS`（系统/产品镜像为 EROFS+LZ4_0PADDING）
+  - `CONFIG_DMABUF_HEAPS(_SYSTEM)`（移除 media DMA heap 警告，生成 `/dev/dma_heap/system`）
+  - 其余 doctor 项全部 PASS；仅剩 host LSM capability 警告（非阻塞）
+- 启动日志现象：`Droidloom Android cpuset backend unavailable` / `Unknown subsys name 'cpuset'` 为非阻塞警告（DroidLoom 未启用 cpuset 后端，基础运行正常）
+- 验证：`droidloomctl status` → `cell u1000 is running ... Android is ready`；`droidloomctl applications` 列出 Files / Settings / F-Droid；`ps` 可见 `system_server`、`netd`、`zygote64`、`webview_zygote`、`surfaceflinger` 等
+- APK 安装验证：下载官方 `F-Droid.apk`（13MB，已存 `O:\agent-tmp\p60-rebuild-20261226\F-Droid.apk`）→ 设备 `/tmp/F-Droid.apk` → `runuser -u p60 ... droidloomctl install /tmp/F-Droid.apk` → `APK installed successfully`，应用目录出现 F-Droid（`org.fdroid.fdroid/org.fdroid.IconActivity`）
+- 常用：`droidloomctl install x.apk` / `droidloomctl launch <pkg>/<activity>` / `droidloomctl applications` / `droidloomctl status`（需用户环境 `XDG_RUNTIME_DIR=/run/user/1000`、`DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus`，以 `p60` 用户执行）
+
+## 启动与硬件验证结果（最终冷启动 #14）
+
+- `uname -a`：`Linux p60-art 7.3.11 #14 SMP PREEMPT Sat Dec 26 14:08:17 CST 2026 aarch64`
+- 挂载：`/dev/sda43 → /`（32G，10G 用，21G 可用）；`/dev/sda44 → /data`（423G，余 418G）；`/dev/sda42 swap` 2G
+- 服务：`systemctl --failed` 空；Denial active；droidloomd active；用户 droidloom.service active；pipewire/wireplumber/pipewire-pulse active；Wi-Fi `wlp1s0 192.168.3.5/24`；USB `usb0 192.168.42.1/24`；DroidLoom veth `dlh1000 10.177.0.1/30`
+- 硬件：显示/GPU（msm.fixed + panel-p60-v41，DSI enabled/DPMS On，failsafe 正常解除）、触屏 p60thp、震动 AW86907（hapticd）、背光、Wi-Fi WCN6855、蓝牙（P60 Art powered）、ModemManager（modem0 已枚举，SIM 缺失状态）、SLPI/旋转/光感（steinerd）、IPA/rmnet、qrtr/tqftpserv/rmtfs、充电状态 `Charging`/100%、电源键 logind ignore + Denial 接管
+- 电源键/充电修复（与 #11 相同）：`/etc/systemd/logind.conf.d/10-p60-powerkey.conf`；`qcom_battmgr.ko` 已含 BIT0/BIT1 互换补丁
+
+## 已知限制 / 说明
+
+- `systemd-logind` 在该自定义 DRM 栈 + systemd 263 下冷启动早期打开 card0 会 EPERM；已改用 `seatd` 后端并排程到 display-up 之后解决；保留 logind 会话用于电源/空闲集成
+- DroidLoom Android 的 `cpuset` 控制器未启用（运行时警告，不影响运行）；host LSM 仅 capability（doctor 警告）
+- `droidloomctl` 控制请求偶尔显示「another request may be in progress」等待提示，但命令最终完成（DroidLoom 0.1.0 的提示行为）
+- 设备 Wi-Fi 访问 f-droid.org 超时；APK 可先在 PC 下载后用 `droidloomctl install` 安装（已实测）
+- 旧 Ubuntu `/data` 上的非驱动资料未迁移（用户确认无需保留）；驱动/固件/配置均已迁入新根分区与 `/data/firmware`、`/data/kexec`
+- 备份/归档位置（非 C 盘）：`O:\agent-tmp\p60-rebuild-20261226\`（旧系统 tar、旧 cache 原始镜像、内核/模块构建产物、最终 Image_7311_final、nft_modules_final.tar、F-Droid.apk 等）；设备端备份在 `/root/p60-boot-backup/` 与 `/data/kexec/`
+- Wi-Fi 凭据从未写入归档或日志（仅设备本地 600 权限文件）
+
+## 配套文件（`arch-2026-12-26/`）
+
+- `etc-fstab`
+- `p60-vt7.service`
+- `denial.service.d/20-p60-vt7.conf`
+- `denial.service.d/30-p60-seatd.conf`
+- `seatd.service.d/10-p60-runtime.conf`
+- `seatd.service.d/20-after-display.conf`
+- `wireplumber.conf.d/51-p60-alsa.conf`
+- `kernel-config-delta.txt`
+
+## 回退方式
+
+- 刷回上一版内核：在运行系统中挂载 cache（vfat，需经 loop 因 4Kn 扇区；`L=$(losetup -j /dev/sda8 | head -1 | cut -d: -f1)`），把 `/root/p60-boot-backup/BOOTAA64.EFI.7311-12`（#12）写入 `EFI/BOOT/BOOTAA64.EFI`，`sync` 后重启。若系统无法启动可从小米/高通急救环境或 UEFI 磁盘模式（用户已手动验证：磁盘模式会暴露 UFS 为 USB 大容量设备，Windows 可见 Disk 4 全部 44 个分区）离线写入 cache 分区（GPT #8，offset 150,994,944，size 109,051,904），但除非必要不要改动其他分区。
+- 6.17 回退文件仍在 `/data/kexec/cache_backup_617/`。

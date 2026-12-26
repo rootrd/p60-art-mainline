@@ -2,6 +2,17 @@
 
 Private working archive: docs, patches, evidence, driver sources and small module binaries from the P60 Art mainline port (2026-12-15 → 2026-12-26).
 
+## 2026-12-26 深夜：Arch Linux ARM 干净重建 + 扩大分区 + Denial Mobile + DroidLoom
+
+- **方案 A 整机重建完成**：旧 Ubuntu 24.04 根分区废弃，重建为 **Arch Linux ARM aarch64 + Denial Mobile 0.7.12 + DroidLoom 0.1.0-74（Android 17）**；保留全部 P60 7.3.11 驱动/固件/覆盖层与电源键/充电修复。
+- **分区扩大**：`/dev/sda43` 根分区 2GiB→**32GiB** ext4 `p60root`；`/dev/sda44` 数据分区 **423GiB** ext4 `p60data`（挂 `/data`）；旧 `sda42` 2GiB 根分区改为 **2GiB swap** `p60swap`。启动 cache（`sda8` FAT）仅替换 `EFI/BOOT/BOOTAA64.EFI`，DTB 不变。
+- **最终内核 7.3.11 #14**（md5 `761aeb7523a29f1fc51458ec0442cc1a`）：在 #12 nftables 基础上补齐 DroidLoom 所需 `CONFIG_IP_ADVANCED_ROUTER/IP_MULTIPLE_TABLES/IPV6_MULTIPLE_TABLES`、`NF_CONNTRACK_MARK/ZONES`、内置 `EROFS_FS`、`DMABUF_HEAPS_SYSTEM/CMA`。**不要开启 `CONFIG_XFRM_USER`**——它会改变 `struct sock/net` 布局导致原 P60 外置模块崩溃（#13 已验证）。
+- **Denial 冷启动修复**：`p60-vt7.service`（logind 后 chvt7）+ `seatd` 后端（`ReadWritePaths=/run`、`After=p60-display-up.service`、`LIBSEAT_BACKEND=seatd`），解决 DRM TakeDevice EPERM；冷启动自动 active。
+- **WirePlumber 0.5 音频修复**：旧 Lua 配置迁到 `wireplumber.conf.d/51-p60-alsa.conf`；`wpctl` 显示内置音频 Sink/Source，Web/Denial 播放正常。
+- **DroidLoom Android 17**：Doctor **READY（0 blockers）**；冷启动自动启动 Denial→DroidLoom→Android，`droidloomctl status` = `Android is ready`；F-Droid APK 已通过 `droidloomctl install` 安装验证，应用目录含 Files/Settings/F-Droid。已知非阻塞警告：cpuset 后端不可用、host LSM 仅 capability。
+- **验证**：冷启动 `systemctl --failed` 空；Wi-Fi `192.168.3.5`、USB `192.168.42.1`、DroidLoom veth `10.177.0.1/30`；显示/触屏/震动/背光/Wi-Fi/BT/ModemManager/SLPI/IPA/qrtr/音频全部 active；`/data/kexec/cache_backup_617/` 保留 6.17 回退。
+- 完整报告见 **[P60_ART_ARCH_DROIDLOOM_REBUILD_2026-12-26.md](P60_ART_ARCH_DROIDLOOM_REBUILD_2026-12-26.md)**，配置快照见 `arch-2026-12-26/`；构建产物与旧系统备份位于 `O:\agent-tmp\p60-rebuild-20261226\`。
+
 ## 2026-12-26 夜：视频音频修复 / Denial GLES / Waydroid 安卓软件 / 强震动
 
 - **Epiphany 视频无声根因修复**：7.3.11 下 `q6apm-lpass-dais` 在 probe 时读取 `dai@93` 的 bclk/mclk，原加载顺序使 `bclk=NULL`；且 `sc8280xp_be_hw_params_fixup()` 缺 SENARY 特判，BE 变成 S16_LE（BCLK 1.536 MHz）而非 TFA9874 所需 S32_LE（3.072 MHz）。已调整 `/usr/local/sbin/p60-audio-up.sh` 加载顺序并重编 7.3.11 `snd-soc-sc8280xp.ko`（SENARY 强制 S32_LE，sha256 `45d8f154…`）。重启后 BCLK 3.072 MHz 已启用；VA DMIC0 回采 1 kHz 主峰 161.5（底噪 1.6），Epiphany 测试视频 440 Hz 音轨扬声器可回采。文件见 `ubuntu/audio-7311-20261226/`。
@@ -97,6 +108,7 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 - ❌ SSC sensor userspace, Camera CAMSS — pending/limited by mainline support
 
 ## Key docs
+- `P60_ART_ARCH_DROIDLOOM_REBUILD_2026-12-26.md` — **2026-12-26 最新**：Arch Linux ARM 干净重建（32GiB root + 423GiB data + 2GiB swap）、最终 7.3.11 #14 内核（策略路由/EROFS/DMA-BUF heaps，去 XFRM）、Denial + seatd + VT7 冷启动修复、WirePlumber 0.5 音频、DroidLoom Android 17 + F-Droid 安装验证
 - `P60_ART_MOBILE_ADAPTERS_2026-12-26.md` — **2026-12-26**：Denial Mobile 自用适配层（`p60-hapticd` AW86907 触感、`p60-steinerd` SLPI 旋转/光感/距感、`gnome-calls`/`chatty` 安装与启动验证）
 - `P60_ART_DENIAL_BROWSER_2026-12-26.md` — 2026-12-26：桌面由 Phosh 切换为 Denial Mobile（Ubuntu 24.04 ARM64 官方包，`DENIAL_SHELL_PROFILE=mobile`，开机自启验证）；修复 Epiphany/WebKitGTK 视频缺 GStreamer 解码器与 h264parse
 - `P60_ART_INSTALLER_2026-12-26.md` — **2026-12-26 最新**：完整安装包/一键刷入教程（镜像位于 `O:\P60Art-Install-20261226\`，含解锁/备份/免责声明、校验值与恢复方法；仓库保存脚本/教程）

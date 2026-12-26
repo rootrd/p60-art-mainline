@@ -1,0 +1,4 @@
+# P60 Art (Arch Linux ARM) — root is LABEL=p60root, user data is LABEL=p60data
+LABEL=p60data /data ext4 defaults,noatime 0 2
+tmpfs /tmp tmpfs defaults,nosuid,nodev 0 0
+LABEL=p60swap none swap defaults 0 0

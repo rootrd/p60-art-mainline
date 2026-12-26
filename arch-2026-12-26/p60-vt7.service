@@ -1,0 +1,14 @@
+[Unit]
+Description=P60 switch active VT to tty7 for Denial Mobile
+After=systemd-logind.service systemd-vconsole-setup.service
+Wants=systemd-logind.service
+Before=denial.service display-manager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/usr/bin/sleep 1
+ExecStart=/usr/bin/chvt 7
+
+[Install]
+WantedBy=multi-user.target

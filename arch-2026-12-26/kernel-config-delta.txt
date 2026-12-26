@@ -1,0 +1,38 @@
+P60 Art final kernel: 7.3.11 #14 (2026-12-26 14:08:17 CST), arch/arm64/boot/Image
+size 52857344 bytes, md5 761aeb7523a29f1fc51458ec0442cc1a
+Source tree (WSL p60build): /root/linux-7.3.11-p60
+Config backups: .config.before_nftables (old #11), .config.before_erofs (#12),
+.config.before_routing, .config.xfrm_bad (rejected #13), .config (final #14).
+
+Final delta vs #12 working nftables kernel (config #12 already had NF_TABLES=y):
+  CONFIG_NF_TABLES=y
+  CONFIG_IP_ADVANCED_ROUTER=y
+  CONFIG_IP_MULTIPLE_TABLES=y
+  CONFIG_IPV6_MULTIPLE_TABLES=y
+  CONFIG_IPV6_SUBTREES=y
+  CONFIG_FIB_RULES=y
+  CONFIG_NF_CONNTRACK_MARK=y
+  CONFIG_NF_CONNTRACK_ZONES=y
+  CONFIG_EROFS_FS=y           (XATTR, POSIX_ACL, SECURITY, BACKED_BY_FILE, ZIP/LZ4)
+  CONFIG_DMABUF_HEAPS=y
+  CONFIG_DMABUF_HEAPS_SYSTEM=y
+  CONFIG_DMABUF_HEAPS_CMA=y
+  CONFIG_XZ_DEC_MICROLZMA=y
+
+DO NOT enable CONFIG_XFRM_USER on this stack:
+  CONFIG_XFRM changes struct sock and struct net (netns_xfrm), breaking the ABI of
+  the existing out-of-tree P60 Wi-Fi/display/BT modules built against the old
+  config layout. Kernel #13 with XFRM_USER=y panicked/hung after display-up.
+
+Note: CONFIG_IP_MULTIPLE_TABLES enlarges netns_ipv4/ipv6 (struct net offsets after
+them shift). All currently loaded P60 out-of-tree modules were audited to not use
+net_generic() or the shifted fields; if new out-of-tree modules are added, rebuild
+them against this config.
+
+Custom P60 modules (insmod by scripts, not kernel modules_install): /opt/p60*,
+/root/p60displaytry/7.3.11, /root/p60power, /root/p60displaytry. Rootfs in-tree
+modules under /usr/lib/modules/7.3.11/extra (incl. extra/nft rebuilt fresh with
+NF_CONNTRACK_MARK/ZONES). EROFS is built-in, erofs.ko removed.
+
+Boot cache (FAT /dev/sda8): EFI/BOOT/BOOTAA64.EFI = final kernel; P60.DTB unchanged.
+Previous images backed up in /root/p60-boot-backup/ and /data/kexec/.
