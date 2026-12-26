@@ -1,0 +1,16 @@
+[Unit]
+Description=P60 Art steinerd sensor bridge (SLPI accel/ALS/prox -> org.steinerd)
+After=p60-slpi-up.service p60-power-adc.service
+Wants=p60-slpi-up.service
+Before=denial.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/sbin/p60-steinerd.py
+Restart=always
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

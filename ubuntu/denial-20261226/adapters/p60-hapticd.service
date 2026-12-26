@@ -1,0 +1,16 @@
+[Unit]
+Description=P60 Art hapticd bridge (Denial org.hapticd -> AW86907 /dev/haptics)
+After=p60-display-up.service p60-audio-up.service
+Wants=p60-display-up.service
+Before=denial.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/sbin/p60-hapticd.py
+Restart=always
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
