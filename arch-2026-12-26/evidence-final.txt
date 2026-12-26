@@ -110,3 +110,23 @@ bind rc=0
 		Application state: 'detected'
 		PIN1 state: 'not-initialized'
 	Card state: 'error: unknown (11)'
+
+=== 2026-12-26 16:47 FINAL COLD BOOT (multi-touch v48 / Android 512GB / dark mode / GPS)
+uptime ~0 min; systemctl --failed = 0
+active: p60-fuse droidloomd denial ModemManager NetworkManager p60-fcitx5 p60-sim-session p60-gps-nmea tqftpserv p60-touch
+DroidLoom: Android is ready
+mount: /dev/sda44[/droidloom] on /var/lib/droidloom type ext4 (rw,noatime)
+df /: /dev/sda43 32G 12G 20G 37%; df /data: /dev/sda44 423G 2.9G 416G 1%; /var/lib/droidloom.old absent
+Android: /storage/emulated/0 /dev/fuse 422G 2.8G 415G; dumpsys mount Internal storage total 512000000000 (488281 MiB)
+portal color-scheme: v u 1; Android settings secure ui_night_mode = 2; cmd uimode night = Night mode: yes
+MediaStore: Screenshot-1798270822-196.png / Screenshot-1798270961-928.png / Screenshot-1798271046-792.png
+touch: modinfo description v48 40x18 multi-touch; md5 11282701477ba0c9eb7f77800a128596; poll_ms=6; TOUCH sumw=0; grid baseline ready; idle /dev/input/event0 4s = 0 bytes
+NetworkManager state: WWANEnabled=true; qrtr0:connected:CMCC 移动数据; mmcli state connected / lte / 中国移动 / home / attached
+qmapmux0.0: 10.79.19.64/25 + IPv6; ping -I qmapmux0.0 223.5.5.5 1/1 0% loss ~49.7ms
+GPS service log: set NMEA types=all on try 0; qmicli --loc-get-nmea-types = gga, rmc, gsv, gsa, vtg, ... (all)
+GeoClue client (p60): started; Location Latitude 23.1317 Longitude 113.2660 Accuracy 25000 Description "GeoIP (ichnaea)"; MM location signals: yes
+Denial portal log: registered as GeoClue's agent
+GNSS direct: NMEA traces and in-progress report present; indoors 0 satellites / empty fix; outdoor fix test pending
+flash LEDs: white:flash-0 white:flash-1; Fcitx5 + org.fcitx.Fcitx5.VirtualKeyboard active
+Note: ModemManager 1.24.2 logs non-fatal 10s NMEA trace setup timeout (signal ordering race); p60-gps-nmea pre-sets NMEA types=all at boot.
+No artifacts written to C:; staging/evidence on O:\agent-tmp\p60-fixes-20261226\ and device /opt/p60-libqmi.

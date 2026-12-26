@@ -1,0 +1,13 @@
+[Unit]
+Description=P60 Art enable full GNSS NMEA traces while modem is up
+After=p60-modem.service qrtr-ns.service p60-sim-session.service
+Before=ModemManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/p60-gps-nmea-up.sh
+TimeoutStartSec=45
+
+[Install]
+WantedBy=multi-user.target

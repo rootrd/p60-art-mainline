@@ -1,0 +1,92 @@
+diff --git a/build-aux/qmi-codegen/Field.py b/build-aux/qmi-codegen/Field.py
+index b1e455b..320687e 100644
+--- a/build-aux/qmi-codegen/Field.py
++++ b/build-aux/qmi-codegen/Field.py
+@@ -299,6 +299,20 @@ class Field:
+         hfile.write(string.Template(template).substitute(translations))
+ 
+         # Emit the setter source
++        setter_extra = ''
++        if self.name == 'Event Registration Mask' and self.service == 'LOC':
++            # P60 Art (SM8450): newer GNSS firmware enforces the Android
++            # framework client check; default to AFW client identification
++            # whenever a caller registers LOC events.
++            setter_extra = (
++                '    /* P60 Art: SM8450 GNSS requires AFW client identification. */\n'
++                '    if (!self->arg_client_string_id_set)\n'
++                '        qmi_message_loc_register_events_input_set_client_string_id (self, "MHAL", NULL);\n'
++                '    if (!self->arg_client_type_set)\n'
++                '        qmi_message_loc_register_events_input_set_client_type (self, QMI_LOC_CLIENT_TYPE_AFW, NULL);\n'
++                '    if (!self->arg_enable_positioning_request_notification_set)\n'
++                '        qmi_message_loc_register_events_input_set_enable_positioning_request_notification (self, TRUE, NULL);\n'
++                '\n')
+         template = (
+             '\n'
+             '${static}gboolean\n'
+@@ -312,8 +326,10 @@ class Field:
+             '${variable_setter_imp}'
+             '    self->${variable_name}_set = TRUE;\n'
+             '\n'
++            '${setter_extra}'
+             '    return TRUE;\n'
+             '}\n')
++        translations['setter_extra'] = setter_extra
+         cfile.write(string.Template(template).substitute(translations))
+ 
+     """
+diff --git a/src/qmicli/qmicli-loc.c b/src/qmicli/qmicli-loc.c
+index eceefd0..8ce7338 100644
+--- a/src/qmicli/qmicli-loc.c
++++ b/src/qmicli/qmicli-loc.c
+@@ -273,11 +273,12 @@ qmicli_loc_options_enabled (void)
+      *  - Other single-request operations.
+      */
+     follow_action = !!(follow_position_report_flag + follow_gnss_sv_info_flag + follow_nmea_flag);
+-    n_actions = (start_flag +
++    /* P60 Art: allow --loc-start together with a follow action so the GNSS
++     * engine is started and events are registered on the same LOC client. */
++    n_actions = ((start_flag && follow_action) ? 1 : (start_flag + follow_action)) +
+                  stop_flag +
+                  get_position_report_flag +
+                  get_gnss_sv_info_flag +
+-                 follow_action +
+                  delete_assistance_data_flag +
+                  get_nmea_types_flag +
+                  !!set_nmea_types_str +
+@@ -289,7 +290,7 @@ qmicli_loc_options_enabled (void)
+                  inject_time_flag +
+                  get_predicted_orbits_data_source_flag +
+                  get_predicted_orbits_data_validity_flag +
+-                 noop_flag);
++                 noop_flag;
+ 
+     if (n_actions > 1) {
+         g_printerr ("error: too many LOC actions requested\n");
+@@ -841,6 +842,15 @@ monitoring_step_register_events (void)
+     re_input = qmi_message_loc_register_events_input_new ();
+     qmi_message_loc_register_events_input_set_event_registration_mask (
+         re_input, indication_mask, NULL);
++    /* P60 Art (SM8450): newer GNSS firmware enforces the Android framework
++     * client check; without AFW client TLVs Register Events returns
++     * QMI protocol error (48) InvalidArgument. */
++    qmi_message_loc_register_events_input_set_client_string_id (
++        re_input, "MHAL", NULL);
++    qmi_message_loc_register_events_input_set_client_type (
++        re_input, QMI_LOC_CLIENT_TYPE_AFW, NULL);
++    qmi_message_loc_register_events_input_set_enable_positioning_request_notification (
++        re_input, TRUE, NULL);
+     qmi_client_loc_register_events (ctx->client,
+                                     re_input,
+                                     10,
+@@ -1384,6 +1394,11 @@ start_ready (QmiClientLoc *client,
+              qmi_device_get_path_display (ctx->device), session_id);
+ 
+     qmi_message_loc_start_output_unref (output);
++    if (follow_position_report_flag || follow_gnss_sv_info_flag || follow_nmea_flag) {
++        ctx->monitoring_step = MONITORING_STEP_FIRST;
++        monitoring_step_run ();
++        return;
++    }
+     operation_shutdown (TRUE);
+ }
+ 

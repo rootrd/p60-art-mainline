@@ -235,3 +235,58 @@ Arch 的 WirePlumber 0.5.21 不再读取旧 `main.lua.d/51-p60-alsa.lua`（日�
 
 - GPS：内核配置有 `CONFIG_GNSS=m` 但无 `/dev/gnss*`、无 `/sys/class/gnss`；modem QMI LOC 服务可访问：`--loc-get-operation-mode` = standalone、`--loc-get-engine-lock` = all、`--loc-set-operation-mode=standalone`/`--loc-start`/`--loc-stop` 成功、`--loc-get-nmea-types` = none；但注册定位事件（`--loc-get-position-report`、`--loc-get-gnss-sv-info`、`--loc-follow-nmea`）都返回 QMI `InvalidArgument (48)`，无法拿到 GNSS/NMEA。后续可走：修改/替换 QMI LOC 事件注册 TLV（或旧版 libqmi 协议）、或使用 Phonewave dmail 的 Location1 实现，再接入 GeoClue/steinerd；尚无定位输出。
 - 相机：当前 mainline 7.3.11 P60 无 `/dev/video*`，DTS 未启用 CAMSS/CCI/相机传感器/供电时钟，`denial-apps` 的 Camera 应用也未编译安装；需要完整 CAMSS+CCI+传感器（OV64B40/GC02M1/前置等）+libcamera 适配，属于较大内核移植工作，当前未开始。
+
+### 8. 2026-12-26 16:50 追加修复 #3：多指触控、Android 存储/深色模式、GPS/GeoClue、相机调查
+
+#### 8.1 多指触控 v48
+
+- 旧 v47 只上报单 centroid；新增 `src/p60thp_v48/p60thp_input.c`（模块 `p60thp_input.ko` 407688 B，md5 `11282701477ba0c9eb7f77800a128596`，`MODULE_DESCRIPTION` = v48 40x18 multi-touch），部署到 `/opt/p60touch/7.3.11/p60thp_input.ko` 与 `/opt/p60touch/p60thp_input.ko`（旧 v47 备份 `.bak_v47_20261226`）。
+- 解码：40x18 网格的 `base-raw` 权重 → 4 连通分量 → 8 邻域局部峰值（平台按索引破平）→ 峰值间距 ≥2、按强度选取最多 10 指 → 每个网格单元按最近峰值归属、加权求质心 → 最近邻贪心跟踪保持 slot 与 tracking ID → input protocol B `input_mt_slot` + `ABS_MT_POSITION_X/Y/PRESSURE`；抬手 slot 发一次 release；仅无触摸且无 blob 时更新基线 `>>5`。扫描/队列/分量数组移入 `struct p60thp_dev`，避免 19.7KB 内核栈溢出。
+- 冷启动验证：`modinfo` description 为 v48、`poll_ms=6`、`TOUCH sumw=0`、`touch grid baseline ready (40x18, offset=4)`、`/sys/class/input/input0` `event0` 存在；空闲 4 秒读 `/dev/input/event0` 得到 0 字节，无幽灵触摸事件。真实双指/三指捏合与拖动仍需用户在屏幕上物理验证（软件侧已具备 10 slot 多点协议）。
+
+#### 8.2 安卓只有 64GB → 512GB / DroidLoom 数据迁到 `/data`
+
+- 根因：DroidLoom 数据目录 `/var/lib/droidloom` 位于 32GiB 的 rootfs（`/dev/sda43`），Android 实际 `/data` 只有 ~31GiB，且 `dumpsys mount` 合成显示 64GB；423GiB 的 `p60data`（`/dev/sda44`）挂在 `/data` 却没被 Android 使用。
+- 修复：把数据完整迁移到 `/data/droidloom`，`/etc/fstab` 增加
+  `/data/droidloom /var/lib/droidloom none bind,x-systemd.requires-mounts-for=/data 0 0`，
+  并新增 `droidloomd.service.d/20-p60-data.conf`（`RequiresMountsFor=/var/lib/droidloom`）。确认旧 `.old` 未被使用后删除，rootfs 释放约 2.5GiB（现 12G used / 20G avail）。
+- 冷启动验证：`findmnt --target /var/lib/droidloom` = `/dev/sda44[/droidloom] /var/lib/droidloom ext4 rw,noatime`；Android `df` `/storage/emulated/0` = `/dev/fuse` 422G total / 415G avail；`dumpsys mount` = `Internal storage (null) total size: 512000000000 (488281 MiB)`；`/var/lib/droidloom.old` 已不存在。MediaStore 仍索引 3 张截屏，图库可用。
+
+#### 8.3 安卓深色模式每次重启丢失 → 修复 portal 冷启动竞态
+
+- 此前已建立 `/usr/share/xdg-desktop-portal/Denial-portals.conf -> denial-portals.conf` 与 `/usr/share/xdg-desktop-portal/portals/Denial-portals.conf -> ../denial-portals.conf`，但冷启动时 `xdg-desktop-portal.service` 可能在 `denial-portal.service` 取得 `org.freedesktop.impl.portal.desktop.denial` 名称之前启动，日志出现 `Choosing gtk.portal ... as a last-resort fallback`，`ReadOne color-scheme` 返回 0。
+- 新增用户 systemd drop-in `/etc/systemd/user/xdg-desktop-portal.service.d/10-p60-after-denial.conf`：
+  `[Unit] After=denial-portal.service Wants=denial-portal.service`（`xdg-desktop-portal` 为 `Type=dbus`，会等 Denial backend 的 BusName 出现）。同时安装 GeoClue 后用 `/home/p60/.config/autostart/geoclue-demo-agent.desktop`（`Hidden=true`）屏蔽 demo agent 自启（其缺可选 `libnotify.so.4` 会失败且会抢 Denial agent）。
+- 冷启动验证：`busctl --user ... ReadOne org.freedesktop.appearance color-scheme` = `v u 1`；Android `settings get secure ui_night_mode` = `2`，`cmd uimode night` = `Night mode: yes`。配置快照见 `arch-2026-12-26/gps/10-p60-after-denial.conf` 与 `README.md`。
+
+#### 8.4 GPS / GNSS 打通（QMI LOC AFW 客户端 + ModemManager + GeoClue）
+
+- 根因：SM8450/GNSS 固件对 QMI LOC **Register Events (0x0021)** 强制 Android framework (AFW) 客户端校验；libqmi 默认只发 `Event Registration Mask`（TLV 0x01），固件返回 `QMI protocol error (48): InvalidArgument`。上游 libqmi 提交 `532de37e` 增加了 TLV `0x10 Client String ID`、`0x11 Client Type (AFW=1)`、`0x12 Enable Positioning Request Notification`（since 1.40）；设备自带 libqmi 1.38.0 没有。
+- 处理：克隆 upstream libqmi `main`（`1cad485`, 2026-11-14, version 1.39.1），补丁在 `src/p60-libqmi-gnss/`：
+  1. `Field.py` 在生成 LOC Register Events setter 时自动补 AFW 三 TLV（仅 `service == LOC`），因此 stock ModemManager 1.24.2 无需改代码即可注册事件；
+  2. `qmicli-loc.c` 允许 `--loc-start` 与 follow 动作同一 QMI LOC client 执行。
+- 部署：`/opt/p60-libqmi/lib/libqmi-glib.so.5.12.0`（soname 仍 `libqmi-glib.so.5`，ABI 兼容）、`/opt/p60-libqmi/bin/qmicli`、`/usr/local/libexec/qmi-proxy`（meson prefix `/usr/local`，ModemManager 启动 proxy 需要此路径）；`ModemManager.service.d/20-p60-libqmi.conf` 设 `LD_LIBRARY_PATH=/opt/p60-libqmi/lib`；`/usr/local/bin/qmicli-p60` 包装。`ProtectHome=true` 使 `/root` 下库对 MM 不可见，所以必须放 `/opt`。
+- 开机 NMEA：`p60-gps-nmea.service` + `/usr/local/sbin/p60-gps-nmea-up.sh` 在 `p60-sim-session.service` 之后、`ModemManager.service` 之前运行，重试执行 `qmicli -d qrtr://0 --loc-set-nmea-types=all`。原因：ModemManager 1.24.2 `setup_required_nmea_traces()` 先发 Get/Set NMEA Types 请求再连接 indication 信号，快速固件下会错过 indication，10s 后日志 `couldn't setup required NMEA traces: Operation timed out`（非致命，仍启动引擎），且不设置 NMEA 类型时固件默认只有 `debug`；开机服务预置为 all 后 NMEA 正常。
+- GeoClue：安装 `geoclue 2.8.2-2`（系统依赖 libmm-glib 已存在）；Denial 包自带 `/etc/geoclue/conf.d/90-denial.conf` 将 `denial-portal` 加入 agent whitelist；D-Bus 激活 GeoClue 时 Denial portal 日志 `registered as GeoClue's agent`。GeoClue 测试客户端（p60 用户、DesktopId `xdg-desktop-portal`、accuracy 8）成功 Start 并返回位置（室内当前为 GeoIP fallback，如 `23.1317, 113.2660`, accuracy 25000 m, `GeoIP (ichnaea)`），MM `signals: yes`。
+- GNSS 直接验证：`qmicli-p60 --loc-set-engine-lock=none` 后 `--loc-start --loc-follow-position-report --loc-follow-gnss-sv-info --loc-follow-nmea` 收到完整 NMEA（`$GPGGA/$GNRMC/$GPGSV` 等）和 `in-progress` 位置报告；室内 0 颗卫星、NMEA 字段为空（无有效 fix）。需要用户在室外/窗边实测真实定位；当前没有 `/dev/gnss*`，GNSS 走 modem QMI LOC，GeoClue 通过 ModemManager 的 NMEA/GPS Location 读取。
+- 附带修复：NetworkManager 状态文件曾为 `WWANEnabled=false`，已 `nmcli radio wwan on` 持久化为 true；冷启动 `qrtr0:connected:CMCC 移动数据`，`mmcli` connected/lte/中国移动/home/attached，`qmapmux0.0` 自动获得 IPv4/IPv6，`ping -I qmapmux0.0 223.5.5.5` 0% 丢包。
+
+#### 8.5 相机调查（已开始，尚未能出图）
+
+- 当前 7.3.11 P60 仍无 `/dev/video*`、`/dev/media*`。内核树已有 `camcc-sm8450.c`、`camss-csid-680.c`、`camss-vfe-680.c`，但 `CONFIG_SM_CAMCC_8450` 未开，`camss.c` 无 SM8450/Waipio 资源表与 `qcom,sm8450-camss` match，且 7.3.11 树没有独立的 SM8450/X1E CSI2 PHY 驱动；上游 2026-10 的 “media: qcom: camss: Add Waipio CAMSS support” 系列（7 patches，+1094 行，CSIPHY 分离到 x1e80100 CSI2 PHY）尚未并入当前 7.3.11 源码树。P60 DTS 仅保留 `cci@ac15000`/`cci@ac16000`（disabled）和 `camcc`。
+- 传感器：公开规格 P60 Art（MNA-AL00A）为 主摄 Sony IMX888（48MP RYYB）、超广角 Sony IMX858（40MP）、潜望长焦 OmniVision OV64B（48MP）、前置 Sony IMX688（13MP）；mainline 7.3.11 没有这四个 sensor 的驱动（树内只有 hi847 8MP、ov64a40、imx412 等无关驱动）。`denial-apps` 的 Camera 应用也尚未安装。
+- 已提取 P60 厂商材料做定位（均在 O 盘，不占 C）：
+  - `O:\agent-tmp\p60-fixes-20261226\dtbo.img`（`/dev/disk/by-partlabel/dtbo` 24MB 只读拷贝）和 `dtbo_parts/01.dtb`、`mna01.dts`：MNA-AL00 overlay 含 camera MCLK/RESET/供电 pinmux、`camera_main/slave/pmu/pmic`、`qcom,cam-sensor` 节点等；
+  - `camera.ko`（从 `vendor_dlkm` 用 debugfs 只读提取，7.3MB）：Qualcomm CamX/ISP/camera 平台驱动；
+  - `odm_camera_bins.tar`：从 ODM erofs 提取的 `com.mna.sensor.{c023mxw,c640qcp,c808utf,c808utf_sw,c893ekr,c918dyb,c924hpw}.so` 与 `com.qti.sensormodule.*.bin`（仅 4.4MB；ODM 临时镜像 616MB 与挂载已清理）。
+- 相机下一步（未执行）：backport Waipio CAMSS/CSI2 PHY 系列 → 打开 `CONFIG_SM_CAMCC_8450`、camss/csiphy 模块 → 将 MNA-AL00 DTBO 相机电源/GPIO/CCI/CSI 端口映射到主线 DTS → 移植 IMX888/IMX858/OV64B/IMX688 至少一颗的 V4L2 sensor 驱动 → libcamera/Denial Camera 应用。属于持续的内核/用户态移植工程，本次仅完成调查与证据归档。
+
+#### 8.6 最终冷启动复验（2026-12-26 16:47）
+
+- `systemctl --failed` = 0；`p60-fuse/droidloomd/denial/ModemManager/NetworkManager/p60-fcitx5/p60-sim-session/p60-gps-nmea/tqftpserv/p60-touch` 全部 active；DroidLoom `Android is ready`。
+- 深色模式：portal `v u 1`、Android `ui_night_mode=2`、`Night mode: yes`（user drop-in 冷启动生效）。
+- 存储：`/var/lib/droidloom` bind 自 `/dev/sda44[/droidloom]`；Android `/data` 422G、可用 415G，`dumpsys mount` total 512000000000；旧 `.old` 已清理。
+- 触控 v48：`poll_ms=6`、`TOUCH sumw=0`、无幽灵事件；多指物理测试待用户确认。
+- 蜂窝：`qrtr0:connected:CMCC 移动数据`，LTE/中国移动/home/attached，`qmapmux0.0` IPv4 `10.79.19.64/25` + IPv6，ping 通。
+- GPS：`p60-gps-nmea` 启动日志 `set NMEA types=all on try 0`；qmicli 读取 NMEA types 为 all；GeoClue 激活并注册 Denial agent，客户端返回 GeoIP 回退位置；真实 GNSS fix 待室外验证。
+- 其他：MediaStore 3 张截屏可查；`white:flash-0/1` 存在；Fcitx5 / Denial `org.fcitx.Fcitx5.VirtualKeyboard` 正常；所有新构建/暂存/证据仍在 O 盘 `O:\agent-tmp\p60-fixes-20261226\` 及设备 `/opt/p60-libqmi`，无 C 盘写入。

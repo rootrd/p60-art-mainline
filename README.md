@@ -23,6 +23,14 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 - **触控无刷日志 v47 生效**：`p60-touch-up.sh` 优先加载 `/opt/p60touch/7.3.11/`，已把该目录旧带日志模块替换为无日志 v47（md5 `d8d3c93b…`），冷启动 `poll_ms=6` 且 `TOUCH sumw` 日志为 0。
 - 冷启动复验：`systemctl --failed` 0；Denial/DroidLoom(Android ready)/ModemManager/NetworkManager/Fcitx5/全部 p60 服务 active。详细记录追加在重建报告“后续修复 #2”。
 
+## 2026-12-26 16:50 后续修复 #3：多指触控 v48 / Android 512GB / 深色模式 / GPS（GeoClue）
+
+- **多指触控 v48**：`src/p60thp_v48/`（md5 `11282701477ba0c9eb7f77800a128596`，40x18 4 连通分量 + 局部峰值拆分 + 最近邻跟踪 + protocol B 10 slots）；冷启动已加载，`poll_ms=6`、`TOUCH sumw=0`、无空闲幽灵事件。真实多指捏合/拖动待用户物理确认。
+- **Android 存储 64GB→512GB**：DroidLoom 数据迁到 `/data/droidloom` 并 bind 到 `/var/lib/droidloom`（`/etc/fstab` + `droidloomd.service.d/20-p60-data.conf`），删除旧 `.old` 释放 rootfs 2.5GiB。冷启动 Android `/data` 422G、可用 415G，`dumpsys mount` total 512000000000；MediaStore/图库/截屏保持正常。
+- **深色模式持久化**：`xdg-desktop-portal` 冷启动早于 `denial-portal` 导致回退 gtk；新增用户 drop-in `10-p60-after-denial.conf`（After/Wants denial-portal.service）。冷启动 `color-scheme = 1`、Android `ui_night_mode=2`、`Night mode: yes`。
+- **GPS/GNSS 打通**：SM8450 GNSS 要求 QMI LOC Register Events 携带 AFW 客户端 TLV；基于 upstream libqmi 1.39.1 打补丁（`src/p60-libqmi-gnss/`，含 codegen 自动 AFW 三 TLV + qmicli start+follow 合并），部署 `/opt/p60-libqmi` + `/usr/local/libexec/qmi-proxy` + ModemManager drop-in；开机 `p60-gps-nmea.service` 预置 NMEA types=all。安装 GeoClue 2.8.2；Denial portal 自动注册为 GeoClue agent，客户端测试可返回位置（室内为 GeoIP 回退 23.13,113.27 ±25km），`mmcli` 可见 GPS NMEA；室内 0 卫星，真实 GNSS fix 待室外实测。NetworkManager WWAN 状态置 true 后冷启动自动 LTE + 移动数据 ping 通。
+- **相机（已调查未出图）**：确认 P60 Art 传感器 IMX888/IMX858/OV64B/IMX688 均无 mainline 7.3.11 驱动；7.3.11 有 CSID680/VFE680 代码但缺 SM8450 CAMSS 资源表、CSI2 PHY 驱动与 `CONFIG_SM_CAMCC_8450`，上游 Waipio CAMSS 系列尚未合入；已提取厂商 dtbo/vendor_dlkm camera.ko/ODM sensor 模块到 `O:\agent-tmp\p60-fixes-20261226\` 并归档分析。详见重建报告第 8 节与 `arch-2026-12-26/gps/README.md`。
+
 ## 2026-12-26 夜：视频音频修复 / Denial GLES / Waydroid 安卓软件 / 强震动
 
 - **Epiphany 视频无声根因修复**：7.3.11 下 `q6apm-lpass-dais` 在 probe 时读取 `dai@93` 的 bclk/mclk，原加载顺序使 `bclk=NULL`；且 `sc8280xp_be_hw_params_fixup()` 缺 SENARY 特判，BE 变成 S16_LE（BCLK 1.536 MHz）而非 TFA9874 所需 S32_LE（3.072 MHz）。已调整 `/usr/local/sbin/p60-audio-up.sh` 加载顺序并重编 7.3.11 `snd-soc-sc8280xp.ko`（SENARY 强制 S32_LE，sha256 `45d8f154…`）。重启后 BCLK 3.072 MHz 已启用；VA DMIC0 回采 1 kHz 主峰 161.5（底噪 1.6），Epiphany 测试视频 440 Hz 音轨扬声器可回采。文件见 `ubuntu/audio-7311-20261226/`。

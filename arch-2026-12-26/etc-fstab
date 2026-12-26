@@ -2,3 +2,4 @@
 LABEL=p60data /data ext4 defaults,noatime 0 2
 tmpfs /tmp tmpfs defaults,nosuid,nodev 0 0
 LABEL=p60swap none swap defaults 0 0
+/data/droidloom /var/lib/droidloom none bind,x-systemd.requires-mounts-for=/data 0 0
