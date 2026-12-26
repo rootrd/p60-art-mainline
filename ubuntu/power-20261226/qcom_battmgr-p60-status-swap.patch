@@ -1,0 +1,28 @@
+--- /root/linux-7.3.11-p60/drivers/power/supply/qcom_battmgr.c.p60bak_pre_status_swap	2026-12-25 22:22:19.252335494 +0800
++++ /root/linux-7.3.11-p60/drivers/power/supply/qcom_battmgr.c	2026-12-26 12:32:59.540192352 +0800
+@@ -1370,10 +1370,11 @@
+ 
+ 		state = le32_to_cpu(resp->status.battery_state);
+ 		power_state = le32_to_cpu(resp->status.power_state);
++		/* P60 Art SM8475 firmware: BIT(0)=charging, BIT(1)=discharging */
+ 		if (state & BIT(0))
+-			battmgr->status.status = POWER_SUPPLY_STATUS_DISCHARGING;
+-		else if (state & BIT(1))
+ 			battmgr->status.status = POWER_SUPPLY_STATUS_CHARGING;
++		else if (state & BIT(1))
++			battmgr->status.status = POWER_SUPPLY_STATUS_DISCHARGING;
+ 		else if ((power_state & BIT(0)) &&
+ 			 battmgr->info.last_full_capacity &&
+ 			 battmgr->status.capacity >= battmgr->info.last_full_capacity)
+@@ -1470,9 +1471,9 @@
+ 		case BATT_STATUS: {
+ 			unsigned int state = le32_to_cpu(resp->intval.value);
+ 
+-			if (state & BIT(1))
++			if (state & BIT(0))
+ 				battmgr->status.status = POWER_SUPPLY_STATUS_CHARGING;
+-			else if (state & BIT(0))
++			else if (state & BIT(1))
+ 				battmgr->status.status = POWER_SUPPLY_STATUS_DISCHARGING;
+ 			else
+ 				battmgr->status.status = POWER_SUPPLY_STATUS_NOT_CHARGING;

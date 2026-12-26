@@ -98,3 +98,26 @@
 - Waydroid 自启成功：启动 15 秒内 `waydroid status` 即 `Session: RUNNING / Container: RUNNING / IP 192.168.240.112`，`app-waydroid\x2dsession@autostart.service` active。
 - 清理确认：`devtools` 临时包、`/dev/p60virtouch`、`/home/p60/vtest`、automation 配置键均已移除；rootfs 141MB 空闲，`/data` 441GB 空闲。
 - 待用户实测确认：① 音量调高后 Epiphany 视频实际出声；② Settings 上下滑动在黑屏缓解后的表现；③ 强震动手感。
+
+## 8. 用户反馈“电源键变重启 / 插线不显示充电、拔线显示充电”——已定位修复
+
+### 8.1 电源键重启
+- 根因：`systemd-logind` 仍在 `event1 (pmic_pwrkey)` 监听系统电源键，且默认 `HandlePowerKey=poweroff`；Denial 虽配置 `powerButtonAction=Dpms / powerButtonLongPressAction=powerMenu`，但系统级 logind 同时响应，按下电源键触发 logind 关机流程（P60 上表现为关机后立即重启/被当成重启）。
+- 修复：新增 `/etc/systemd/logind.conf.d/10-p60-powerkey.conf`：
+  `[Login] HandlePowerKey=ignore HandlePowerKeyLongPress=ignore`。
+- 重启后验证 D-Bus：logind `HandlePowerKey` / `HandlePowerKeyLongPress` 均为 `ignore`；电源键交由 Denial 处理（短按 DPMS 息屏/唤醒，长按 Denial 电源菜单）。
+- 仓库：`ubuntu/power-20261226/10-p60-powerkey.conf`。
+
+### 8.2 充电显示反了
+- 根因：P60 Art（SM8475）battery firmware 的 `battery_state` 位定义与主线注释相反：实际 **BIT(0)=charging, BIT(1)=discharging**；原驱动按主线注释映射（BIT0→Discharging、BIT1→Charging），导致插线时实际在充电却显示放电/不显示充电，拔线时显示充电。`BATT_STATUS` 属性路径同样反了。
+- 修复：7.3.11 `drivers/power/supply/qcom_battmgr.c` 两处状态映射互换；重建模块 `ubuntu/power-20261226/qcom_battmgr.ko`（329,768 B，sha256 `daae114655c34da4b6786a60ac8b29380995232f991e34bc11a90cc8d8bbfb42`），设备安装 `/root/p60power/7.3.11/qcom_battmgr.ko`，旧模块备份 `.pre_status_swap`。
+- 重启后插着 PC USB 验证：`qcom-battmgr-bat/status=Charging`，UPower `state: charging`、`icon-name: battery-full-charging-symbolic`、`capacity 100%`；此前同一状态为 Discharging。注意 PC SDP 输入限流 500mA，重载/Waydroid 时净电流仍可能瞬时负值，真正的快充需要 PD 充电器（当前 UCSI 仅默认 5V/500mA 档）。
+- 仓库：`ubuntu/power-20261226/qcom_battmgr-p60-status-swap.patch`、`qcom_battmgr.ko`。
+
+## 9. 当前系统改造清单（回答“改造了什么/为何感觉乱”）
+- 内核/驱动：mainline 7.3.11 #11（含 binder/PSI/compat），UEFI cache FAT 启动；P60 外置 `.ko`/device-tree overlay/用户态脚本集中在 `/opt/p60*`、`/root/p60power`、`/data/p60-system`（显示 panel/GPU SMMU、触摸 p60thp、WiFi/BT WCN6855、SLPI 传感器、TFA9874/Senary MI2S 音频、Modem MPSS+IPA、UCSI/PD、按键、振动、battery/ADC），由 systemd 服务串起：`p60-display-up`、`p60-power-adc`、`p60-audio-up`、`p60-slpi-up`、`p60-modem`、`p60-ipa`、`p60-bt-up`、`p60-waydroid-modules`、`p60-steinerd`、`p60-hapticd`。
+- 用户空间：Ubuntu 24.04 ARM64（rootfs 2GB `/dev/sda42` + `/data` 460GB，很多 `/usr/lib`/`/usr/share` 目录 bind 到 `/data/p60-system` 省空间）；桌面经历 Phosh → Plyra 预览 → 当前 Denial Mobile 0.7.12（官方 Ubuntu noble 包 + Flutter engine），额外装过 GNOME/XFCE/Phosh/Plyra 遗留组件、Epiphany/mpv/编码器、Flatpak、Waydroid 1.6.3+LineageOS 20、gnome-calls/chatty 等。
+- 因此“乱”来自多轮桌面/组件叠加、rootfs bind-mount hack 与自定义驱动模块，不是驱动本身不可用。
+- 后续两条路线：
+  1. **推荐：干净重建 Ubuntu 24.04 + 现有 P60 驱动栈 + 仅 Denial Mobile + Waydroid + 电话/短信**，移除 Phosh/XFCE/Plyra/GNOME 遗留与临时脚本，整理 `/opt`/`/data`，生成新的可复现镜像与安装包；保留全部已验证硬件能力，工作量中等。
+  2. **Denial 官方系统（Perpetua 内核 + Arch Linux ARM + fastboot/init_boot）适配**：P60 Art 不在 Denial 支持列表，当前驱动是围绕 7.3.11+Ubuntu 外部模块/overlay/systemd 构建的，需要把显示/触摸/WiFi/BT/SLPI/音频/基带 IPA/UCSI/按键/振动/电量全部重移植到 Perpetua+Arch，且现有 UEFI cache FAT + p60root/p60data 分区与 fastboot A/B 安装器不兼容；周期长、风险高，相机/指纹仍无驱动。不建议作为快速方案，但可作为独立实验项目。

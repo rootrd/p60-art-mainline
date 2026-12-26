@@ -9,6 +9,7 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 - **Waydroid 安卓软件**：`/home/p60/.config/autostart/waydroid-session.desktop` 已配置 session 自启；`waydroid show-full-ui` 与单独应用窗口（实测 F-Droid 独立窗口）正常；安装方式=F-Droid/Aurora Store 或 `waydroid app install *.apk`。
 - **震动加强**：`p60-hapticd.py` 非零强度固定 amp=1（gain 0x80），短模板时长 `max(45, min(120, ms*2))`；实测 `effect_id=4501, gain=0x80, duration=45`；仓库适配层已同步。
 - **蓝牙**：`qca/wcnhp*.bin` 缺失时驱动回退 `hpbtfw21.tlv`/`hpnv21g.bin` 成功，`hci0 UP RUNNING PSCAN ISCAN`、BlueZ powered。
+- **电源键/充电显示修复**：logind 默认 `HandlePowerKey=poweroff` 抢了电源键导致关机变重启，已加 `/etc/systemd/logind.conf.d/10-p60-powerkey.conf` 设为 `ignore`，交回 Denial DPMS/电源菜单；P60 battery firmware `battery_state` BIT0/BIT1 与主线相反，互换后重建 `qcom_battmgr.ko`（sha256 `daae1146…`），插 PC USB 验证 `status=Charging`/UPower charging/`battery-full-charging-symbolic`。文件见 `ubuntu/power-20261226/`。
 - 完整报告见 **[P60_ART_AUDIO_ANDROID_DENIAL_2026-12-26.md](P60_ART_AUDIO_ANDROID_DENIAL_2026-12-26.md)**。
 
 ## 2026-12-25 早 内核升级评估
