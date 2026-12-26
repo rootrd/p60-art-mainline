@@ -87,7 +87,8 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 - ❌ SSC sensor userspace, Camera CAMSS — pending/limited by mainline support
 
 ## Key docs
-- `P60_ART_DENIAL_BROWSER_2026-12-26.md` — **2026-12-26**：桌面由 Phosh 切换为 Denial Mobile（Ubuntu 24.04 ARM64 官方包，`DENIAL_SHELL_PROFILE=mobile`，开机自启验证）；修复 Epiphany/WebKitGTK 视频缺 GStreamer 解码器与 h264parse
+- `P60_ART_MOBILE_ADAPTERS_2026-12-26.md` — **2026-12-26**：Denial Mobile 自用适配层（`p60-hapticd` AW86907 触感、`p60-steinerd` SLPI 旋转/光感/距感、`gnome-calls`/`chatty` 安装与启动验证）
+- `P60_ART_DENIAL_BROWSER_2026-12-26.md` — 2026-12-26：桌面由 Phosh 切换为 Denial Mobile（Ubuntu 24.04 ARM64 官方包，`DENIAL_SHELL_PROFILE=mobile`，开机自启验证）；修复 Epiphany/WebKitGTK 视频缺 GStreamer 解码器与 h264parse
 - `P60_ART_INSTALLER_2026-12-26.md` — **2026-12-26 最新**：完整安装包/一键刷入教程（镜像位于 `O:\P60Art-Install-20261226\`，含解锁/备份/免责声明、校验值与恢复方法；仓库保存脚本/教程）
 - `P60_ART_MODEM_IPA_2026-12-25.md` — 2026-12-25：基带 MPSS/QMI 激活（rmtfs_mem + MCFG + overlay）、SM8450 IPA v5.1/rmnet、ModemManager、全硬件核对与待测项
 - `P60_ART_WAYDROID_POWER_2026-12-25.md` — 2026-12-25：Waydroid Android 13（binder/PSI/32bit compat）、充电/耗电调教、振动原厂参数、rootfs 扩容与软件安装
