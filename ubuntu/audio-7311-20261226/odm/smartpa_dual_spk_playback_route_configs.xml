@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<SCENE_CATEGORY NAME="VALUE">
+    <MODE NAME="AUDIO_MODE_NORMAL">
+        <!-- out device none -->
+        <DEVICE ID = "0" algo_scene="SMARTPA_SCENE_NULL"      smartpa_l_on_path="NONE"                      smartpa_r_on_path="NONE"                      smartpa_l_off_path="POWER_OFF_L"                smartpa_r_off_path="POWER_OFF_R" />
+        <!-- out device earpiece -->
+        <DEVICE ID = "1" algo_scene="SMARTPA_SCENE_NULL"      smartpa_l_on_path="NONE"                      smartpa_r_on_path="VOICE_POWER_ON_R"          smartpa_l_off_path="NONE"                       smartpa_r_off_path="VOICE_POWER_OFF_R" />
+        <!-- out device speaker -->
+        <DEVICE ID = "2" algo_scene="SMARTPA_MUSIC"           smartpa_l_on_path="POWER_ON_L"                smartpa_r_on_path="POWER_ON_R"                      smartpa_l_off_path="POWER_OFF_L"                smartpa_r_off_path="POWER_OFF_R" />
+        <!-- out device speaker and earpiece -->
+        <DEVICE ID = "3" algo_scene="SMARTPA_MUSIC"           smartpa_l_on_path="POWER_ON_L"                smartpa_r_on_path="POWER_ON_R"                smartpa_l_off_path="POWER_OFF_L"                smartpa_r_off_path="POWER_OFF_R" />
+        <!-- out device speaker and headphone -->
+        <DEVICE ID = "4" algo_scene="SMARTPA_MUSIC"           smartpa_l_on_path="POWER_ON_L"                smartpa_r_on_path="POWER_ON_R"                      smartpa_l_off_path="POWER_OFF_L"                smartpa_r_off_path="POWER_OFF_R" />
+        <!-- out device speaker and bt sco -->
+        <DEVICE ID = "5" algo_scene="SMARTPA_MUSIC"           smartpa_l_on_path="POWER_ON_L"                smartpa_r_on_path="POWER_ON_R"                      smartpa_l_off_path="POWER_OFF_L"                smartpa_r_off_path="POWER_OFF_R" />
+    </MODE>
+    <MODE NAME="AUDIO_MODE_RINGTONE">
+        <!-- out device none -->
+        <DEVICE ID = "0" algo_scene="SMARTPA_SCENE_NULL"      smartpa_l_on_path="NONE"                      smartpa_r_on_path="NONE"                      smartpa_l_off_path="POWER_OFF_L"                smartpa_r_off_path="POWER_OFF_R" />
+        <!-- out device earpiece -->
+        <DEVICE ID = "1" algo_scene="SMARTPA_SCENE_NULL"      smartpa_l_on_path="NONE"                      smartpa_r_on_path="VOICE_POWER_ON_R"          smartpa_l_off_path="NONE"                       smartpa_r_off_path="VOICE_POWER_OFF_R" />
+        <!-- out device speaker -->
+        <DEVICE ID = "2" algo_scene="SMARTPA_RINGTONE"        smartpa_l_on_path="POWER_ON_L"                smartpa_r_on_path="POWER_ON_R"                      smartpa_l_off_path="POWER_OFF_L"                smartpa_r_off_path="POWER_OFF_R" />
+        <!-- out device speaker and earpiece -->
+        <DEVICE ID = "3" algo_scene="SMARTPA_RINGTONE"        smartpa_l_on_path="POWER_ON_L"                smartpa_r_on_path="POWER_ON_R"                smartpa_l_off_path="POWER_OFF_L"                smartpa_r_off_path="POWER_OFF_R" />
+        <!-- out device speaker and headphone -->
+        <DEVICE ID = "4" algo_scene="SMARTPA_RINGTONE_HS_SPK" smartpa_l_on_path="POWER_ON_L"                smartpa_r_on_path="POWER_ON_R"                      smartpa_l_off_path="POWER_OFF_L"                smartpa_r_off_path="POWER_OFF_R" />
+        <!-- out device speaker and bt sco -->
+        <DEVICE ID = "5" algo_scene="SMARTPA_RINGTONE_HS_SPK" smartpa_l_on_path="POWER_ON_L"                smartpa_r_on_path="POWER_ON_R"                      smartpa_l_off_path="POWER_OFF_L"                smartpa_r_off_path="POWER_OFF_R" />
+    </MODE>
+    <MODE NAME="AUDIO_MODE_IN_CALL">
+        <!-- out device none -->
+        <DEVICE ID = "0" algo_scene="SMARTPA_SCENE_NULL"      smartpa_l_on_path="NONE"                      smartpa_r_on_path="NONE"                      smartpa_l_off_path="VOICE_POWER_OFF_L"          smartpa_r_off_path="VOICE_POWER_OFF_R" />
+        <!-- out device earpiece -->
+        <DEVICE ID = "1" algo_scene="SMARTPA_SCENE_NULL"      smartpa_l_on_path="NONE"                      smartpa_r_on_path="VOICE_POWER_ON_R"          smartpa_l_off_path="NONE"                       smartpa_r_off_path="VOICE_POWER_OFF_R" />
+        <!-- out device speaker -->
+        <DEVICE ID = "2" algo_scene="SMARTPA_INCALL_WB"       smartpa_l_on_path="VOICE_HANDFREE_POWER_ON_L" smartpa_r_on_path="VOICE_HANDFREE_POWER_ON_R" smartpa_l_off_path="VOICE_HANDFREE_POWER_OFF_L" smartpa_r_off_path="VOICE_HANDFREE_POWER_OFF_R" />
+        <!-- out device speaker and earpiece -->
+        <DEVICE ID = "3" algo_scene="SMARTPA_INCALL_WB"       smartpa_l_on_path="VOICE_HANDFREE_POWER_ON_L" smartpa_r_on_path="VOICE_HANDFREE_POWER_ON_R" smartpa_l_off_path="VOICE_HANDFREE_POWER_OFF_L" smartpa_r_off_path="VOICE_HANDFREE_POWER_OFF_R" />
+        <!-- out device speaker and headphone -->
+        <DEVICE ID = "4" algo_scene="SMARTPA_INCALL_WB"       smartpa_l_on_path="VOICE_POWER_ON_L"          smartpa_r_on_path="VOICE_POWER_ON_R"           smartpa_l_off_path="VOICE_POWER_OFF_L"          smartpa_r_off_path="VOICE_POWER_OFF_R" />
+        <!-- out device speaker and bt sco -->
+        <DEVICE ID = "5" algo_scene="SMARTPA_INCALL_WB"       smartpa_l_on_path="VOICE_POWER_ON_L"          smartpa_r_on_path="VOICE_POWER_ON_R"           smartpa_l_off_path="VOICE_POWER_OFF_L"          smartpa_r_off_path="VOICE_POWER_OFF_R" />
+    </MODE>
+    <MODE NAME="AUDIO_MODE_IN_COMMUNICATION">
+        <!-- out device none -->
+        <DEVICE ID = "0" algo_scene="SMARTPA_SCENE_NULL"      smartpa_l_on_path="NONE"                      smartpa_r_on_path="NONE"                      smartpa_l_off_path="VOICE_POWER_OFF_L"          smartpa_r_off_path="VOICE_POWER_OFF_R" />
+        <!-- out device earpiece -->
+        <DEVICE ID = "1" algo_scene="SMARTPA_SCENE_NULL"      smartpa_l_on_path="NONE"                      smartpa_r_on_path="VOICE_POWER_ON_R"          smartpa_l_off_path="NONE"                       smartpa_r_off_path="VOICE_POWER_OFF_R" />
+        <!-- out device speaker -->
+        <DEVICE ID = "2" algo_scene="SMARTPA_VOIP"            smartpa_l_on_path="POWER_ON_L"                smartpa_r_on_path="POWER_ON_R"                smartpa_l_off_path="POWER_OFF_L"                smartpa_r_off_path="POWER_OFF_R" />
+        <!-- out device speaker and earpiece -->
+        <DEVICE ID = "3" algo_scene="SMARTPA_VOIP"            smartpa_l_on_path="POWER_ON_L"                smartpa_r_on_path="POWER_ON_R"                smartpa_l_off_path="POWER_OFF_L"                smartpa_r_off_path="POWER_OFF_R" />
+        <!-- out device speaker and headphone -->
+        <DEVICE ID = "4" algo_scene="SMARTPA_VOIP"            smartpa_l_on_path="VOICE_POWER_ON_L"          smartpa_r_on_path="VOICE_POWER_ON_R"          smartpa_l_off_path="VOICE_POWER_OFF_L"          smartpa_r_off_path="VOICE_POWER_OFF_R" />
+        <!-- out device speaker and bt sco -->
+        <DEVICE ID = "5" algo_scene="SMARTPA_VOIP"            smartpa_l_on_path="VOICE_POWER_ON_L"          smartpa_r_on_path="VOICE_POWER_ON_R"           smartpa_l_off_path="VOICE_POWER_OFF_L"          smartpa_r_off_path="VOICE_POWER_ON_R" />
+    </MODE>
+</SCENE_CATEGORY>

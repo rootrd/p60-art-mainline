@@ -18,6 +18,12 @@ TYPE_BOOLEAN = 1
 TYPE_INTEGER = 2
 TYPE_ENUMERATED = 3
 
+# VA macro DEC0/DEC1 digital capture gain.  Raw 84 = 0 dB (stock ODM
+# mixer_paths.xml value); 1 LSB = 1 dB (0..124 = -84..+40 dB).  Mainline
+# bypasses the stock ACDB/smartpakit DSP chain, so recordings are quiet at
+# 0 dB; raise the hardware gain instead (see P60_ART_AUDIO_DUAL_PA_2026-12-27.md).
+CAPTURE_GAIN_RAW = 102  # +18 dB
+
 
 def make_id(name, numid=0, iface=IFACE_MIXER, device=0, subdevice=0, index=0):
     b = bytearray(SIZE_ID)
@@ -91,6 +97,18 @@ def main():
             elem_write(fd, idb, typ, [item] * count)
             now = elem_read(fd, idb, typ, count)
             print(f"{name}: new={now} ({want})")
+
+        # Capture digital gain for both active decimators (DMIC0/DMIC1).
+        for name in ("VA_DEC0 Volume", "VA_DEC1 Volume"):
+            typ, count, items, cur_item, idb = elem_info(fd, name)
+            if typ != TYPE_INTEGER:
+                print(f"{name}: unexpected type={typ}, skipped")
+                continue
+            old = elem_read(fd, idb, typ, count)
+            elem_write(fd, idb, typ, [CAPTURE_GAIN_RAW] * count)
+            now = elem_read(fd, idb, typ, count)
+            print(f"{name}: old={old} new={now} (raw {CAPTURE_GAIN_RAW}, "
+                  f"{CAPTURE_GAIN_RAW - 84:+d} dB)")
 
         # Playback route: Senary MI2S (TFA9874) from MultiMedia1.
         name = "SENARY_MI2S_RX Audio Mixer MultiMedia1"

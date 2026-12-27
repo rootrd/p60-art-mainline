@@ -147,6 +147,22 @@ if ! grep -q "SM8450HDK" /proc/asound/cards 2>/dev/null; then
     exit 1
 fi
 
+# P60 Art has two TFA9874 smart PAs on i2c-1: 0x34 (top speaker, TDM
+# slot 0 / left channel, already in the card overlay) and 0x35 (bottom
+# speaker, ADS1 high, TDM slot 1 / right channel).  Instantiate the
+# second one and switch it from the driver's default L register set to
+# the stock tfa9874_1 / POWER_ON_R configuration.  The PA auto-enables
+# its amplifier when the Senary MI2S clocks start.
+if [ -r /usr/local/sbin/p60-pa2-init.py ]; then
+    if python3 /usr/local/sbin/p60-pa2-init.py >>"$LOG" 2>&1; then
+        log "bottom PA (tfa9874@0x35) configured"
+    else
+        log "warning: bottom PA init failed"
+    fi
+else
+    log "warning: bottom PA init script missing"
+fi
+
 # TFA9874/Senary MI2S (LPI I2S2) pin functions.  DMIC pins are owned and
 # configured by the VA macro pinctrl state above and must not be remuxed.
 if [ ! -d /sys/kernel/debug/pinctrl ]; then

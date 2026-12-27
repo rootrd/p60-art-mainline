@@ -2989,8 +2989,8 @@ static const struct camss_subdev_resources csiphy_res_sm8450[] = {
 			{ .supply = "vdda-pll", .init_load_uA = 59400 }
 		},
 		.clock = { "csiphy0", "csiphy0_timer" },
-		.clock_rate = { { 400000000, 480000000 },
-				{ 400000000 } },
+		.clock_rate = { { 400000000, 480000000, 600000000 },
+				{ 400000000, 600000000 } },
 		.reg = { "csiphy0" },
 		.interrupt = { "csiphy0" },
 		.csiphy = {
@@ -3006,8 +3006,8 @@ static const struct camss_subdev_resources csiphy_res_sm8450[] = {
 			{ .supply = "vdda-pll", .init_load_uA = 59400 }
 		},
 		.clock = { "csiphy1", "csiphy1_timer" },
-		.clock_rate = { { 400000000, 480000000 },
-				{ 400000000 } },
+		.clock_rate = { { 400000000, 480000000, 600000000 },
+				{ 400000000, 600000000 } },
 		.reg = { "csiphy1" },
 		.interrupt = { "csiphy1" },
 		.csiphy = {
@@ -3023,8 +3023,8 @@ static const struct camss_subdev_resources csiphy_res_sm8450[] = {
 			{ .supply = "vdda-pll", .init_load_uA = 59400 }
 		},
 		.clock = { "csiphy2", "csiphy2_timer" },
-		.clock_rate = { { 400000000, 480000000 },
-				{ 400000000 } },
+		.clock_rate = { { 400000000, 480000000, 600000000 },
+				{ 400000000, 600000000 } },
 		.reg = { "csiphy2" },
 		.interrupt = { "csiphy2" },
 		.csiphy = {
@@ -3040,8 +3040,8 @@ static const struct camss_subdev_resources csiphy_res_sm8450[] = {
 			{ .supply = "vdda-pll", .init_load_uA = 59400 }
 		},
 		.clock = { "csiphy3", "csiphy3_timer" },
-		.clock_rate = { { 400000000, 480000000 },
-				{ 400000000 } },
+		.clock_rate = { { 400000000, 480000000, 600000000 },
+				{ 400000000, 600000000 } },
 		.reg = { "csiphy3" },
 		.interrupt = { "csiphy3" },
 		.csiphy = {
@@ -3057,8 +3057,8 @@ static const struct camss_subdev_resources csiphy_res_sm8450[] = {
 			{ .supply = "vdda-pll", .init_load_uA = 59400 }
 		},
 		.clock = { "csiphy4", "csiphy4_timer" },
-		.clock_rate = { { 400000000, 480000000 },
-				{ 400000000 } },
+		.clock_rate = { { 400000000, 480000000, 600000000 },
+				{ 400000000, 600000000 } },
 		.reg = { "csiphy4" },
 		.interrupt = { "csiphy4" },
 		.csiphy = {
@@ -3074,8 +3074,8 @@ static const struct camss_subdev_resources csiphy_res_sm8450[] = {
 			{ .supply = "vdda-pll", .init_load_uA = 59400 }
 		},
 		.clock = { "csiphy5", "csiphy5_timer" },
-		.clock_rate = { { 400000000, 480000000 },
-				{ 400000000 } },
+		.clock_rate = { { 400000000, 480000000, 600000000 },
+				{ 400000000, 600000000 } },
 		.reg = { "csiphy5" },
 		.interrupt = { "csiphy5" },
 		.csiphy = {
@@ -3091,8 +3091,8 @@ static const struct camss_subdev_resources csid_res_sm8450[] = {
 	{
 		.regulators = {},
 		.clock = { "csid", "csiphy_rx" },
-		.clock_rate = { { 480000000 },
-				{ 480000000 } },
+		.clock_rate = { { 480000000, 600000000 },
+				{ 480000000, 600000000 } },
 		.reg = { "csid0" },
 		.interrupt = { "csid0" },
 		.csid = {
@@ -3106,8 +3106,8 @@ static const struct camss_subdev_resources csid_res_sm8450[] = {
 	{
 		.regulators = {},
 		.clock = { "csid", "csiphy_rx" },
-		.clock_rate = { { 480000000 },
-				{ 480000000 } },
+		.clock_rate = { { 480000000, 600000000 },
+				{ 480000000, 600000000 } },
 		.reg = { "csid1" },
 		.interrupt = { "csid1" },
 		.csid = {
@@ -3121,8 +3121,8 @@ static const struct camss_subdev_resources csid_res_sm8450[] = {
 	{
 		.regulators = {},
 		.clock = { "csid", "csiphy_rx" },
-		.clock_rate = { { 480000000 },
-				{ 480000000 } },
+		.clock_rate = { { 480000000, 600000000 },
+				{ 480000000, 600000000 } },
 		.reg = { "csid2" },
 		.interrupt = { "csid2" },
 		.csid = {
@@ -3136,8 +3136,8 @@ static const struct camss_subdev_resources csid_res_sm8450[] = {
 	{
 		.regulators = {},
 		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
-		.clock_rate = { { 480000000 },
-				{ 480000000 } },
+		.clock_rate = { { 480000000, 600000000 },
+				{ 480000000, 600000000 } },
 		.reg = { "csid_lite0" },
 		.interrupt = { "csid_lite0" },
 		.csid = {
@@ -3151,8 +3151,8 @@ static const struct camss_subdev_resources csid_res_sm8450[] = {
 	{
 		.regulators = {},
 		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
-		.clock_rate = { { 480000000 },
-				{ 480000000 } },
+		.clock_rate = { { 480000000, 600000000 },
+				{ 480000000, 600000000 } },
 		.reg = { "csid_lite1" },
 		.interrupt = { "csid_lite1" },
 		.csid = {
@@ -3179,11 +3179,11 @@ static const struct camss_subdev_resources vfe_res_sm8450[] = {
 			   "core_ahb", "qdss_debug_xo" },
 		.clock_rate = { { 0 },
 				{ 80000000 },
-				{ 300000000, 400000000 },
-				{ 300000000, 400000000 },
+				{ 300000000, 400000000, 600000000 },
+				{ 300000000, 400000000, 600000000 },
 				{ 432000000, 594000000, 675000000, 727000000 },
 				{ 0 },
-				{ 300000000, 400000000 },
+				{ 300000000, 400000000, 600000000 },
 				{ 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
 		.reg = { "vfe0" },
 		.interrupt = { "vfe0" },
@@ -3207,11 +3207,11 @@ static const struct camss_subdev_resources vfe_res_sm8450[] = {
 			   "core_ahb", "qdss_debug_xo" },
 		.clock_rate = { { 0 },
 				{ 80000000 },
-				{ 300000000, 400000000 },
-				{ 300000000, 400000000 },
+				{ 300000000, 400000000, 600000000 },
+				{ 300000000, 400000000, 600000000 },
 				{ 432000000, 594000000, 675000000, 727000000 },
 				{ 0 },
-				{ 300000000, 400000000 },
+				{ 300000000, 400000000, 600000000 },
 				{ 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
 		.reg = { "vfe1" },
 		.interrupt = { "vfe1" },
@@ -3234,11 +3234,11 @@ static const struct camss_subdev_resources vfe_res_sm8450[] = {
 			   "core_ahb", "qdss_debug_xo" },
 		.clock_rate = { { 0 },
 				{ 80000000 },
-				{ 300000000, 400000000 },
-				{ 300000000, 400000000 },
+				{ 300000000, 400000000, 600000000 },
+				{ 300000000, 400000000, 600000000 },
 				{ 432000000, 594000000, 675000000, 727000000 },
 				{ 0 },
-				{ 300000000, 400000000 },
+				{ 300000000, 400000000, 600000000 },
 				{ 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
 		.reg = { "vfe2" },
 		.interrupt = { "vfe2" },
@@ -3262,10 +3262,10 @@ static const struct camss_subdev_resources vfe_res_sm8450[] = {
 			   "core_ahb", "qdss_debug_xo" },
 		.clock_rate = { { 0 },
 				{ 80000000 },
-				{ 300000000, 400000000 },
+				{ 300000000, 400000000, 600000000 },
 				{ 400000000, 480000000 },
 				{ 0 },
-				{ 300000000, 400000000 },
+				{ 300000000, 400000000, 600000000 },
 				{ 400000000, 480000000 },
 				{ 400000000, 480000000 },
 				{ 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
@@ -3289,10 +3289,10 @@ static const struct camss_subdev_resources vfe_res_sm8450[] = {
 			   "core_ahb", "qdss_debug_xo" },
 		.clock_rate = { { 0 },
 				{ 80000000 },
-				{ 300000000, 400000000 },
+				{ 300000000, 400000000, 600000000 },
 				{ 400000000, 480000000 },
 				{ 0 },
-				{ 300000000, 400000000 },
+				{ 300000000, 400000000, 600000000 },
 				{ 400000000, 480000000 },
 				{ 400000000, 480000000 },
 				{ 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
