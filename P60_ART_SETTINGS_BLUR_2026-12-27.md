@@ -88,12 +88,16 @@
 - 回退：从两个包装脚本删除 `TU_DEBUG=sysmem` 导出即可（会恢复 Turnip GMEM 默认路径，闪烁会回来）。
 
 
-## 7. 附记（2026-12-27 10:06）：物理屏幕发橙/发红排查
+## 7. 附记（2026-12-27 10:12）：物理屏幕发橙/发红 —— 显示硬件 GAMMA_LUT 残留
 
-- 现象：物理屏幕整体呈橙红色单色，但 `grim` 截图颜色正常（说明问题在 Denial 提交给显示硬件的色彩处理，而非 framebuffer/合成内容）。
-- 原因：当时生效的 `color.desktopGrade` 被改成了极端参数（`exposure=-1.891`、`saturation=0`、`contrast=0.1`、RGB `gain/gamma/lift` 异常），并叠加 `display.nightLight.enabled=true`（`warmth=0.4`、`schedule=always`）；Denial 将这些参数写入 DSI-1 的硬件白平衡/CTM/gamma LUT，所以截图看不到而屏幕严重偏橙红。
-- 处理：
-  - 通过控制 socket `color.grade.set`（`{"grade": {...}, "save": true}`）恢复用户此前保存的桌面调色值；
-  - 通过 `settings.document.apply` 将 `display.nightLight.enabled` 设为 `false`（`automaticBrightness` 保持 `false`）。
-- 备注：`settings.document.apply` 对 `color.desktopGrade` 的修改不会生效，桌面调色必须走 `color.grade.set`（`save:true` 才会持久化）；另外 Denial 控制 socket 的请求行对完整 settings 文档有长度限制，直接发送带缩进/空格的 JSON 可能被静默忽略，压缩 JSON（`separators=(',',':')`）后可正常 apply。
-- 排查过程中曾通过 `color.grade.set` 恢复此前保存的调色值（`contrast=0.21, exposure=-0.22, gain=[0.078,0.0363,-0.0468], gamma=[-0.06,0.0521,-0.0371], lift=[-0.0186,-0.0445,-0.0233], saturation=0.19, temperature=-0.34, tint=0, vibrance=0.16`）；最终状态（10:07，revision 91，Settings 重置为默认）：`color.desktopGrade=null`（`color.grade.get` 全 0 中性），`desktop LUT: none`，`display.nightLight.enabled=false`，`automaticBrightness=false`，物理屏幕颜色恢复正常。
+- 现象：物理屏幕整体呈橙红色单色，但 `grim` 截图颜色正常（硬件 gamma LUT 在 framebuffer 之后生效，所以截图看不到）；Settings 重置调色、关闭夜间模式、重启 Denial 都仍然发橙。
+- 根因：DSI-1 的 CRTC 硬件 `GAMMA_LUT` 属性（CRTC 91，1024 项）停留在暖色曲线：`modetest -M msm -p` 读回第 1 项 `(R,G,B)=(64,24,5)`、第 511 项 `(32735,12554,2504)`，即 R 通道基本线性、G/B 被大幅压低（典型橙红 LUT）；`CTM` 属性是 identity。触发来源是之前夜间模式 `warmth=0.4` / 极端 `color.desktopGrade` 写入的暖色 LUT。
+- 为什么清不掉：调色/夜间模式恢复为中性后，Denial 的 `color.outputs.get` 返回 `now:"none", reason:"no_color_pipeline"`，不再写回 identity gamma LUT；`color correction off/on`、`color.grade.set` 全 0、`color.lut clear`、`systemctl restart denial.service` 均保留内核里的旧 LUT（日志 `KMS teardown happened while libseat inactive; skipping atomic restore`，KMS 状态跨合成器重启保留）。
+- 修复方法（已验证）：停止 Denial 后在无 DRM master 时直接把 `GAMMA_LUT` 写成线性 identity（1024 项 `R=G=B=i*65535/1023`）：
+  - 工具：`arch-2026-12-26/p60-gamma-reset.c` + `arch-2026-12-26/p60-gamma-reset.sh`；
+  - 工具读取 CRTC 属性后用 `drmModeObjectSetProperty` 写入 identity blob（atomic commit 在 msm 上返回 `EINVAL`，legacy property set 返回成功），随后重新启动 `denial.service`。
+  - 验证：`modetest` 读回 `GAMMA_LUT` 第 1/2/3 项为 `(64,64,64)/(128,128,128)/(192,192,192)`，物理屏幕颜色恢复正常；重启 Denial 后 identity LUT 保持。
+- 其他排查备注：
+  - `settings.document.apply` 对 `color.desktopGrade` 的修改不会生效，桌面调色必须走 `color.grade.set`（`save:true` 才持久化）；完整 settings 文档附带缩进/空格时可能因控制 socket 请求行长度限制被静默忽略，压缩 JSON（`separators=(',',':')`）后可正常 apply。
+  - 最终配置（revision 99+）：`color.desktopGrade=null`、`color.grade.get` 全 0 中性、`desktop LUT: none`、`display.nightLight.enabled=false`、`warmth=0.0`。
+  - 如后续重新启用夜间模式或大幅调色后再次出现偏橙，可直接运行 `p60-gamma-reset.sh` 重置硬件 LUT（不会改动任何设置文件）。
