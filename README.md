@@ -5,7 +5,7 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 ## 2026-12-27：COSMIC/Flatpak 相机直连修复 + Denial Settings 锁屏预览花屏/滑动闪烁修复
 
 - **Flatpak COSMIC Camera 直接调用四摄**（commit `84577d2`）：根因是 `/dev/dma_heap/*` 默认 0600 导致 libcamera SoftwareIsp 无法分配 DMA-BUF，以及 `p60-camera` 退出后残留 media graph ENABLED 链路造成 link EBUSY。已加 udev 规则 `/etc/udev/rules.d/99-p60-dma-heap.rules`（`SUBSYSTEM=="dma_heap", MODE="0666"`），并修改 `p60-camera.c` 的 `cam_stop()` 退出时 `media-ctl -d /dev/media0 -r`。验证 COSMIC Camera 能通过 libcamera simple pipeline + softISP + Debayer 显示/使用四摄。
-- **Denial Settings「锁屏」预览花屏 + 缓慢上下滑动闪烁**：实测实际锁屏与主屏预览正常，损坏发生在 Settings（GPUI/wgpu Vulkan Turnip）的 `backdrop_blur` compute 路径（锁屏预览 `lock_veil` 与顶部玻璃栏都使用）；Turnip Adreno 730 上 compute 模糊产生块状错误。新增仅对 Settings 生效的显式 Vulkan layer `VK_LAYER_P60_no_rgba16_storage`（隐藏 `RGBA16F` 的 `STORAGE_IMAGE` 特性），迫使 GPUI 走 fragment render-pass 模糊路径；经 `denial-settings-p60` 包装脚本加载，锁屏预览与慢速滚动均正常。
+- **Denial Settings「锁屏」预览花屏 + 缓慢上下滑动闪烁**：实测实际锁屏与主屏预览正常，损坏发生在 Settings（GPUI/wgpu Vulkan Turnip）的 `backdrop_blur` compute 路径（锁屏预览 `lock_veil` 与顶部玻璃栏都使用）；Turnip Adreno 730 上 compute 模糊产生块状错误。新增仅对 Settings 生效的显式 Vulkan layer `VK_LAYER_P60_no_rgba16_storage`（隐藏 `RGBA16F` 的 `STORAGE_IMAGE` 特性），迫使 GPUI 走 fragment render-pass 模糊路径；经两个 Settings 启动路径（`/usr/local/bin/denial-settings-p60` 与桌面入口 `/usr/lib/denial-apps/settings` 的 pacman hook 包装脚本）加载。之后进一步定位平滑滑动时残留的黑块帧为 **Turnip tiled GMEM 路径**在半透明窗口连续重绘时产生，在包装脚本中仅对 Settings 加 `TU_DEBUG=sysmem` 后 60fps 慢速滚动录屏黑帧为 0（Wallpaper 页 0/138、首页 0/242）；Denial 原配置（`DENIAL_NO_VULKAN=1` + `FD_MESA_DEBUG=noubwc`）保持不变。
 - 详见 **[P60_ART_CAMERA_AUDIO_2026-12-27.md](P60_ART_CAMERA_AUDIO_2026-12-27.md)**（第 1.5 节）与 **[P60_ART_SETTINGS_BLUR_2026-12-27.md](P60_ART_SETTINGS_BLUR_2026-12-27.md)**；文件在 `arch-2026-12-26/`。
 
 ## 2026-12-26 深夜：Arch Linux ARM 干净重建 + 扩大分区 + Denial Mobile + DroidLoom
@@ -133,7 +133,7 @@ Private working archive: docs, patches, evidence, driver sources and small modul
 - ❌ SSC sensor userspace, Camera CAMSS — pending/limited by mainline support
 
 ## Key docs
-- `P60_ART_SETTINGS_BLUR_2026-12-27.md` — **2026-12-27 最新**：Denial Settings 锁屏预览花屏/缓慢滑动闪烁根因（GPUI backdrop_blur compute 路径在 Turnip/Adreno 730 损坏）与仅 Settings 生效的 Vulkan layer 修复（`VK_LAYER_P60_no_rgba16_storage`）
+- `P60_ART_SETTINGS_BLUR_2026-12-27.md` — **2026-12-27 最新**：Denial Settings 锁屏预览花屏（GPUI backdrop_blur compute 路径在 Turnip/Adreno 730 损坏 → 仅 Settings 生效的 Vulkan layer `VK_LAYER_P60_no_rgba16_storage`）与缓慢滑动残留黑帧/闪烁（Turnip tiled GMEM 路径 → Settings 包装脚本 `TU_DEBUG=sysmem`，双启动路径持久化）
 - `P60_ART_CAMERA_AUDIO_2026-12-27.md` — **2026-12-27**：其余三颗摄像头打通（主摄 IMX789、长焦 OV64B、前摄 IMX688；四摄可切换 App、旋转/颜色修正、CAMCC/CAMSS 600MHz、ET5907/PM8010 电源与 initSettings）；Flatpak COSMIC Camera/libcamera 直连修复（dma_heap udev + media graph 复位，1.5 节）；音频双 TFA9874 底部扬声器、GPIO11 冷启动、录音 +18dB 增益、原厂调音 XML 对齐
 - `P60_ART_CAMERA_AUDIO_2026-12-26.md` — **2026-12-26**：CAMSS/IMX858 首颗相机模组打通（C-PHY 带宽自动选档、CSID680/VFE680 修复、GTK3 相机与抓图、冷启动自动加载）；录音无声/单声道修复（DMIC 2.4MHz 分频、pinctrl/overlay 顺序、DEC1+MUX1 立体声）；底部扬声器双 SmartPA 根因定位
 - `P60_ART_ARCH_DROIDLOOM_REBUILD_2026-12-26.md` — **2026-12-26 最新**：Arch Linux ARM 干净重建（32GiB root + 423GiB data + 2GiB swap）、最终 7.3.11 #14 内核（策略路由/EROFS/DMA-BUF heaps，去 XFRM）、Denial + seatd + VT7 冷启动修复、WirePlumber 0.5 音频、DroidLoom Android 17 + F-Droid 安装验证
