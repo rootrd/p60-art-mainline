@@ -38,7 +38,7 @@ P60 Art 实际摄像头模块（通过 I2C 芯片 ID 实测确认）：
 - 保存的实拍验证图：`O:\agent-tmp\camtask\app_wide.png`（清晰超广）、`app_main.png`（主摄闪光，近距失焦模糊）、`app_tele.png`（长焦闪光，模糊）、`app_front.png`（前摄天花板/墙面）。
 - 说明：主摄/长焦目前**未接对焦马达（VCM）**，默认固定焦点在近距离桌面测试时模糊；远距/超距测试待用户确认。其余镜头“可出图/可切换/可拍照”已打通。
 
-### 1.3 四摄相机 App（`/usr/local/bin/p60-camera`，74240 B，md5 `dacb7d4463f37c6d99636fbcf3716406`）
+### 1.3 四摄相机 App（`/usr/local/bin/p60-camera`，74240 B，md5 `d7cadb0d031ac18fb042c3e1caae84a6`）
 - GTK3 界面支持四摄：顶部“镜头: 超广/主摄/长焦/前摄”按钮循环切换，“旋转”按钮每按一次顺时针旋转 90°（针对不同模组安装方向），拍照保存 PNG 到用户 Pictures，闪光灯开关（rear）。
 - 命令行：`p60-camera --cam wide|main|tele|front [--snapshot 路径]`（可无界面抓图）。
 - 动态适配每路分辨率/行 stride/旋转/缩放（预览最长边 ≤720x960）；掩码 AWB（排除过曝/暗像素，修复闪光灯下偏绿）、黑电平 64、gamma 0.68、轻微饱和度、自动曝光/增益（按不同镜头曝光上限）。
@@ -68,6 +68,14 @@ P60 Art 实际摄像头模块（通过 I2C 芯片 ID 实测确认）：
 ### 2.3 原厂调音/音效数据
 - 双 TFA9874 寄存器配置与 ODM `tfa9874_0/1_configs.xml` 完全一致（47/47 + R 5+8 条）；4 个 ODM XML 归档于 `ubuntu/audio-7311-20261226/odm/`。
 - `MNA_common_smartpa_algo.xml`（SmartPakit 算法 NV 表）、`acdb_cal.acdb`（Q6 ACDB 二进制）、HD record/voip 算法为私有格式/需原厂库，无法直接移植，已在文档第 8 节说明。
+
+### 1.5 第三方相机 App（Flatpak COSMIC Camera / libcamera）直接调用
+- 现象：已安装的 COSMIC Camera（`io.github.cosmic_utils.camera`，内置 libcamera 0.8.0 + softISP）能枚举四颗摄像头，但启动时报 `DmaBufAllocator: Could not open any dma-buf provider`、`disabling software debayering`，或 `Failed to setup link ... Device or resource busy`。
+- 根因一：`/dev/dma_heap/*` 默认 0600 root:root，Flatpak 沙箱内映射为 nfsnobody 无权限，libcamera SoftwareIsp 无法分配 DMA-BUF。修复：`/etc/udev/rules.d/99-p60-dma-heap.rules`：`SUBSYSTEM=="dma_heap", MODE="0666"`（仓库存档 `ubuntu/camera-20261226/userspace/99-p60-dma-heap.rules`），`udevadm control --reload-rules && udevadm trigger --subsystem-match=dma_heap`。
+- 根因二：`p60-camera` 退出时未复位 media graph，残留 ENABLED 链路导致 libcamera 配置 link 时报 EBUSY。修复：`p60-camera.c` 的 `cam_stop()` 末尾执行 `media-ctl -d /dev/media0 -r`（切换镜头/退出/CLI 抓拍均释放链路），重编译安装（74240 B，md5 `d7cadb0d031ac18fb042c3e1caae84a6`）。
+- 验证：先运行 `p60-camera --cam wide --snapshot`（退出后 media graph 无动态 ENABLED 链路），再直接启动 Flatpak COSMIC Camera；日志出现 `configuring streams: (0) 1440x1080-ABGR8888/sRGB (1) 4000x3000-SBGGR10_CSI2P/RAW`（main）及 `3648x2736`（wide），`SoftwareIsp ... Input ... stride 5008/4560`、`Debayer ...`、`EGL: GL_RENDERER: FD730`，预览正常。
+- 仍存日志噪声：libcamera 对 p60cam/imx858 的 sensor crop rectangle ioctl 不支持而回退 active area，以及缺少 sensor tuning yaml（grey-world AWB）；不影响出图，后续可选补 selection API。
+- 关于原厂相机：原厂是 Android CAMX/HAL3 + vendor 私有算法/DSP/ACDB，绑定高通 msm camera 内核驱动，不能直接搬到 mainline Arch/Linux；可复用路径是提取的 sensor init/mode/AF/调音数据 + libcamera/softISP，目前 COSMIC Camera 已能通过 libcamera 直接使用四摄。
 
 ## 3. 持久化与文件位置
 - 设备内核模块：`/lib/modules/7.3.11/extra/camera/{p60cam.ko,camcc-sm8450.ko,qcom-camss.ko,imx858.ko,et5907-regulator.ko}`；启动配置 `/etc/modules-load.d/p60-camera.conf`（4 项）。

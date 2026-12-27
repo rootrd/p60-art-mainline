@@ -415,6 +415,8 @@ static void cam_stop(struct cam *c)
 	}
 	g_free(c->ch); c->ch = NULL;
 	if (c->pix) { g_object_unref(c->pix); c->pix = NULL; }
+	/* release media graph links so libcamera/Flatpak cameras can start */
+	system("media-ctl -d /dev/media0 -r >/dev/null 2>&1");
 }
 
 static void update_title(struct cam *c)

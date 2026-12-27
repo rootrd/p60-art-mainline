@@ -1,0 +1,2 @@
+# Allow unprivileged apps (including Flatpak camera sandboxes) to allocate DMA-BUF
+SUBSYSTEM=="dma_heap", MODE="0666"
