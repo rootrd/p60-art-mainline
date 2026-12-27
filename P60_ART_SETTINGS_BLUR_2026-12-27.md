@@ -96,4 +96,4 @@
   - 通过控制 socket `color.grade.set`（`{"grade": {...}, "save": true}`）恢复用户此前保存的桌面调色值；
   - 通过 `settings.document.apply` 将 `display.nightLight.enabled` 设为 `false`（`automaticBrightness` 保持 `false`）。
 - 备注：`settings.document.apply` 对 `color.desktopGrade` 的修改不会生效，桌面调色必须走 `color.grade.set`（`save:true` 才会持久化）；另外 Denial 控制 socket 的请求行对完整 settings 文档有长度限制，直接发送带缩进/空格的 JSON 可能被静默忽略，压缩 JSON（`separators=(',',':')`）后可正常 apply。
-- 当前生效值：`color.desktopGrade` 恢复为 `contrast=0.21, exposure=-0.22, gain=[0.078,0.0363,-0.0468], gamma=[-0.06,0.0521,-0.0371], lift=[-0.0186,-0.0445,-0.0233], saturation=0.19, temperature=-0.34, tint=0, vibrance=0.16`；夜间模式关闭。
+- 排查过程中曾通过 `color.grade.set` 恢复此前保存的调色值（`contrast=0.21, exposure=-0.22, gain=[0.078,0.0363,-0.0468], gamma=[-0.06,0.0521,-0.0371], lift=[-0.0186,-0.0445,-0.0233], saturation=0.19, temperature=-0.34, tint=0, vibrance=0.16`）；最终状态（10:07，revision 91，Settings 重置为默认）：`color.desktopGrade=null`（`color.grade.get` 全 0 中性），`desktop LUT: none`，`display.nightLight.enabled=false`，`automaticBrightness=false`，物理屏幕颜色恢复正常。
