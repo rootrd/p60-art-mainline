@@ -6,3 +6,12 @@
 *.png
 *.jpg
 *.lz4
+
+# Kernel module build intermediates
+*.o
+*.cmd
+*.mod
+*.mod.c
+*.mod.o
+Module.symvers
+modules.order
