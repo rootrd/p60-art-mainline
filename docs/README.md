@@ -18,6 +18,7 @@
 
 | 日期 | 文档 | 主题 |
 |---|---|---|
+| 2026-12-27 | [P60_ART_TOUCH_OPTIMIZE_2026-12-27.md](reports/P60_ART_TOUCH_OPTIMIZE_2026-12-27.md) | 触控 v49：真实触控抓包、原厂 S3911/THP 资料检查、低血压幽灵触点拒绝与质心低通滤波 |
 | 2026-12-27 | [P60_ART_SETTINGS_BLUR_2026-12-27.md](reports/P60_ART_SETTINGS_BLUR_2026-12-27.md) | Settings 锁屏预览花屏/滚动闪烁、Vulkan layer + `TU_DEBUG=sysmem`、硬件 GAMMA_LUT 发橙修复 |
 | 2026-12-27 | [P60_ART_CAMERA_AUDIO_2026-12-27.md](reports/P60_ART_CAMERA_AUDIO_2026-12-27.md) | IMX789/OV64B/IMX688 相机、COSMIC Camera 直连、底部 TFA9874 扬声器、录音 +18dB |
 | 2026-12-27 | [P60_ART_AUDIO_DUAL_PA_2026-12-27.md](reports/P60_ART_AUDIO_DUAL_PA_2026-12-27.md) | 双 SmartPA 音频调试 |

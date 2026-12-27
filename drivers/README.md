@@ -10,7 +10,7 @@
 | `audio/` | `linux-7.3.11/`（7.3.11 音频模块与构建）、`modules/`（运行模块）、`topology/`、`scripts/`（旧版音频脚本/补丁/拓扑） |
 | `camera/` | `kernel/`（CAMSS/CSID/VFE/CSIPHY、camcc、IMX858、p60cam、DTS）、`userspace/`（`p60-camera`、`p60-rawgrab`、udev 规则、启动脚本） |
 | `modem/` | `modem-ipa/`（MPSS/IPA/ModemManager 脚本）、`libqmi-gnss/`（AFW 补丁）、`tqftpserv/`（TFTP seek/rsize 修复源码与二进制） |
-| `touch/` | `thp/v44dbg..v48/`（触控驱动源码/模块）、`modules/`、`scripts/`（校准/验证/补丁） |
+| `touch/` | `thp/v44dbg..v49/`（触控驱动源码/模块）、`modules/`、`scripts/`（校准/验证/补丁） |
 | `power/` | `power-20261226/`（qcom_battmgr/battery 修复）、`powertry/`（电源 overlay） |
 | `input/keys-led/` | PMIC 按键、`qcom-pon`、PM8350C RGB LED 驱动与 overlay |
 | `haptics/` | `awhaptic/`（AW86907 驱动源码）、`vibrator/`（震动配置/参数） |
@@ -23,7 +23,7 @@
 
 ## 说明
 
-- 触控当前版本：`touch/thp/v48/`（40×18 网格，10 点多指）；旧版本 v44dbg/v45 保留用于回溯。
+- 触控当前版本：`touch/thp/v49/`（40×18 网格、10 点多指；v49 增加质心低通滤波和低压力幽灵触点拒绝，解决 GTK4 应用内点击无效/滑动异常）；旧版本 v44dbg~v48 保留用于回溯。
 - 当前系统使用 7.3.11 内核，历史 6.17 的模块/配置主要保留在 `system/legacy-ubuntu/` 与 `docs/history/`。
 - 常用一键修复工具在系统配置快照中：
   - Settings 包装脚本：`../system/arch-2026-12-26/denial-settings-p60.sh`

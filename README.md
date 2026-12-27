@@ -28,7 +28,7 @@
 | 模块 | 状态 | 说明 |
 |---|---|---|
 | 显示 / GPU | ✅ | DSI-1 1220×2700 @ 120Hz，Adreno 730（Turnip Vulkan / GLES）；背光、DPMS、显示位置/缩放/旋转；Settings 花屏/滚动闪烁修复，硬件 `GAMMA_LUT` 重置工具 |
-| 触控 | ✅ | Synaptics S3911，`p60thp` v48，40×18 网格，多指 protocol B 10 slots |
+| 触控 | ✅ | Synaptics S3911，`p60thp` v49（坐标低通滤波 + 拒绝低压力幽灵触点），40×18 网格，多指 protocol B 10 slots |
 | 音频 | ✅ | 上下双 TFA9874 扬声器、立体声 DMIC 录音（+18dB）、WirePlumber 0.5；无杂音/小音量问题 |
 | 相机 | ✅ 基础 | 四摄全部出图：IMX858 超广（逆时针 90° 修正）、IMX789 主摄、OV64B 长焦、IMX688 前摄；`p60-camera` 四摄切换/拍照；Flatpak COSMIC Camera 可直连 libcamera；对焦/色彩算法未继续深挖 |
 | Modem / SIM | ✅ 数据 / 🟡 语音 | MPSS/QMI、IPA v5.1、ModemManager、LTE 数据（中国移动 `cmnet`）已打通；`gnome-calls`/`chatty` 已安装，语音/短信按实网复测 |
@@ -71,7 +71,7 @@
 │   ├── audio/                    # 7.3.11 音频模块、拓扑、脚本
 │   ├── camera/                   # CAMSS/传感器内核驱动 + p60-camera 用户态
 │   ├── modem/                    # IPA/Modem + libqmi GNSS 补丁 + tqftpserv
-│   ├── touch/                    # p60thp v44~v48、模块、验证脚本
+│   ├── touch/                    # p60thp v44~v49、模块、验证脚本
 │   ├── power/                    # 电源/充电模块与 overlay
 │   ├── input/ haptics/ nfc/      # 按键/LED、震动、NFC
 │   ├── sensors/ bluetooth-wifi/  # SLPI 传感器、蓝牙/Wi-Fi 驱动与脚本

@@ -16,7 +16,7 @@
 | 蓝牙 | BlueZ 5.72 | WCN6855，`hci0` |
 | GNSS | libqmi 1.39.1（AFW 补丁）+ GeoClue 2.8.2 | `/opt/p60-libqmi` |
 | 输入法 | Fcitx5 + fcitx5-chinese-addons（pinyin） | Denial 虚拟键盘接管 |
-| 触控驱动 | `p60thp_input` **v48** | 40×18，多指 10 slots |
+| 触控驱动 | `p60thp_input` **v49** | 40×18，多指 10 slots，坐标低通滤波，拒绝低压力幽灵触点 |
 | 分区 | `/dev/sda43` `p60root` 32GiB；`/dev/sda44` `p60data` 423GiB；swap 2GiB | 512GB UFS |
 
 > 当前内核/模块/配置细节见 `drivers/kernel/linux-7.3.11/`、`system/arch-2026-12-26/`、`docs/reports/P60_ART_ARCH_DROIDLOOM_REBUILD_2026-12-26.md`。
@@ -45,7 +45,7 @@
 | `drivers/display/drm-gpu/modules/` | display/GPU overlay、panel、nomodeset、failsafe 模块（含日期阶段版本） |
 | `drivers/audio/linux-7.3.11/` | 7.3.11 音频模块（snd-soc-sc8280xp 等）与构建脚本 |
 | `drivers/audio/modules/` | 音频运行模块（p60audioout 等） |
-| `drivers/touch/thp/v44dbg..v48/` | 触控驱动各版本源码/模块（v48 为当前版本；v44/v45 的构建中间文件已清理） |
+| `drivers/touch/thp/v44dbg..v49/` | 触控驱动各版本源码/模块（**v49 为当前版本**，相对 v48 增加质心低通滤波与低压力幽灵触点拒绝；v44/v45 的构建中间文件已清理） |
 | `drivers/camera/` | CAMSS/传感器内核驱动与用户态 `p60-camera`、`p60-rawgrab` |
 | `drivers/modem/` | Modem/IPA 脚本、libqmi GNSS 补丁、tqftpserv 源码 |
 | `system/arch-2026-12-26/` | 当前 Arch 系统配置/服务/包装脚本/校验日志快照 |
