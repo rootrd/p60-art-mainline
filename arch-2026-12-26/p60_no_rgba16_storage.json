@@ -1,0 +1,11 @@
+{
+  "file_format_version": "1.2.0",
+  "layer": {
+    "name": "VK_LAYER_P60_no_rgba16_storage",
+    "type": "GLOBAL",
+    "library_path": "/usr/local/lib/p60-vk-layer/libp60vklimit.so",
+    "api_version": "1.4.0",
+    "implementation_version": "1",
+    "description": "P60: hide RGBA16F storage image feature so GPUI uses render-pass backdrop blur"
+  }
+}
