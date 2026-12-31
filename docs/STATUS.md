@@ -22,7 +22,7 @@
 |---|---|---|
 | 显示面板 / DSI | ✅ | 1220×2700@120Hz、背光、DPMS、旋转/缩放；硬件 GAMMA_LUT 异常可用 `system/arch-2026-12-26/p60-gamma-reset.sh` 重置 |
 | GPU / DRM | ✅ | Adreno 730 `gpu-initialized: 1`；X/Denial EGL+GLES、Turnip Vulkan；Settings 锁屏预览与滚动闪烁已修复（Vulkan layer + `TU_DEBUG=sysmem`） |
-| 触控 | ✅ | Synaptics S3911，`p60thp_input` **v49**（40×18 网格、10 点多指、质心低通滤波、拒绝低压力幽灵/边缘触点）；冷启动自动加载；GNOME Software 内点击/滚动已正常 |
+| 触控 | ✅ | Synaptics S3911，`p60thp_input` **v50**（40×18 网格、10 点多指、质心低通滤波、拒绝低压力幽灵/边缘触点、新触点 3 帧防抖）；冷启动自动加载；GNOME Software 内点击/滚动已正常 |
 | 音频输出 | ✅ | 顶部 + 底部双 TFA9874（底部 I2C 0x35 需 GPIO11 脉冲）；48kHz/S32_LE/2ch；Epiphany/视频音频正常 |
 | 音频采集 | ✅ | 立体声 DMIC0（DEC1+MUX1），底噪干净，VA_DEC +18dB 已生效；原厂调音 XML 对齐 |
 | 相机 | ✅ 基础 | 四摄全部出图：IMX858 超广（逆时针 90° 修正）、IMX789 主摄、OV64B 长焦、IMX688 前摄；`p60-camera` 四摄切换/拍照；Flatpak COSMIC Camera 通过 libcamera/softISP/Debayer 直连四摄 |
